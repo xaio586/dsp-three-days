@@ -531,6 +531,90 @@ footer a{color:var(--blue)}
 .expanded .mixMode{display:none}
 }
 </style>
+<style>.atl{padding:24px 0 75px}
+.atlHead{display:flex;align-items:baseline;gap:28px;flex-wrap:wrap;margin:10px 0 36px}
+.atlHead h1{font-size:clamp(32px,3.3vw,46px);letter-spacing:-.045em}
+.spread p{color:#53637c;line-height:1.75;font-size:16px}
+.atlasGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px 5%}
+.spread{min-width:0;display:block;border-top:1.6px solid #93a9c9;transition:border-color .2s}
+.spread:hover{border-color:var(--blue)}
+.spread h2{letter-spacing:-.02em;margin:12px 0 4px;font-size:clamp(20px,1.9vw,26px)}
+.spread canvas{background:#fafbff;aspect-ratio:760/410}
+.plotTop{display:flex;gap:14px;align-items:center;padding:15px 0;color:var(--blue);font-size:15px;min-height:57px}
+.plotTop span{font:14px Consolas,monospace;letter-spacing:.015em}
+.plotTop .ic{margin-left:auto}
+.spread .ic{transition:transform 200ms}
+.spread:hover .ic{transform:translate(2px,-2px)}
+.depthSwitch{display:inline-flex;gap:2px;align-items:center}
+.depthSwitch button{min-height:38px;font-weight:600;font-size:14px;color:#5e6d88;border-block:2px solid transparent;padding:1px 6px;justify-content:center}
+.depthSwitch [aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue)}
+.studio:has(.depthSwitch) .labtop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.studio .orbit[hidden]{display:none}
+.studio .orbit[aria-pressed=true]{color:var(--blue)}
+.studio:has(.depthSwitch) .tools{display:flex;align-items:center;gap:10px}
+.studio:has(.depthSwitch) .tools button{gap:4px}
+.studio.volume .screen{background:#fbfcff;border-color:#d6e0f0}
+.studio.volume .screen canvas{touch-action:none;aspect-ratio:760/410;cursor:grab}
+.studio.volume .screen canvas:active{cursor:grabbing}
+.studio.volume .screen canvas:focus-visible{outline-offset:-3px}
+.studio.volume .read b{color:var(--orange)}
+.studio.volume .read{border-color:var(--orange)}
+.studio.volume .instruction{color:#354969}
+.studio.volume .instruction:empty{display:none}
+.chip3{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;font:600 13px/1.3 Consolas,monospace;color:var(--blue);margin-left:11px;letter-spacing:.04em}
+.chip3 svg{stroke:currentColor;fill:none;stroke-width:1.5;width:16px;height:16px}
+@media(min-width:761px) and (max-width:1150px){
+ .studio:not(.expanded):has(.depthSwitch) .tools{gap:6px}
+ .studio:not(.expanded):has(.depthSwitch) .tools button{padding:2px}
+ .studio:not(.expanded):has(.depthSwitch) .seeKey:before{display:none}
+ .studio:not(.expanded) .orbit .ic{display:none}
+}
+@media(max-width:1050px){
+ .plotTop{gap:9px;font-size:14px}
+ .plotTop span{font-size:12px}
+ .atlasGrid{gap:28px 3.5%}
+ .spread p{font-size:15px}
+ .atlHead{gap:9px 18px;margin-bottom:25px}
+}
+@media(max-width:900px){
+ .studio:not(.expanded):has(.depthSwitch) .tools{gap:5px}
+ .studio:not(.expanded):has(.depthSwitch) .tools .ic{display:none}
+ .studio:not(.expanded) .depthSwitch button{padding:1px 3px}
+ .studio:has(.depthSwitch) .seeKey{font-size:14px}
+ .studio:has(.depthSwitch) .seeKey:before{display:none}
+ .studio:has(.depthSwitch) .labtop{gap:4px}
+}
+@media(max-width:720px){
+ .atlasGrid{grid-template-columns:minmax(0,1fr)}
+ .atl{padding-top:12px}
+ .atlHead{display:block;margin-top:5px}
+ .studio:has(.depthSwitch) .tools{gap:6px}
+ .studio:has(.depthSwitch) .tools button{padding-inline:1px}
+ .studio:has(.depthSwitch) .tools .ic{display:none}
+ .chip3 svg{display:none}
+ .chip3{font-size:12px;margin-left:7px}
+}
+@media(max-width:460px){
+ .studio:has(.depthSwitch) .tools button,.studio:has(.depthSwitch) .seeKey,.studio:has(.depthSwitch) .depthSwitch button{font-size:13px}
+ .studio:has(.depthSwitch) .tools{gap:8px}
+ .studio:has(.depthSwitch) .depthSwitch button{padding-inline:2px}
+ .nav nav a{font-size:13px}
+}
+@media(max-width:355px){
+ .studio:has(.depthSwitch) .tools{gap:5px}
+ .nav nav a{font-size:12px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .atlasGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .atl{padding-top:8px}
+ .atlHead{display:flex;align-items:center;gap:16px;margin:1px 0 16px}
+ .atlHead h1{font-size:25px}
+ .plotTop{font-size:13px;min-height:40px;padding:8px 0}
+ .spread h2{font-size:18px}
+ .spread p{font-size:14px;line-height:1.6}
+ .studio:not(.expanded):has(.depthSwitch) .tools .ic{display:inline-block}
+}
+</style>
 </head>
 <body>
 <header id="head"></header>
@@ -2319,7 +2403,8 @@ const demos={
 };
 function filmstrip(host,id,st,update){
   let seq=demos[id];
-  const button=document.createElement("button"),caption=host.querySelector(".instruction"),initial=caption.textContent;
+  const button=document.createElement("button"),caption=host.querySelector(".instruction");
+  const initial=()=>host.classList.contains("volume")?"":experiments[id].hint;
   const tools=host.querySelector(".tools");
   tools.prepend(button);button.className="watch";
   const narrow=()=>host.classList.contains("expanded")&&innerHeight<=540&&innerWidth>innerHeight;
@@ -2328,10 +2413,11 @@ function filmstrip(host,id,st,update){
     button.innerHTML=icon(playing?"pause":"play")+label;
   }
   function stop(){
-    cancelAnimationFrame(token);active=false;playing=false;index=0;caption.textContent=initial;render("演示");
+    cancelAnimationFrame(token);active=false;playing=false;index=0;caption.textContent=initial();render("演示");
   }
   function playFrame(){
-    const [params,text]=seq[index];
+    const [params,captionFrame]=seq[index];
+    const text=host.classList.contains("volume")?spaceCaption(id,params,captionFrame,st):captionFrame;
     const key=({dtft:"w",alias:"fs",zroc:"a",butter:"stop",noise:"a",response:"m",iir:"om",fir:"m"})[id];
     const from=st[key],to=params[key];
     const tween=index&&key&&!(id==="dtft"&&st.n===3)&&from!==to&&to!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -2344,8 +2430,8 @@ function filmstrip(host,id,st,update){
     function tick(now){
       if(!host.isConnected||!playing)return;
       if(tween){
-        const t=Math.min(1,(now-start)/duration),delta=experiments[id].controls[key].step;
-        const v=+(Math.round((from+(to-from)*t)/delta)*delta).toFixed(4);
+        const t=Math.min(1,(now-start)/duration),{min,step}=experiments[id].controls[key];
+        const v=+(min+Math.round((from+(to-from)*t-min)/step)*step).toFixed(5);
         if(st[key]!==v){st[key]=v;update()}
       }
       if(narrow())host.querySelector(".read").textContent=captionText;
@@ -2363,7 +2449,7 @@ function filmstrip(host,id,st,update){
     active=true;playing=true;render("暂停");playFrame();
   };
   function interrupt(e){
-    if(active&&e.target.closest("canvas,select,input,#reset"))stop();
+    if(active&&e.target.closest("canvas,select,input,#reset,.depthSwitch"))stop();
   }
   host.addEventListener("pointerdown",interrupt,true);
   host.addEventListener("input",interrupt,true);
@@ -2448,6 +2534,7 @@ function studio(id,host){
   const canvas=host.querySelector("canvas"),inputs=Array.from(host.querySelectorAll("[data-param]"));
   const get=k=>host.querySelector('[data-param="'+k+'"]');
   const liveReading=initReading(id,host);
+  const space=connectSpace(id,host,canvas,st,update);
   function update(){
     if(!host.isConnected)return;
     if(id==="dft"){
@@ -2461,10 +2548,12 @@ function studio(id,host){
         control.style.setProperty("--filled",100*(st[k]-item.min)/(control.max-item.min)+"%");
       }
     }
-    const g=surface(canvas,620,336);
+    const g=space?.active?true:surface(canvas,620,336);
     if(isWave)mixControls(host,st);
     if(g){
-      host.querySelector(".read").innerHTML=lab.draw(g,st);liveReading(st);
+      liveReading(st);
+      if(space?.active)space.draw();
+      else host.querySelector(".read").innerHTML=lab.draw(g,st);
       if(id==="dtft"&&$("#sixread")){
         const k=Math.round(st.w*3),exact=st.n===3&&Math.abs(st.w*3-k)<.00001;
         document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(exact&&+b.dataset.k===k%6)));
@@ -2485,7 +2574,7 @@ function studio(id,host){
   host.querySelector("#reset").onclick=()=>{
     for(const [k,item] of Object.entries(lab.controls))st[k]=item.value;
     if(isWave)st.samples=waveSamples(st.mode);
-    host.querySelector(".instruction").textContent=lab.hint;
+    host.querySelector(".instruction").textContent=space?.active?"":lab.hint;
     update();
   };
   const zoom=host.querySelector("#zoom");
@@ -2555,7 +2644,7 @@ function studio(id,host){
   const stopFilm=filmstrip(host,id,st,update);
   if(id==="dtft"){
     const hint=host.querySelector(".instruction");
-    const setHint=()=>{hint.textContent=st.n===3?"例题用六个样本。点击例题中的格子，或拖动角度，观察下方逐项计算。":lab.hint};
+    const setHint=()=>{hint.textContent=space?.active?"":st.n===3?"例题用六个样本。点击例题中的格子，或拖动角度，观察下方逐项计算。":lab.hint};
     host.switchSpectrum=k=>{
       if(k===null&&st.n!==3){stopFilm();return}
       stopFilm();st.n=k===null?0:3;st.w=k===null ? .25 : k/3;
@@ -2566,7 +2655,7 @@ function studio(id,host){
   }
   const obs=new ResizeObserver(update);
   obs.observe(canvas);update();
-  return ()=>{stopFilm();obs.disconnect();document.removeEventListener("keydown",exit);document.body.classList.remove("locked");document.querySelector("#head").inert=false};
+  return ()=>{space?.destroy();stopFilm();obs.disconnect();document.removeEventListener("keydown",exit);document.body.classList.remove("locked");document.querySelector("#head").inert=false};
 }
 
 </script>
@@ -4993,17 +5082,17 @@ const keys={
  samples:[["n","输出的样本编号。下图横轴表示 n。"],["x[n],y[n]","x 是原序列，y 是变换后的序列。方括号内是取值位置。"],["d","向右移动的格数。负值表示向左。"]],
  alias:[["f","每秒振动的次数，单位 Hz。"],["f_s,T","每秒取样次数与两次取样之间的时间，互为倒数。"],["\\Omega,\\omega","前者是每秒增加的角度，后者是每个采样间隔增加的角度。两者相差一个采样周期的乘数。"],["f_{\\rm alias}","采样后，在零到半个采样率之间能产生同一串余弦样本的频率。"]],
  lti:[["x[k]","第 k 拍的输入，图里第 0、1、2 拍分别是 1、2、3。"],["h[k]","只在第 0 拍输入一个 1，系统留下的原始响应。图里依次是 1、−1、0.5。"],["n,k","n 是想算的输出时刻。算某一拍时把 n 固定住，k 逐个走过输入样本。"],["h[n-k]","第 k 拍的输入到第 n 拍已经过去 n−k 拍，因此要查 h 的第 n−k 项。"],["y[n]","按列相乘，再把所有列加起来。底行列出算完的整串输出。"]],
- dtft:[["x[n]","小写 x 是第 n 拍的时域样本。"],["\\omega","从一个样本到下一个样本，相位走过的弧度。频谱的横坐标，可连续选择。"],["e^{-j\\omega n}","对照波在第 n 拍的值。实部是余弦，虚部是正弦的相反数。"],["X(e^{j\\omega})","全部样本乘对照波再相加。得到一个复数，其长度就是谱图上的高度。"],["X_N[k]","从整条频谱均匀读取 N 个值中的第 k 个，从 0 编号。原卷的 X(0) 在本题指第 0 格。"],["h[n], H(e^{j\\omega})","h 是系统的冲激响应。把 h 按照同一个公式变换，得到大写 H，也就是系统的频率响应。"]],
+ dtft:[["x[n]","小写 x 是第 n 拍的时域样本。"],["\\omega","从一个样本到下一个样本，相位走过的弧度。频谱的横坐标，可连续选择。"],["e^{-j\\omega n}","对照波在第 n 拍的值。实部是余弦，虚部是正弦的相反数。"],["X(e^{j\\omega})","全部样本乘对照波再相加。得到一个复数，它的模就是该频率的幅度。"],["X_N[k]","从整条频谱均匀读取 N 个值中的第 k 个，从 0 编号。原卷的 X(0) 在本题指第 0 格。"],["h[n], H(e^{j\\omega})","h 是系统的冲激响应。把 h 按照同一个公式变换，得到大写 H，也就是系统的频率响应。"]],
  zroc:[["z","复平面中的一个位置。离原点的距离是模，方向是角度。"],["a","让分母为零的极点。图中位于实轴。"],["\\mathrm{ROC}","让 Z 变换绝对收敛的所有 z。它决定原序列向哪边延伸。"],["|z|=1","单位圆。整圈都在系统函数的收敛域中，系统才稳定。"]],
  inverse:[["X(z)","把样本作为系数写成的式子。每一列对应其中一项。"],["k","希望取回的样本下标。"],["z^{k-1}","乘上这个因子，原来负 k 次幂的那一项会变成负一次幂。"],["\\oint,\\operatorname{coef}","沿收敛域内的圆逆时针积分，除以 2πj 后，结果就是负一次幂的系数。"]],
- dft:[["N","一圈均分成多少格。补零后 N 增大，原有四项不变。"],["k,\\omega_k","k 是格子的编号，角度等于格号乘每格宽度。"],["X_N[k]","第 k 格的复数频谱值。图中纵轴画它的模。"]],
+ dft:[["N","一圈均分成多少格。补零后 N 增大，原有四项不变。"],["k,\\omega_k","k 是格子的编号，角度等于格号乘每格宽度。"],["X_N[k]","第 k 个频点的复数值。平面图显示它的模，三维图还显示实部和虚部。"]],
  symmetry:[["N,k","这里一圈有 8 个格子。k 是你选的那个频率下标。"],["q=(-k)_N","反向走 k 格对应的编号，例如第 1 格对应第 7 格。"],["X^*[k]","星号在右上角表示共轭。实部保持不变，虚部变号。"]],
  circular:[["x[n],h[n]","两段输入都是连续的三个 1，从 0 开始。"],["N","输出一圈能放几个数。"],["y_{\\rm lin}[n],y_N[n]","线性卷积保持原有下标。循环卷积把相隔 N 的数叠加到同一位置。"]],
  bins:[["f_s","每秒采 64 个样本。"],["L","实际录下来的样本数。它决定观察了多长时间。"],["N","补零后参与 DFT 的总点数。"],["\\Delta f","相邻两个 DFT 频点的间隔，不等于能分开的最小音高差。"]],
  fft:[["E[k],O[k]","偶数位做一次短 DFT 得到 E，奇数位同理得到 O。"],["W_4^k","合并前给奇数组乘的旋转因子。k 取 0 和 1 时分别为 1、−j。"],["X[k], X[k+2]","同一对中间结果一加一减，同时得到两个输出。"]],
- response:[["\\omega","输入正弦的数字角频率，图中横轴。"],["m","相邻两点取平均的操作重复多少次。"],["|H(e^{j\\omega})|","输出幅度与输入幅度的比值。纵轴为 0.5 就是该频率的振幅减半。"]],
+ response:[["\\omega","输入波的数字角频率。平面图中沿横轴变化，三维图中每层对应一个频率。"],["m","相邻两点取平均的操作重复多少次。"],["|H(e^{j\\omega})|","输出幅度与输入幅度的比值。比值为 0.5 时该频率的振幅减半。"]],
  linear:[["h[n],N","上图的每个值都是冲激响应的一个系数，N 是系数总数。"],["H(1),H(-1)","频率响应在零频和半圈处的值。下图两个端点显示它们的绝对值。"],["(N-1)/2","首尾两项的中点，也是非零频段上的群延时。"]],
- fir:[["N","保留的系数个数。"],["\\omega_c","期望的截止频率，竖虚线对应的横坐标。"],["h_d[n],w[n]","理想响应与窗函数。逐项相乘后，再按系数和归一化得到下图的 h。"],["H(e^{j\\omega})","下图系数的 DTFT。上图把它的模换算成分贝。"]],
+ fir:[["N","保留的系数个数。"],["\\omega_c","期望的截止频率。"],["h_d[n],w[n]","理想响应与窗函数。逐项相乘后，再按系数和归一化得到 h。"],["H(e^{j\\omega})","冲激响应 h 的 DTFT。增益图将它的模换算成分贝。"]],
  iir:[["\\Omega,T","模拟角频率与采样间隔。两者相乘是一个采样间隔内的相位变化。"],["\\omega","数字角频率。纵轴用 π 作单位，读到 0.5 就是 π/2。"]],
  butter:[["\\omega_s,A_s","阻带从哪个角频率开始，以及从这里起至少压低多少分贝。"],["r","预畸变后的阻带与截止角频率之比。"],["N","达到指标的最低阶数。计算得到小数时向上取整。"]],
  mapping:[["s,p","s 是目标模拟滤波器的复频率，p 是代回低通原型的位置。"],["\\Omega_1,\\Omega_2","频带的两个边界。横轴单位是弧度每秒。"],["B,\\Omega_0","带宽为两边界之差，中心角频率是两边界的几何平均。"]],
@@ -5022,10 +5111,11 @@ function initReading(id,host){
  let prev="";
  return s=>{
    const [formula,text]=[formula1,window.formula2,window.formula3][dayOf(id)](id,s);
-   if(prev===formula+text)return;
-   prev=formula+text;
+   const key=formula+text+host.classList.contains("volume");
+   if(prev===key)return;
+   prev=key;
    panel.querySelector(".liveMath").innerHTML=math(formula,true);
-   panel.querySelector(".liveText").innerHTML=rich(text);
+   panel.querySelector(".liveText").innerHTML=rich(host.classList.contains("volume")?spaceViews[id][2]:text);
  };
 }
 
@@ -5088,7 +5178,7 @@ function notifyUser(s){$("#status").textContent=s;clearTimeout(noteTimer);noteTi
 const doneCount=arr=>arr.filter(id=>state.done[id]).length;
 function header(route){
   const current=route==="past"?"guide":["lesson","day",""].includes(route)?"home":route;
-  const links=[["home","学习路线"],["guide","考点速查"],["exam","模拟卷"],["notes","错题本"]];
+  const links=[["home","学习路线"],["space","三维实验"],["guide","考点速查"],["exam","模拟卷"],["notes","错题本"]];
   $("#head").innerHTML='<div class="frame nav"><a href="#home" class="brand" aria-label="知频首页"><svg viewBox="0 0 52 36" width="46" aria-hidden="true">'+
     [0,6,12].map(d=>'<path stroke="currentColor" stroke-width="3.2" fill="none" d="M1 '+(d+12)+'C9 '+(d+12)+' 10 '+d+' 17 '+d+' S28 '+(24+d)+' 35 '+(24+d)+' S44 '+(d+12)+' 51 '+(d+12)+'"/>').join("")+
     '</svg><strong>知频</strong><em>DSP</em></a><nav>'+links.map(([key,title])=>'<a href="#'+key+'" '+(current===key?'aria-current="page"':'')+'>'+title+'</a>').join("")+'</nav><button id="find" aria-label="搜索术语和考点">'+icon("search")+'<span>搜索术语</span><kbd>/</kbd></button></div>';
@@ -5097,7 +5187,7 @@ function header(route){
 function dayRows(day){
   const row=ids[day],mins=row.reduce((n,id)=>n+data[id].minutes,0);
   return '<div class="today"><span>'+desc[day]+'</span><span class="mono">'+icon("clock")+'约 '+mins+' 分钟　'+doneCount(row)+' / '+row.length+' 已学</span></div>'+
-    '<div class="rows">'+row.map(id=>'<a class="row" href="'+lessonLink(id)+'"><span class="counter">'+(state.done[id]?icon("check"):fmt(indexOf(id)+1))+'</span><canvas aria-hidden="true" data-mini="'+id+'"></canvas><div><b>'+titles[id]+'</b><small>'+data[id].checkpoints.slice(0,3).map(rich).join('　·　')+'</small></div><span class="time">'+data[id].minutes+' 分钟</span>'+icon("arrow")+'</a>').join("")+'</div>'+
+    '<div class="rows">'+row.map(id=>'<a class="row" href="'+lessonLink(id)+'"><span class="counter">'+(state.done[id]?icon("check"):fmt(indexOf(id)+1))+'</span><canvas aria-hidden="true" data-mini="'+id+'"></canvas><div><b>'+titles[id]+(spaceViews[id]?'<span class="chip3"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1 16 5 16 13 9 17 2 13 2 5ZM2 5 9 9 16 5M9 9V17"/></svg>3D</span>':'')+'</b><small>'+data[id].checkpoints.slice(0,3).map(rich).join('　·　')+'</small></div><span class="time">'+data[id].minutes+' 分钟</span>'+icon("arrow")+'</a>').join("")+'</div>'+
     '<div class="daily-end"><a class="plain" href="#review/'+day+'">收尾练习 · 5 道手算题 '+icon("pencil")+'</a>'+(day===2?'<a class="primary" href="#exam">开始整卷练习 '+icon("arrow")+'</a>':'<a class="primary" href="#day/'+(day+2)+'">转到第 '+(day+2)+' 天 '+icon("arrow")+'</a>')+'</div>';
 }
 function mini(canvas){
@@ -5181,7 +5271,8 @@ function lesson(id,tab){
   const box=$("#study");
   let step=0;
   function study(n){
-    const link=lessonLink(id,n);
+    const mode=location.hash.split("/")[3];
+    const link=mode==="3d"||mode==="2d"?"#lesson/"+id+"/"+n+"/"+mode:lessonLink(id,n);
     if(location.hash!==link)history.replaceState(null,"",link);
     document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.tab===n)));
     const next=(label,k)=>'<button class="go" data-next="'+k+'">'+label+icon("arrow")+'</button>';
@@ -5272,7 +5363,7 @@ const tasks={
   samples:["盯住最高的样本","橙点原来在 1。反折后它落在 −1，再右移两格就回到 1。变的是位置，高度仍为 3。"],
   alias:["让两条波穿过同一组点","20 Hz 的余弦，每秒只记 32 次。拿走点之间的线，12 Hz 的余弦也完全符合记录。这就是混叠。"],
   lti:["先固定输出时刻，再读三列","输入从第 0 拍开始，依次为 1、2、3。原始响应是 1、−1、0.5。算第 2 拍时，第 0 拍的输入已经过去两拍，所以要乘 $h[2]$。第 1 拍的输入乘 $h[1]$，刚到的输入乘 $h[0]$。"],
-  dtft:["先分清曲线和蓝点","样本为 $[1,2,0,0]$。选 $\\omega=\\pi/2$。第 0 拍贡献 1，第 1 拍贡献 $2e^{-j\\pi/2}=-2j$。两项相加得 $1-2j$，对应高度 $\\sqrt5$。再试 $\\pi/4$，这个角在两格之间，仍然能用同一公式计算。"],
+  dtft:["DTFT 与 DFT 的对应关系","样本为 $[1,2,0,0]$。选 $\\omega=\\pi/2$。第 0 拍贡献 1，第 1 拍贡献 $2e^{-j\\pi/2}=-2j$。两项相加得 $1-2j$，对应高度 $\\sqrt5$。改成 $\\omega=\\pi/4$，4 点 DFT 没有取这个频率。补零到 8 点后，$X_8[1]$ 就是这里的值。"],
   zroc:["同一个极点，两种结果","保留极点 0.6，只切换圆内和圆外。单位圆落在收敛域内时，冲激响应的绝对值总和有限，系统稳定。"],
   inverse:["从多项式里取出 3","把 k 调到 1。式子里只有 3 乘着 z 的负一次方，沿圆积分后只有这一项留下来。"],
   dft:["在曲线上再取四个点","从 4 点切到 8 点。原来的第 1 点变成第 2 点，数值仍为 1 − 2j。补零只是把取样间距减半。"],
@@ -5394,6 +5485,699 @@ function pastMistakes(){
 </script>
 <script>
 "use strict";
+(()=>{
+  const samples=240;
+  const xs=Array.from({length:samples+1},(_,i)=>i/samples);
+  const clamp=(v,m,M)=>Math.min(M,Math.max(m,v));
+  // Keep just the last surface of each type. Turning the view only projects cached samples.
+  const memo=new Map();
+  function family(id,key,count,generate){
+    const prev=memo.get(id);
+    if(prev?.key===key)return prev.layers;
+    const layers=Array.from({length:count},(_,i)=>{
+      const f=generate(i);
+      return {i,y:Float32Array.from(xs,f)};
+    });
+    memo.set(id,{key,layers});
+    return layers;
+  }
+  function frequencyMagnitude(signal,from,to,scale=1){
+    const re=new Float64Array(samples+1),im=new Float64Array(samples+1);
+    for(let j=0;j<=samples;j++){
+      const w=from+(to-from)*j/samples;
+      const cr=cos(w),ci=-sin(w);
+      let x=1,y=0,r=0,t=0;
+      for(const v of signal){
+        r+=v*x;t+=v*y;
+        const old=x;x=x*cr-y*ci;y=old*ci+y*cr;
+      }
+      re[j]=r;im[j]=t;
+    }
+    return (x,j)=>scale*Math.hypot(re[j],im[j]);
+  }
+  function dimensions(id,s){
+    let layers,sel,level=0,span=1.02,note,marks=[],guides=[],xLabels,legend,caption,format;
+    const ticks=[[0,"0"],[.25,"π/4"],[.5,"π/2"],[.75,"3π/4"],[1,"π"]];
+    xLabels=ticks;
+    if(id==="response"){
+      // Samples of the steady-state output. Fractional n only joins the integer samples.
+      layers=family(id,s.m,41,i=>{
+        const w=i*pi/40,amp=Math.abs(cos(w/2))**s.m;
+        return x=>amp*cos(w*(16*x-s.m/2));
+      });
+      sel=Math.round(s.w*40);
+      format=i=>"ω = "+(i===0?"0":i===40?"π":num(i/40,3)+"π");
+      xLabels=[0,4,8,12,16].map(n=>[n/16,String(n)]);
+      span=2;level=-1;
+      caption="各频率的输出  y[n]";legend="样本下标  n";
+      const gain=filterValues(id,s)(s.w);
+      for(let n=0;n<=16;n++)marks.push([n/16,layers[sel].y[n*15]]);
+      note="ω = "+(s.w?num(s.w)+"π":"0")+" 时，输入振幅为 1，经过 "+s.m+" 级平均后，输出振幅为 <b>"+num(gain,4)+"</b>。";
+    }else if(id==="bins"){
+      layers=family(id,1,49,i=>{
+        const L=16+i;
+        const signal=list(L,n=>cos(tau*8*n/64)+cos(tau*10*n/64));
+        return frequencyMagnitude(signal,tau*4/64,tau*14/64,2/L);
+      });
+      const L=16*2**s.l,N=L*[1,2,8][s.pad];sel=L-16;
+      format=i=>"L = "+(16+i);
+      xLabels=[4,6,8,10,12,14].map(x=>[(x-4)/10,String(x)]);
+      guides=[.4,.6];span=1.44;
+      const sig=list(L,n=>cos(tau*8*n/64)+cos(tau*10*n/64));
+      for(let i=Math.ceil(N*4/64);i<=N*14/64;i++)marks.push([(64*i/N-4)/10,2*amplitude(sig,i*tau/N)/L]);
+      caption="双音的幅度谱   2|X| / L";legend="频率  f (Hz)";
+      note="记录 <b>"+L+" 个样本</b>，频率间隔为 "+num(64/N,3)+" Hz。"+(L===16?"8 和 10 Hz 的两个峰还挤在一起。":"观察 8 和 10 Hz 附近的峰，再对比 16 个样本的那一层。");
+    }else if(id==="fir"){
+      layers=family(id,s.win+"-"+s.fc,29,i=>{
+        const h=firValues({m:7+i*2,fc:s.fc,win:s.win});
+        const f=frequencyMagnitude(h,0,pi);
+        return (x,j)=>Math.max(-72,db(f(x,j)));
+      });
+      level=-72;span=75;sel=(s.m-7)/2;guides=[s.fc];
+      format=i=>"N = "+(7+2*i);
+      marks=[[s.fc,Math.max(level,db(filterValues("fir",s)(s.fc)))]];
+      caption="FIR 增益  (dB)";legend="角频率  ω";
+      note=(s.win?"矩形窗":"汉明窗")+"，截止频率为 "+num(s.fc)+"π。当前保留 <b>"+s.m+" 项</b>。看各层从通带降到阻带的距离，低于 −72 dB 的部分画在底面。";
+    }else if(id==="butter"){
+      const count=30;
+      layers=family(id,1,count,i=>x=>1/Math.sqrt(1+Math.tan(pi*x/2)**(2*(i+1))));
+      const n=order(s);sel=n-1;guides=[.5,s.stop];format=i=>"N = "+(i+1);
+      const f=filterValues("butter",s);
+      marks=[[.5,1/Math.sqrt(2)],[s.stop,f(s.stop)]];
+      caption="巴特沃思幅度  |H|";legend="角频率  ω";
+      note="各阶曲线在 0.5π 都降到 0.707。当前 <b>"+n+" 阶</b>，在 "+num(s.stop)+"π 处的幅度为 "+num(f(s.stop),4)+"，衰减 "+num(-db(f(s.stop)))+" dB。";
+    }else if(id==="noise"){
+      layers=family(id,s.v,41,i=>{const a=i/20-1;return x=>s.v*(1+a*a+2*a*cos(tau*x))});
+      sel=Math.round((1+s.a)*20);span=4*s.v;
+      format=i=>"a = "+num(i/20-1);
+      xLabels=freqTicks.map(([f,t])=>[f/2,t]);
+      caption="输出功率谱  Sᵧ(ω)";legend="角频率  ω";
+      marks=[0,.5,1].map(x=>[x,layers[sel].y[x*samples]]);
+      note="当 a = "+num(s.a)+"，<b>Sᵧ(0) = "+num(s.v*(1+s.a)**2,4)+"，Sᵧ(π) = "+num(s.v*(1-s.a)**2,4)+"</b>。"+(s.a===0?"两端一样高，整条谱都是平的。":"功率集中在"+(s.a>0?"低频。":"高频。"));
+    }
+    return {layers,sel,marks,guides,span,level,xLabels,note,format,caption,legend};
+  }
+  function drawFan(g,s,cam,id){
+    const {c,line,txt,dot}=g;
+    const {layers,sel,marks,guides,span,level,xLabels,note,format,caption,legend}=dimensions(id,s);
+    const max=layers.length-1,turn=cam.yaw*pi/180,tilt=cam.pitch*pi/180;
+    const u=cos(turn),v=sin(turn),a=sin(tilt),b=cos(tilt);
+    // An orthographic view of a 3-D graph. x is the abscissa, z the slice index.
+    const W=565,D=302,H=id==="response"?173:177;
+    const sizeX=W*u+D*Math.abs(v),sizeY=(W*Math.abs(v)+D*u)*a+H*b;
+    const scale=Math.min(559/sizeX,302/sizeY);
+    const x0=317+scale*(-W*u/2-D*v/2),y0=204+scale*((-W*v/2+D*u/2)*a+H*b/2);
+    const dx=W*u*scale, dz=D*v*scale, dy=W*v*a*scale, sy=-D*u*a*scale, dh=-H*b*scale/span;
+    const P=(x,z,value=level)=>[x0+x*dx+z*dz,y0+x*dy+z*sy+(value-level)*dh];
+    const base=level===-1?0:level;
+    const plane=[P(0,0),P(1,0),P(1,1),P(0,1)];
+    c.beginPath();for(const p of plane)c.lineTo(...p);c.closePath();c.fillStyle="#f1f5ff";c.fill();
+    for(let i=0;i<=10;i++){
+      line([P(i/10,0),P(i/10,1)],"#bfcbe2",.85,[2,4]);
+      line([P(0,i/10),P(1,i/10)],"#c7d1e3",.85,[2,4]);
+    }
+    for(const x of guides)line([P(x,0),P(x,1)],"#627492",1.25,[5,4]);
+    const positions=[],hits=[];
+    for(let i=max;i>=0;i--){
+      const values=layers[i].y,z=i/max;
+      const points=xs.map((x,j)=>P(x,z,values[j]));positions[i]=points;
+      if(i%Math.max(1,Math.ceil(max/32))===0||i===sel)hits.push({i,points});
+      c.beginPath();
+      for(const p of points)c.lineTo(...p);
+      c.lineTo(...P(1,z,base));c.lineTo(...P(0,z,base));c.closePath();
+      c.fillStyle=id==="response"?"rgba(237,243,255,.39)":"rgba(240,245,255,.45)";c.fill();
+      if(i===sel)continue;
+      line(points,i===0?ink:i===max?blue:"rgba(23,74,223,.86)",i===0?2.55:i===max?2.2:1.18);
+    }
+    const z=sel/max;
+    const active=positions[sel];
+    line(active,"rgba(255,255,255,.94)",5.4);
+    line(active,orange,2.9);
+    for(const [x,value] of marks){
+      const [u,v]=P(x,z,value);
+      if(marks.length<4)line([[u,v],P(x,z,base)],"#c2501e",1.2,[2,3]);
+      dot(u,v,marks.length>30?1.9:3.3,orange);
+      if(marks.length<30){dot(u,v,4.35,"#fff");dot(u,v,3.2,orange)}
+    }
+    const edge=P(0,0),end=P(1,0);
+    line([edge,end],"#78859e",1.15);
+    for(const [x,label] of xLabels){
+      const [x1,y1]=P(x,0);
+      line([[x1,y1],[x1,y1+5]],muted,1.15);
+      txt(label,x1,y1+17,muted,17,"center");
+    }
+    const corner=P(0,0,level+span);
+    line([edge,corner],"#637a9e",1.12);
+    const ticks=level===-72?[-72,-36,0]:level===-1?[-1,0,1]:id==="noise"?[0,s.v*2,4*s.v]:[0,.5,1];
+    for(const val of ticks){
+      const [x,y]=P(0,0,val);
+      if(Math.abs(val-level)<1e-6&&level===0)continue;
+      line([[x-5,y],[x,y]],muted,1);
+      c.lineWidth=3;c.strokeStyle="#fff";c.font='500 16px Arial';c.textAlign='right';c.textBaseline='middle';c.strokeText(num(val),x-8,y);
+      txt(num(val),x-8,y,muted,16,"right");
+    }
+    txt(caption,24,23,ink,19,"left",650);
+    txt(legend,314,393,muted,17,"center",550);
+    const indices=[0,max,Math.round(max/2)].filter(i=>Math.abs(i-sel)>max*.11);
+    indices.push(sel);indices.sort((a,b)=>b-a);
+    const tags=indices.map(i=>{
+      const end=positions[i][samples];
+      return {i,x:end[0],y:end[1],hy:end[1]};
+    }).sort((a,b)=>a.y-b.y);
+    for(let j=0;j<tags.length;j++)tags[j].hy=clamp(Math.max(j?tags[j-1].hy+34:50,tags[j].hy),44,359-(tags.length-1-j)*34);
+    for(const r of tags){
+      const col=r.i===sel?orange:r.i===0?ink:blue;
+      line([[r.x,r.y],[610,r.y],[620,r.hy],[630,r.hy]],col,1.3);
+      dot(r.x,r.y,3.7,col);txt(format(r.i),636,r.hy,col,17,"left",650);
+    }
+    cam.hit=(x,y)=>{
+      for(const t of tags)if(x>615&&Math.abs(t.hy-y)<20)return t.i;
+      let best=22,answer;
+      for(const {i,points} of hits){
+        const j=clamp(Math.round((x-points[0][0])*samples/dx),0,samples);
+        for(let jj=Math.max(0,j-2);jj<=Math.min(samples,j+2);jj++){
+          const q=points[jj],dist=Math.hypot(q[0]-x,q[1]-y);
+          if(dist<best){best=dist;answer=i}
+        }
+      }
+      return answer;
+    };
+    return note;
+  }
+  window.spatialField=drawFan;
+})();
+
+</script>
+<script>
+"use strict";
+// The curved sheet consists of the radii λ·X(ω) for 0 ≤ λ ≤ 1.
+window.spatialFourier=function(g,s,cam,id){
+  const six=id==="dtft"&&s.n===3;
+  const seq=six?sixSamples:seq4,N=six?6:4*2**s.n,t=id==="dft"?s.k/N:s.w/2;
+  const index=Math.round(t*N),onGrid=Math.abs(t*N-index)<1e-5;
+  const [re,im]=ft(seq,tau*t),R=Math.hypot(re,im),limit=six?5.5:3;
+  const yaw=cam.yaw*pi/180,pitch=cam.pitch*pi/180;
+  const ca=cos(yaw),sa=sin(yaw),cp=cos(pitch),sp=sin(pitch);
+  const {txt,dot,line,arrow,ring,c}=g;
+  const deg=onGrid&&six?(sixLocations[index]||"2π"):t===0?"0":t===.5?"π":num(2*t,5)+"π";
+  const reColor="#087667",imColor="#734bc2",weak="#adbfd9";
+  txt("ω = "+deg,18,24,ink,21,"left",680);
+  if(onGrid)txt("k = "+index%N,189,24,orange,19,"left",650);
+  line([[412,24],[446,24]],blue,3);
+  txt("DTFT 轨迹",458,24,ink,18);
+  dot(585,24,5,ink);
+  txt(N+" 个 DFT 频点",600,24,ink,18);
+  // Oblique horizontal axes, with both complex components in the same units.
+  const span=5.2,tilt=.48;
+  const across=span*ca+2*Math.abs(sa),high=span*tilt*Math.abs(sa)*sp+2*(ca*sp+cp);
+  const map=(u,r,i)=>{
+    const x=(u-.5)*span;
+    return [380+657*(x*ca-r/limit*sa)/across,
+      197+263*(x*tilt*sa*sp+r/limit*ca*sp-i/limit*cp)/high];
+  };
+  const axis=u=>map(u,0,0);
+  const floor=(u,r)=>map(u,r*limit,-limit);
+  // Thin perspective grid below the helix.
+  for(let j=0;j<=16;j++)line([floor(j/16,-1),floor(j/16,1)],j%4?"#d2dcec":weak,1,[2,4]);
+  for(let j=0;j<=8;j++)line([floor(0,j/4-1),floor(1,j/4-1)],j===8?weak:"#ced9e8",1,j===8?[]:[2,4]);
+  for(let j=0;j<=4;j++){
+    const [x,y]=floor(j/4,1);
+    txt(["0","π/2","π","3π/2","2π"][j],x,y+18,muted,17,"center",500);
+  }
+  for(const u of [0,1]){
+    line([axis(u),map(u,0,-limit)],weak,1,[3,4]);
+    line([map(u,-limit,0),map(u,limit,0)],weak,1);
+    line([map(u,0,-limit),map(u,0,limit)],weak,1);
+  }
+  // The guides are drawn at the same frequency as the orange radius.
+  const origin=axis(t),A=map(t,re,0),B=map(t,0,im),P=map(t,re,im);
+  const section=[map(t,-limit,-limit),map(t,limit,-limit),map(t,limit,limit),map(t,-limit,limit)];
+  c.beginPath();for(const p of section)c.lineTo(...p);c.closePath();
+  c.fillStyle="rgba(245,126,70,.06)";c.fill();
+  line([...section,section[0]],"rgba(213,91,38,.50)",1,[5,4]);
+  const arc=list(321,i=>[i/320,...ft(seq,tau*i/320)]);
+  for(let j=1;j<=27;j++){
+    const a=j/28;
+    line(arc.map(([u,r,v])=>map(u,r*a,v*a)),j%7?"rgba(28,83,236,.44)":"rgba(28,83,236,.68)",j%7?.82:1.2);
+  }
+  for(let i=0;i<=320;i+=5){
+    const [u,r,v]=arc[i];
+    line([axis(u),map(u,r,v)],"rgba(38,96,229,.20)",.88);
+  }
+  line(arc.map(p=>map(...p)),blue,3.3);
+  arrow(...axis(0),...axis(1),ink,1.7);
+  const end=axis(1);
+  txt("ω",end[0]+13,end[1],ink,20,"left",650);
+  for(let k=0;k<N;k++){
+    const loc=k/N,p=map(loc,...ft(seq,tau*loc));
+    line([axis(loc),p],"rgba(14,34,76,.45)",1,[3,3]);
+    dot(...p,N>16?4.3:6,"#fff");dot(...p,N>16?3.1:4.4,ink);
+  }
+  const realTip=map(t,limit,0),imagTip=map(t,0,limit);
+  line([map(t,-limit,0),realTip],reColor,1.45,[4,4]);
+  line([map(t,0,-limit),imagTip],imColor,1.45,[4,4]);
+  function labelAxis(tip,title,col,dx,dy){
+    const [x,y]=tip;
+    const d=Math.hypot(x-origin[0],y-origin[1]),m=Math.min(1,12/d);
+    arrow(x+(origin[0]-x)*m,y+(origin[1]-y)*m,x,y,col,1.8);
+    const a=x+dx,b=Math.min(319,Math.max(56,y+dy));
+    c.save();c.fillStyle="rgba(250,252,255,.85)";c.fillRect(a-14,b-10,28,20);
+    txt(title,a,b,col,17,"center",700);c.restore();
+  }
+  labelAxis(realTip,"Re",reColor,sa>0?-16:16,9);
+  labelAxis(imagTip,"Im",imColor,0,-14);
+  line([A,P],imColor,1.9,[4,3]);line([B,P],reColor,1.9,[4,3]);
+  line([origin,A],reColor,3);line([origin,B],imColor,3);
+  line([origin,P],"#fff",6);line([origin,P],orange,3.6);
+  dot(...origin,4.2,ink);
+  dot(...P,8,"#fff");dot(...P,6,orange);
+  if(onGrid)ring(...P,9.6,ink,1.6);
+  line([[17,365],[743,365]],grid,1);
+  txt("实部  Re X = "+num(re,3),20,385,reColor,18,"left",650);
+  txt("虚部  Im X = "+num(im,3),273,385,imColor,18,"left",650);
+  txt("幅度  |X| = "+num(R,3),537,385,orange,18,"left",650);
+  return "ω = "+deg+" 时，X(e<sup>jω</sup>)"+(onGrid?" = X<sub>"+N+"</sub>["+index%N+"]":"")+" = <b>"+complex(re,im)+"</b>。";
+};
+
+</script>
+<script>
+"use strict";
+window.spatialSum=function(g,s,cam){
+  const {c,line,txt,dot,ring}=g;
+  const n=Math.max(0,Math.min(4,Math.round(s.n))),x=[1,2,3],h=[1,-1,.5];
+  const rows=x.map((v,k)=>list(5,i=>v*(h[i-k]??0)));
+  rows.push(list(5,i=>rows.reduce((a,r)=>a+r[i],0)));
+  const degrees=Math.PI/180,Y=cam.yaw*degrees,P=cam.pitch*degrees;
+  const C=Math.cos(Y),S=Math.sin(Y),U=Math.sin(P),V=Math.cos(P);
+  // Orthographic projection. x = output index, z = contribution layer, y = sample value.
+  const z=[3.45,2.45,1.45,0],dx=106,dz=110,dy=16;
+  const project=(i,k,a=0,d=0)=>[
+    dx*i*C+dz*(z[k]+d)*S,
+    (dx*i*S-dz*(z[k]+d)*C)*U-dy*a*V
+  ];
+  const bounds=[];
+  for(let k=0;k<4;k++){
+    for(let i=0;i<=4;i++){
+      for(const d of [-.1,.1]){
+        bounds.push(project(i,k,0,d),project(i,k,rows[k][i],d));
+      }
+    }
+    bounds.push(project(n,k,3.2),project(n,k,-3.2));
+  }
+  const xs=bounds.map(v=>v[0]),ys=bounds.map(v=>v[1]);
+  const left=Math.min(...xs),top=Math.min(...ys);
+  const sx=450/(Math.max(...xs)-left),sy=269/(Math.max(...ys)-top);
+  const pt=(i,k,a=0,d=0)=>{
+    const [u,v]=project(i,k,a,d);
+    return [56+(u-left)*sx,64+(v-top)*sy];
+  };
+  function fill(p,col){
+    c.beginPath();for(const v of p)c.lineTo(...v);c.closePath();c.fillStyle=col;c.fill();
+  }
+  const accent="#d95112",soft="#afc4ed",faint="#d3dfef";
+  txt("输入   x[k] = [1, 2, 3]",22,25,ink,19,"left",650);
+  txt("原始响应   h[k] = [1, −1, 0.5]",242,25,ink,19,"left",650);
+  txt("当前截面   n = "+n,736,25,accent,19,"right",650);
+  line([[18,45],[740,45]],grid,1);
+  for(let i=0;i<=4;i+=.5)line([pt(i,0),pt(i,3)],faint,1,[3,4]);
+  for(let k=0;k<4;k++){
+    line([pt(0,k),pt(4,k)],k===3?ink:soft,k===3?1.8:1.3);
+  }
+  const section=[pt(n,0,3.2),pt(n,3,3.2),pt(n,3,-3.2),pt(n,0,-3.2)];
+  fill(section,"rgba(250,128,53,.09)");
+  line([...section,section[0]],"#edaa81",1.1,[5,4]);
+  line([pt(n,0),pt(n,3)],orange,1.6,[4,4]);
+  const colors=["#225add","#194de3","#1343bc",ink];
+  for(let k=0;k<4;k++){
+    const row=rows[k],col=colors[k];
+    const ridge=d=>row.map((v,i)=>pt(i,k,v,d));
+    // Fine blue guide lines follow the discrete samples. Only the stems are sample values.
+    const width=k===3?.085:.06;
+    for(let j=0;j<5;j++)line(ridge(width*(1-j/2)),k===3?"#91a3c4":"#9cbaff",.8);
+    for(let i=0;i<4;i++){
+      if(!row[i]&&!row[i+1])continue;
+      const pair=[pt(i,k,row[i]),pt(i+1,k,row[i+1])];
+      fill([...pair,pt(i+1,k),pt(i,k)],k===3?"rgba(30,53,90,.11)":"rgba(49,107,240,.11)");
+      line(pair,col,k===3?2.3:1.55);
+    }
+    for(let i=0;i<5;i++){
+      const p=pt(i,k),q=pt(i,k,row[i]);
+      const color=i===n?orange:col;
+      line([p,q],color,i===n?3.8:2);
+      dot(...p,2.3,color);
+      dot(...q,i===n?5.7:3.8,color);
+      if(k===3)txt(String(i),q[0],Math.max(p[1],q[1])+20,i===n?accent:ink,18,"center",700);
+    }
+    const first=pt(0,k);
+    txt(k<3?"k="+k:"y",first[0]-12,first[1],col,17,"right",600);
+  }
+  for(let k=0;k<4;k++){
+    const q=pt(n,k,rows[k][n]);
+    dot(...q,5.7,orange);ring(...q,6.7,"#fff",1.7);ring(...q,8,orange,1);
+  }
+  line([[527,63],[527,352]],grid,1);
+  const hsub=j=>j<0?"("+num(j)+")":num(j);
+  for(let k=0;k<3;k++){
+    const t=76+k*66,a=h[n-k]??0;
+    txt("k = "+k+"    "+x[k]+" × h["+num(n-k)+"]",546,t,colors[k],18,"left",600);
+    txt(x[k]+" × "+hsub(a),546,t+27,muted,18);
+    txt("= "+num(rows[k][n]),734,t+27,accent,20,"right",650);
+  }
+  line([[544,262],[736,262]],grid,1.5);
+  txt("合计   y["+n+"]",546,292,ink,20,"left",650);
+  txt(num(rows[3][n]),734,292,ink,24,"right",700);
+  txt("超出原序列的项取 0",546,332,muted,17);
+  const sum=rows.slice(0,3).map(v=>hsub(v[n])).join("  +  ");
+  txt("输出下标  n",22,387,muted,17);
+  txt("y["+n+"]  =  "+sum+"  =  "+num(rows[3][n]),734,387,ink,21,"right",650);
+  return "固定 n = "+n+"，沿切面把三层的 x[k]h[n−k] 相加，得到 <b>y["+n+"] = "+num(rows[3][n])+"</b>。";
+};
+
+</script>
+<script>
+"use strict";
+window.spatialZ = function(g,s,cam){
+  const {c,line,txt,dot,arrow}=g;
+  const a=+s.a, inside=+s.side===1, ok=inside?a>1:a<1;
+  const angle=cam.yaw*Math.PI/180, tilt=cam.pitch*Math.PI/180;
+  const C=Math.cos(angle),S=Math.sin(angle),P=Math.sin(tilt),Q=Math.cos(tilt);
+  const A=+a.toFixed(3),radius=2.2,cap=4;
+  const navy="#11264a",azure="#174ee5",hot="#d24d17",quiet="#526887";
+  const accent=ok?"#007764":"#a04725";
+  // Orthographic camera. The vertical axis has 0.43 times the plane's scale.
+  const height=(x,y)=>Math.hypot(x,y)/Math.hypot(x-a,y);
+  const raw=(x,y,h=0)=>[C*x+S*y,(S*x-C*y)*P-.43*Q*h];
+  const lower=2.4*P;
+  let upper=-2.4*P;
+  for(let i=0;i<128;i++){
+    const t=i*Math.PI/64,x=radius*Math.cos(t),y=radius*Math.sin(t);
+    upper=Math.min(upper,raw(x,y,Math.min(cap,height(x,y)))[1],
+      raw((16+4*Math.cos(t))*a/15,4*a*Math.sin(t)/15,cap)[1]);
+  }
+  const scale=Math.min(105,346/(lower-upper)),cx=268,cy=205-(lower+upper)*scale/2;
+  const point=(x,y,h=0)=>{const [u,v]=raw(x,y,h);return [cx+scale*u,cy+scale*v]};
+  const circle=(r,z=0,xc=0)=>Array.from({length:161},(_,i)=>point(xc+r*Math.cos(i*Math.PI/80),r*Math.sin(i*Math.PI/80),z));
+  const boundary=circle(a),rim=circle(radius),unit=circle(1);
+  c.save();
+  c.beginPath();
+  for(const shape of inside?[boundary]:[rim,boundary]){
+    c.moveTo(...shape[0]);shape.forEach(p=>c.lineTo(...p));c.closePath();
+  }
+  c.fillStyle="rgba(40,104,255,.16)";c.fill("evenodd");
+  line(rim,"#acbcd6",1);
+  line(boundary,azure,1.7,[3,4]);
+  // Mesh rows are sections at constant camera depth. Outside the ROC the rational
+  // function still has values, but the corresponding series cannot be used there.
+  function stroke(points,weight=1){
+    let prev=null,run=[];
+    const paint=()=>{if(prev&&run.length>1)line(run,prev===1?"rgba(19,74,231,.82)":"rgba(120,141,176,.51)",weight*(prev===1?1.13:.95))};
+    for(const [x,y] of points){
+      const v=height(x,y);
+      const active=inside?Math.hypot(x,y)<a:Math.hypot(x,y)>a;
+      const kind=v>cap?0:active?1:2;
+      const p=point(x,y,Math.min(cap,v));
+      if(kind!==prev){
+        paint();
+        run=kind?[p]:[];
+        prev=kind;
+      }else if(kind)run.push(p);
+    }
+    paint();
+  }
+  for(let j=1;j<66;j++){
+    const d=radius*(1-j/33),w=Math.sqrt(radius*radius-d*d);
+    const row=[];
+    for(let i=0;i<=158;i++){
+      const u=w*(i/79-1);
+      row.push([C*u-S*d,S*u+C*d]);
+    }
+    stroke(row);
+  }
+  c.save();c.globalAlpha=.47;
+  for(let j=1;j<24;j++){
+    const u=radius*(j/12-1),w=Math.sqrt(radius*radius-u*u),row=[];
+    for(let i=0;i<=120;i++){
+      const d=w*(i/60-1);
+      row.push([C*u-S*d,S*u+C*d]);
+    }
+    stroke(row,.8);
+  }
+  c.restore();
+  // Additional rays near the pole keep a small clipped peak legible.
+  for(let j=0;j<20;j++){
+    const phi=j*Math.PI/10, row=[];
+    for(let i=0;i<48;i++){
+      const r=a*(4/15+i/110),x=16*a/15+r*Math.cos(phi),y=r*Math.sin(phi);
+      if(Math.hypot(x,y)<=radius)row.push([x,y]);
+    }
+    stroke(row,.77);
+  }
+  // Exact intersection of |z| = 4|z−a| with the clipping plane.
+  line(circle(4*a/15,cap,16*a/15),hot,1.7);
+  const axis=function(x,y,name){
+    const tip=point(2.32*x,2.32*y);
+    arrow(...point(-2.25*x,-2.25*y),...tip,navy,1.25);
+    const tx=Math.max(29,Math.min(501,tip[0])),ty=tip[1]+(tip[1]>cy?13:-13);
+    c.lineWidth=4;c.strokeStyle="#f8faff";c.font="600 17px Arial, 'Microsoft YaHei', sans-serif";c.textAlign="center";c.textBaseline="middle";
+    c.strokeText(name,tx,ty);txt(name,tx,ty,navy,17,"center",600);
+  };
+  axis(1,0,"实轴");axis(0,1,"虚轴");
+  line(unit,"white",4);
+  line(unit,navy,2,[6,5]);
+  const section=[];
+  function flush(){
+    if(section.length>1){line(section,"rgba(255,255,255,.95)",5);line(section,accent,2.8,ok?[]:[5,5]);}
+    section.length=0;
+  }
+  for(let i=0;i<=300;i++){
+    const t=Math.PI*i/150,x=Math.cos(t),y=Math.sin(t),h=height(x,y);
+    if(h>cap){flush();continue}
+    const p=point(x,y,h);
+    if(i%25===0)line([point(x,y),p],accent,1,[2,4]);
+    section.push(p);
+  }
+  flush();
+  const [u,v]=point(a,0);
+  line([[u,v],point(a,0,cap)],hot,1.7,[4,4]);
+  dot(u,v,8,"white");
+  for(const dir of [-1,1])line([[u-5,v+5*dir],[u+5,v-5*dir]],hot,3);
+  const left=535;
+  const label=(t,y,color=navy,size=18,weight=500)=>txt(t,left,y,color,size,"left",weight);
+  label("曲面高度",45,quiet);
+  label("|z / (z − a)|",76,navy,24,650);
+  label("峰顶超过 4 的部分省略",109,quiet,17);
+  line([[left,136],[732,136]],"#bdd0e7",1);
+  label("×   极点  a = "+A,164,hot,19,650);
+  label("蓝区   |z| "+(inside?"< ":"> ")+A,201,azure,18,600);
+  label("灰线   收敛域外",232,quiet,17);
+  line([[left,265],[left+25,265]],navy,2,[5,4]);
+  txt("单位圆   |z| = 1",left+34,265,navy,17);
+  line([[left,304],[left+25,304]],accent,3,ok?[]:[4,4]);
+  txt(ok?"有效的幅频响应":"仅为代数值",left+34,304,accent,17,"left",600);
+  label(ok?"稳定 · 可读频响":"不稳定 · 无频响",353,accent,21,650);
+  c.restore();
+  if(A===1)return "极点 <b>a = 1</b> 正好在单位圆上，ω = 0 时分母为零，系统不稳定。";
+  return ok?"单位圆在收敛域内。沿绿线读到的就是 <b>|H(eʲω)|</b>，直流增益为 1 / |1 − a| ≈ <b>"+(+((1/Math.abs(1-a)).toFixed(2)))+"</b>。":"单位圆不在收敛域内，代入 <b>|z| = 1</b> 得到的虚线不能当作系统的幅频响应。";
+};
+
+</script>
+<script>
+"use strict";
+const spaceViews={
+ response:["相邻平均如何削弱高频","低频相邻两拍的值很接近。高频相邻两拍常常正负相反，取平均时会互相抵消。","每层输入为 $x[n]=\\cos(\\omega n)$，输出为 $y[n]=|H|\\cos[\\omega(n-m/2)]$。"],
+ dtft:["复数频谱的实部与虚部","固定一个角频率，实部和虚部就确定了一个点。改变频率，这些点连成一条曲线。","截面坐标是 $\\operatorname{Re}X$ 和 $\\operatorname{Im}X$，到频率轴的距离是 $|X|$。"],
+ dft:["从频谱上取 N 个点","同一个 π/2，在 4 点 DFT 中对应 k = 1，在 8 点 DFT 中对应 k = 2。","第 $k$ 个点取自 $\\omega_k=2\\pi k/N$，即 $X_N[k]=X(e^{j\\omega_k})$。"],
+ bins:["分开 8 Hz 和 10 Hz","补零让频点更密。延长录音时间，两个靠近的谱峰才更容易分开。","每层用 $L$ 个实测样本。补零到 $N$ 点后，采样位置为 $f_k=kf_s/N$。"],
+ lti:["三个输入样本叠成一次输出","每个输入样本都会产生一串响应。把同一时刻的三项加起来，就得到这一拍的输出。","第 $k$ 层为 $x[k]h[n-k]$。固定 $n$，沿截面相加得到 $y[n]$。"],
+ zroc:["极点、收敛域与单位圆","极点附近的曲面最高。只有单位圆完整落在收敛域内，才能沿圆读出频响。","底面是 $z$ 平面，高度是 $|z/(z-a)|$。单位圆上 $z=e^{j\\omega}$。"],
+ fir:["窗长与过渡带","窗长增加时，通带到阻带的过渡通常更窄。换窗也会改变阻带的起伏。","每层有 $N$ 个系数，高度为 $20\\log_{10}|H(e^{j\\omega})|$，单位是 dB。"],
+ butter:["巴特沃思滤波器的阶数","截止频率固定。阻带边缘越靠近截止频率，达到同一衰减要求所需的阶数越高。","每层的阶数 $N$ 不同。在阻带边缘须满足 $|H(e^{j\\omega_s})|\\le 10^{-A_s/20}$。"],
+ noise:["白噪声加上前一拍","前一拍的权重为正时，低频更强。权重为负时，高频更强。","各层的系数 $a$ 不同。谱高 $S_y(\\omega)=R_y[0]+2R_y[1]\\cos\\omega$。"]
+};
+const sceneLink=id=>"#lesson/"+id+"/0/3d";
+function renderSpace(g,s,cam,id){
+ if(id==="dtft"||id==="dft")return window.spatialFourier(g,s,cam,id);
+ if(id==="zroc")return window.spatialZ(g,s,cam);
+ if(id==="lti")return window.spatialSum(g,s,cam);
+ return window.spatialField(g,s,cam,id);
+}
+function startCam(id){
+ return {yaw:id==="response"?19:id==="bins"?18:22,pitch:id==="response"?28:id==="noise"?30:24};
+}
+function spatialPage(){
+ const order=Object.keys(spaceViews);
+ main.innerHTML='<div class="frame atl"><div class="crumbs"><a href="#home">'+icon("back")+'学习路线</a></div>'+
+  '<div class="atlHead"><h1>三维实验</h1></div>'+
+  '<div class="atlasGrid">'+order.map((id,i)=>{
+   const [name,note]=spaceViews[id];
+   return '<a href="'+sceneLink(id)+'" class="spread" data-world="'+id+'"><div class="plotTop"><span>DAY 0'+(dayOf(id)+1)+'　/　'+fmt(indexOf(id)+1)+'</span><b>'+titles[id]+'</b>'+icon("diag")+'</div><canvas width="760" height="410" aria-hidden="true"></canvas><h2>'+name+'</h2><p>'+note+'</p></a>'
+  }).join("")+'</div></div>';
+ let cleanup=[];
+ main.querySelectorAll(".spread").forEach(el=>{
+   const id=el.dataset.world,canvas=el.querySelector("canvas");
+   const s=Object.fromEntries(Object.entries(experiments[id].controls).map(([k,v])=>[k,v.value]));
+   if(id==="bins")s.l=1;
+   if(id==="noise")s.a=0;
+   if(id==="fir")s.win=1;
+   const home=startCam(id),cam={...home};
+   let handle=0;
+   const draw=()=>{const g=surface(canvas,760,410);if(g)renderSpace(g,s,cam,id)};
+   function request(yaw,pitch){
+     cam.yaw=yaw;cam.pitch=pitch;
+     if(!handle)handle=requestAnimationFrame(()=>{handle=0;if(el.isConnected)draw()});
+   }
+   canvas.onpointermove=e=>{
+     if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+     const r=canvas.getBoundingClientRect();
+     request(home.yaw+((e.clientX-r.left)/r.width-.5)*21,home.pitch+((e.clientY-r.top)/r.height-.5)*10);
+   };
+   canvas.onpointerleave=()=>request(home.yaw,home.pitch);
+   draw();
+   const obs=new ResizeObserver(([entry])=>{
+     const ratio=Math.min(2.5,devicePixelRatio||1);
+     if(canvas.width!==Math.round(entry.contentRect.width*ratio)||canvas.height!==Math.round(entry.contentRect.height*ratio))request(cam.yaw,cam.pitch);
+   });
+   obs.observe(canvas);
+   cleanup.push(()=>{obs.disconnect();cancelAnimationFrame(handle)});
+ });
+ closeView=()=>cleanup.forEach(fn=>fn());
+}
+function connectSpace(id,host,canvas,st,update){
+ if(!spaceViews[id])return null;
+ const $s=sel=>host.querySelector(sel);
+ const mode=location.hash.split("/")[3];
+ const home=startCam(id),cam={...home};
+ let active=mode==="3d"||mode!=="2d"&&["bins","response","fir","noise","butter","zroc"].includes(id);
+ const control=document.createElement("div");
+ control.className="depthSwitch";
+ control.innerHTML='<button data-view="2d">平面</button><button data-view="3d">三维</button>';
+ const label=document.createElement("button");
+ label.className="orbit";
+ label.setAttribute("aria-label","自动转动视角");
+ label.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.5"/><path d="m17 4 3.8 1-1 4"/></svg><span>环视</span>';
+ const info=$s(".instruction"),defaultHint=experiments[id].hint;
+ $s(".seeKey").after(control);$s(".tools").prepend(label);
+ const normalLabel=canvas.getAttribute('aria-label');
+ let frame=0,animation=0,spinning=false,drag=null,last=0;
+ function setView(){
+   host.classList.toggle("volume",active);
+   control.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.view==="3d")===active)));
+   canvas.setAttribute("aria-label",active?spaceViews[id][0]+"。拖动或使用方向键转动视角，双击复位。":normalLabel);
+   canvas.tabIndex=active?0:-1;
+   label.hidden=!active;
+   label.setAttribute("aria-pressed",String(spinning));
+   info.textContent=active?"":defaultHint;
+ }
+ function showCam(){
+   const g=surface(canvas,760,410);
+   if(g&&active&&host.isConnected){
+     const v=renderSpace(g,st,cam,id);
+     if($s(".read").innerHTML!==v)$s(".read").innerHTML=v;
+   }
+ }
+ function stop(){
+   cancelAnimationFrame(animation);spinning=false;
+   label.setAttribute("aria-pressed","false");
+   label.querySelector('span').textContent="环视";
+   label.setAttribute("aria-label","自动转动视角");
+ }
+ function refresh(){
+   if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(active)showCam()});
+ }
+ function homePose(){stop();Object.assign(cam,home);refresh()}
+ function turn(y,p){
+   cam.yaw=Math.max(-42,Math.min(58,y));cam.pitch=Math.max(10,Math.min(58,p));refresh();
+ }
+ label.onclick=()=>{
+   if(spinning)return stop();
+   spinning=true;label.setAttribute("aria-pressed","true");label.querySelector('span').textContent="停转";label.setAttribute("aria-label","停止转动视角");
+   const from={...cam};let phase=0;
+   last=performance.now();
+   function move(now){
+     if(!spinning||!active||!host.isConnected)return;
+     if(now-last>33){
+       if(!document.hidden&&canvas.getBoundingClientRect().bottom>0){
+         phase+=Math.min(60,now-last)/1000;
+         const r=Math.min(1,phase/1.3);
+         cam.yaw=from.yaw*(1-r)+(14+30*Math.sin(phase*.48))*r;
+         cam.pitch=from.pitch*(1-r)+(27+10*Math.sin(phase*.73))*r;
+         showCam();
+       }
+       last=now;
+     }
+     animation=requestAnimationFrame(move);
+   }
+   animation=requestAnimationFrame(move);
+ };
+ function syncLink(){
+   const parts=location.hash.split('/');
+   if(parts[0]==="#lesson"&&parts[1]===id)history.replaceState(null,"","#lesson/"+id+"/"+(parts[2]||0)+"/"+(active?"3d":"2d"));
+ }
+ control.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
+   const use=btn.dataset.view==="3d";
+   if(use===active)return;
+   stop();active=use;setView();update();syncLink();
+ });
+ $s("#reset").addEventListener("click",()=>{if(active){homePose();setView()}});
+ canvas.addEventListener("pointerdown",e=>{
+   if(!active||!e.isPrimary||e.button!==0)return;
+   e.stopImmediatePropagation();stop();canvas.setPointerCapture(e.pointerId);
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch,moved:false};
+ },true);
+ canvas.addEventListener("pointermove",e=>{
+   if(!active)return;
+   e.stopImmediatePropagation();
+   if(!drag||drag.id!==e.pointerId)return;
+   const rect=canvas.getBoundingClientRect();
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   if(!drag.moved&&Math.hypot(dx,dy)<3)return;
+   drag.moved=true;
+   turn(drag.yaw+dx*100/rect.width,drag.pitch-dy*58/rect.height);
+ },true);
+ function pick(e){
+   if(!cam.hit)return;
+   const r=canvas.getBoundingClientRect(),i=cam.hit((e.clientX-r.left)*760/r.width,(e.clientY-r.top)*410/r.height);
+   if(!Number.isInteger(i))return;
+   const prop={response:["w",Math.round(i/2)*.05],bins:["l",i<8?0:i<32?1:2],noise:["a",i/20-1],fir:["m",7+2*i]}[id];
+   if(prop){
+     const el=$s('[data-param="'+prop[0]+'"]');el.value=+prop[1].toFixed(3);el.dispatchEvent(new Event("input",{bubbles:true}));
+   }
+ }
+ canvas.addEventListener("pointerup",e=>{
+   if(!active||!drag||drag.id!==e.pointerId)return;
+   if(!drag.moved)pick(e);drag=null;
+ });
+ canvas.addEventListener('lostpointercapture',()=>{drag=null});
+ canvas.addEventListener("dblclick",()=>{if(active)homePose()});
+ canvas.addEventListener('keydown',e=>{
+   if(!active)return;
+   const d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];
+   if(e.key==="Home")homePose();
+   if(!d)return;
+   e.preventDefault();stop();turn(cam.yaw+d[0],cam.pitch+d[1]);
+ });
+ setView();
+ return {
+   get active(){return active},
+   draw(){if(active)showCam()},
+   destroy(){stop();cancelAnimationFrame(frame)}
+ };
+}
+function spaceCaption(id,p,plain,s){
+ const next={...s,...p};
+ if(id==="response")return "ω = "+num(next.w)+"π，经 "+next.m+" 次相邻平均，输出振幅为输入的 "+num(filterValues(id,next)(next.w)*100,2)+"%。";
+ if(id==="bins"&&p.pad===2)return "补零后，DFT 的频点间隔缩小到 0.5 Hz，两个峰依旧连在一起。";
+ if(id==="dtft"&&next.n===3)return "第 "+Math.round(3*next.w)+" 格。六项相加，端点的两个坐标分别是实部和虚部。";
+ if(id==="dtft")return "ω = "+num(next.w)+"π，频谱值为 "+complex(...ft(seq4,next.w*pi))+"。对应的幅度是 "+num(amplitude(seq4,next.w*pi),3)+"。";
+ if(id==="noise")return "取 a = "+num(next.a)+"。ω = 0 时谱值为 "+num(next.v*(1+next.a)**2)+"，ω = π 时为 "+num(next.v*(1-next.a)**2)+"。";
+ if(id==="butter")return "把阻带边缘改成 "+num(next.stop)+"π，衰减至少 "+next.as+" dB。满足要求的最低阶是 "+order(next)+"。";
+ if(id==="lti")return "切到 n = "+next.n+"。看右侧各项分别取了 h 的哪一拍，再把它们加起来。";
+ return plain;
+}
+
+</script>
+<script>
+"use strict";
 function guide(section,filter){
   const tabs=["考点分布","变换对照","公式与术语"];
   main.innerHTML='<div class="frame page"><h1>考点速查</h1><div class="subnav">'+tabs.map((t,i)=>'<button data-guide="'+i+'" aria-pressed="'+(i===section)+'">'+t+'</button>').join("")+'</div><div id="guideContent"></div></div>';
@@ -5439,6 +6223,7 @@ function route(){
   const [kind,id,n,orig]=location.hash.slice(1).split("/");
   header(kind);window.scrollTo(0,0);
   if(kind==="lesson"&&orderIds.includes(id))lesson(id,[0,1,2,3].includes(+n)?+n:0);
+  else if(kind==="space")spatialPage();
   else if(kind==="guide")guide([0,1,2].includes(+id)?+id:0,n);
   else if(kind==="past")pastPage(id,n,orig);
   else if(kind==="exam")examPage(id);
