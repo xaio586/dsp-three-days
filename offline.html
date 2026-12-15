@@ -395,6 +395,142 @@ footer a{color:var(--blue)}
   *{transition:none!important;scroll-behavior:auto!important}
 }
 </style>
+<style>.bankrow small{flex-basis:26%;text-align:right;white-space:normal}
+.studio.hasBand>:not(.bandDemo){display:none}
+.bandDemo{padding-top:6px}
+.bandDemo p{margin:9px 0;line-height:1.75}
+.bandDemo h2{font-size:23px;margin:10px 0}
+.studio .seeKey{color:var(--blue);font-weight:650;font-size:15px;min-height:40px;gap:7px}
+.seeKey:before{content:"ƒ";font-family:Georgia,serif;font-style:italic;font-size:21px}
+.liveFormula{border-top:1px solid #bacbe7;color:var(--ink)}
+.liveMath{color:#163774;font-size:16px;max-width:100%;overflow:auto;padding:2px 0 0;line-height:1.3}
+.liveMath .katex-display{margin:6px auto;width:max-content;min-width:100%}
+.liveMath .katex-display>.katex{font-size:1.1em}
+.liveText{font-size:15px;line-height:1.62;color:#233754;margin:4px 0 11px}
+.liveText .katex{font-size:1.05em;vertical-align:baseline}
+.studio.listeningMode canvas.direct{cursor:default;touch-action:pan-y pinch-zoom}
+.studio .instruction{margin:0 0 7px;line-height:1.65}
+.studio:not(.expanded){position:sticky;top:0}
+.studio:not(.expanded).tallLab{position:relative}
+.studio .liveText .katex{max-width:100%}
+.studio .labbody{flex-shrink:0}
+.studio.expanded .labbody{flex-shrink:1}
+.studio.expanded .liveFormula{flex:none}
+.expanded .liveMath{font-size:17px}
+.expanded .liveText{text-align:center}
+.expanded .screen canvas{width:auto;height:auto;max-height:100%;max-width:100%;aspect-ratio:620/336}
+.studio .read{font-size:14px}
+.studyIntro .katex{font-size:1.06em;padding:0}
+.qnav button:not(:disabled):hover{box-shadow:inset 0 -2px currentColor}
+@media(max-width:760px){
+ .studio:not(.expanded){position:relative}
+ .liveMath{font-size:14px}
+ .liveText{font-size:14px}
+ .bandDemo .bridge{max-width:420px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .studio:not(.expanded){position:relative}
+ .studio.expanded .liveFormula{display:grid;grid-template-columns:54% 46%;align-items:center;gap:0;padding:0 0 3px}
+ .studio.expanded .liveText{text-align:left;padding-left:12px;margin:0;font-size:13px;line-height:1.38;max-height:70px;overflow:auto}
+ .studio.expanded .liveMath{font-size:13px;max-height:83px}
+ .studio.expanded .liveMath .katex-display{margin:3px auto}
+ .studio.expanded .read{font-size:13px;line-height:1.4;margin-top:4px}
+ .studio.expanded .screen canvas{height:auto}
+ .studio:not(.expanded) .liveFormula{display:grid;grid-template-columns:53% 47%;align-items:center}
+ .studio:not(.expanded) .liveText{padding-left:12px}
+ .studio:not(.expanded) .liveMath{font-size:14px}
+}
+.qnav button[aria-pressed=true]:not(:disabled):hover,.quickFreq button[aria-pressed=true],.quickFreq button[aria-pressed=true]:not(:disabled):hover,.stepnav button[aria-pressed=true]:not(:disabled):hover{color:white}
+.bridge .quickFreq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bridge .quickFreq button{padding:6px 2px}
+.qnav{gap:7px!important}
+.qnav button{white-space:nowrap}
+.studio[data-lab=wave] .audio{width:100%}
+.studio[data-lab=wave] .audio button{flex:1;padding:4px}
+.studio[data-lab=wave] .params label:first-child{min-width:150px}
+@media(max-height:540px) and (orientation:landscape){
+ .studio[data-lab=wave] .audio{gap:4px}
+ .studio[data-lab=wave] .audio button{min-height:35px;font-size:14px;flex:1 0 43%}
+ .studio[data-lab=wave] .audio button .ic{display:none}
+ .studio[data-lab=wave] .audio button:first-child{flex-basis:100%}
+ .studio[data-lab=wave] .params label:first-child{min-width:0}
+ .studio[data-lab=wave] .params{gap:4px}
+}
+.pastpage{max-width:940px;padding-top:32px}
+.pastpage h1{font-size:clamp(24px,3.4vw,38px);margin:24px 0}
+.returnbar,.actionbar,.qnav,.realLinks a,.returnbar a,.qnav button,.qend button{display:flex;align-items:center;gap:10px}
+.returnbar,.actionbar,.realLinks a{justify-content:space-between}
+.returnbar,.qnav{flex-wrap:wrap}
+.returnbar,.actionbar{color:var(--grey);font-size:15px}
+.returnbar a,.realLinks a{color:var(--blue);min-height:40px}
+.qnav{padding-bottom:21px;border-bottom:1px solid #bac7dc;gap:6px}
+.qnav button{padding:6px 11px;min-width:46px;min-height:42px;justify-content:center;color:var(--blue);border:1px solid #c1cfe6;font-size:15px}
+.qnav [data-marked=ok]{color:#00705a}
+.qnav [data-marked=retry]{color:#b2370f}
+.qnav [aria-pressed=true]{color:#fff;background:var(--blue);border-color:var(--blue)}
+#oneq{padding:14px 0 55px}
+.questionText{font-size:clamp(18px,1.7vw,22px);line-height:2;padding:20px 0 24px;overflow-wrap:anywhere}
+#oneq .verdict{margin:16px 0}
+#oneq #pastanswer{padding:0 0 22px}
+#oneq h2{font-size:20px;margin:12px 0}
+#oneq p{line-height:1.95;font-size:17px;overflow-wrap:anywhere}
+#oneq .solution-line p{min-width:0;margin:0;flex:1}
+#oneq .katex{font-size:1.08em}
+#oneq .katex,.studyIntro .katex,.convMath .katex,.littleEq .katex{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle;padding:4px 1px}
+.bankfig{overflow-x:auto;max-width:100%;background:white;margin:14px 0}
+.bankfig svg{display:block;margin:auto;max-width:760px}
+.scratch textarea{color:var(--ink);background:white;font:inherit;line-height:1.7;width:100%;padding:12px;border:1px solid #b0bdd0}
+.scratch summary{font-size:16px;cursor:pointer}
+.qend{border-top:1px solid var(--line);padding:14px 0}
+.actionbar{padding:18px 0}
+.realLinks{margin:24px 0}
+.realLinks a{border-bottom:1px solid var(--line);padding:9px 0;line-height:1.65;font-size:15px}
+.studyIntro{margin:-6px 0 20px;max-width:64em;font-size:17px;line-height:1.8;color:#253c5b}
+.mixCtrl{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:15px}
+.mixCtrl label{display:grid;gap:5px;min-width:0}
+.mixCtrl output{float:right;color:var(--blue)}
+.mixCtrl input{width:100%;min-width:0}
+.mixListen,.quickFreq{display:flex;gap:6px 13px;flex-wrap:wrap;align-items:center}
+.mixListen button,.quickFreq button{min-height:41px;padding:6px 10px;justify-content:center;font-weight:550;gap:5px;color:var(--blue);border:1px solid #b8c8eb}
+.mixListen button:hover,.quickFreq [aria-pressed=true]{background:var(--blue);color:white}
+.quickFreq{margin:8px 0 16px;font-size:15px}
+.quickFreq button{min-height:38px}
+.mixListen{grid-column:1/-1}
+.mixMode{display:flex;align-items:center;gap:12px;font-size:15px}
+.mixMode button{min-height:43px;color:#52627c;border-bottom:2px solid transparent}
+.mixMode [aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:650}
+.mixCtrl[hidden],.params[hidden],.mixMode[hidden],.bridge[hidden]{display:none!important}
+.bridge{margin:10px 0 16px}
+.bridge>p{font-size:15px!important}
+.bridge .katex{font-size:1.03em}
+.bridge table{min-width:100%;border-collapse:collapse;font-size:14px;text-align:center;line-height:1.45}
+.bridge td,.bridge th{padding:8px 5px;min-width:auto!important;font-weight:500;white-space:nowrap;text-align:center}
+.bridge tr:first-child{background:#eaf0ff}
+.bridge .hot{font-weight:700;color:var(--blue);background:#e7efff}
+.bridge svg{display:block;width:100%;height:auto;margin:10px 0}
+.bridge .table-scroll{padding:0;margin:8px 0}
+#study .solution-line p{min-width:0}
+@media(max-width:690px){
+.bankrow small{font-size:12px;flex:0 0 74px;white-space:normal}
+.studyIntro{font-size:15px;margin:0 0 13px}
+.qnav button{font-size:14px;min-height:40px;padding:6px 8px}
+.pastpage h1{margin:12px 0 19px}
+#oneq .returnbar{font-size:13px;gap:2px}
+#oneq .returnbar a{min-height:33px}
+.questionText{padding:14px 0}
+.mixCtrl{gap:5px 12px;font-size:14px}
+.mixListen button,.quickFreq button{padding:6px;font-size:14px}
+}
+@media(max-height:540px) and (orientation:landscape){
+.mixCtrl{grid-template-columns:1fr;gap:4px;font-size:14px;align-content:center}
+.mixListen{gap:5px}
+.mixListen button{padding:4px;min-height:34px;font-size:13px}
+.mixListen .ic{display:none}
+.mixMode{font-size:14px}
+.mixMode button{min-height:29px}
+.expanded .mixMode{display:none}
+}
+</style>
 </head>
 <body>
 <header id="head"></header>
@@ -1488,7 +1624,7 @@ window.course.push(
 <script>
 "use strict";
 
-function examFigure(group, part) {
+function examFigure(group, part, original=false) {
   const fft = group === 3 && part === 0;
   const iir = group === 4 && part === 2;
   const fir = group === 5 && part === 1;
@@ -1587,8 +1723,8 @@ function examFigure(group, part) {
 
   if (iir) {
     const ys = [83, 199, 315];
-    const feeds = ["0.155051", "0.310102", "0.155051"];
-    const feedback = ["", "+0.620204", "−0.240408"];
+    const feeds = original?["0.292893","0.585786","0.292893"]:["0.155051", "0.310102", "0.155051"];
+    const feedback = original?["","0","−0.171573"]:["", "+0.620204", "−0.240408"];
     label(180, 24, "反馈增益");
     label(360, 24, "共用延迟线");
     label(540, 24, "前馈增益");
@@ -1619,10 +1755,10 @@ function examFigure(group, part) {
       sum(x, ys[1]);
     }
     return svg(350, "二阶低通滤波器的直接Ⅱ型流图",
-      "共用两级延迟。第一、第二个延迟抽头分别乘正 0.620204、负 0.240408 后与输入相加。输出端对三个抽头按 0.155051、0.310102、0.155051 加权求和。");
+      original?"共用两级延迟，第二级反馈系数为负 0.171573。":"共用两级延迟。第一、第二个延迟抽头分别乘正 0.620204、负 0.240408 后与输入相加。输出端对三个抽头按 0.155051、0.310102、0.155051 加权求和。");
   }
 
-  const taps = [2, 3, 5, 7, 7, 5, 3, 2];
+  const taps = original?[1,3,5,6,6,5,3,1]:[2, 3, 5, 7, 7, 5, 3, 2];
   function outputChain(xs, y) {
     for (let i = 1; i < xs.length; i++) {
       wire(xs[i - 1], y, xs[i], y, 14);
@@ -1681,7 +1817,7 @@ function examFigure(group, part) {
   label(16, 634, "dₖ = x[n−k]", 18, ink, "start");
   label(704, 634, "交叉处无点则不相连", 16, ink, "end", 500);
   return svg(656, "八抽头对称 FIR 的直接型和折叠型流图",
-    "直接型依次乘以 2、3、5、7、7、5、3、2。折叠型把第 0 与 7、1 与 6、2 与 5、3 与 4 个抽头分别相加，再乘 2、3、5、7 后求和。");
+    original?"对称的两端相加后，从外到内的系数为 1、3、5、6。":"直接型依次乘以 2、3、5、7、7、5、3、2。折叠型把第 0 与 7、1 与 6、2 与 5、3 与 4 个抽头分别相加，再乘 2、3、5、7 后求和。");
 }
 
 </script>
@@ -1868,7 +2004,7 @@ function oscLab(g,s){
 function drawSpectrum(g,s){
   const n=s.n,seq=seq4,omega=s.w*pi, [a,b]=ft(seq,omega);
   const f=x=>amplitude(seq,x*pi);
-  const p=plot(g,[45,40,534,123],[0,2],[0,3.3],"四个样本 [1, 2, 0, 0] 的幅度谱",freqTicks,[0,1,2,3]);
+  const p=plot(g,[45,40,534,123],[0,2],[0,3.3],"x[n] = [1, 2, 0, 0]    ·    横轴 ω，纵轴 |X(eʲω)|",freqTicks,[0,1,2,3]);
   p.curve(f);bins(n).forEach(k=>p.stem(2*k/n,f(2*k/n),blue,4.3));p.mark(s.w,f(s.w));
   const x=154,y=255,r=27;
   g.ring(x+r,y,r*2,grid,1.3);g.line([[x-86,y],[x+86,y]],grid,1);g.line([[x,y-62],[x,y+62]],grid,1);
@@ -1876,11 +2012,11 @@ function drawSpectrum(g,s){
   g.arrow(x,y,x+r,y,blue,3);
   g.arrow(x+r,y,x+r*a,y-r*b,green,3);
   g.dot(x+r*a,y-r*b,5,orange);
-  g.txt("1 + 2e⁻ʲω",283,215,muted,19);
+  g.txt("X(eʲω) = 1 + 2e⁻ʲω",283,215,muted,19);
   g.txt("= "+complex(a,b),283,253,ink,25,"left",650);
-  g.txt("离原点的距离   "+num(f(s.w),3),283,291,orange,18);
+  g.txt("幅度 |X| = "+num(f(s.w),3),283,291,orange,18);
   const k=s.w*n/2;
-  return '橙点的幅度是 <b>'+num(f(s.w),3)+'</b>。'+(Math.abs(k-Math.round(k))<.0001?'这里也是第 '+(Math.round(k)%n)+' 个 DFT 频点。':'它落在第 '+Math.floor(k)+' 和第 '+Math.ceil(k)+' 格之间。样本没变，这个位置也能算。');
+  return '|X(eʲω)| = <b>'+num(f(s.w),3)+'</b>。'+(Math.abs(k-Math.round(k))<.0001?'这个角度对应第 '+(Math.round(k)%n)+' 个 DFT 频点。':'它落在第 '+Math.floor(k)+' 和第 '+Math.ceil(k)+' 格之间。样本没变，这个位置也能算。');
 }
 function firValues(s){
   const m=(s.m-1)/2;
@@ -1931,10 +2067,10 @@ const experiments={
     controls:{fs:slider("每秒采几次",16,96,1,64," Hz"),tone:slider("输入频率",5,30,1,20," Hz")},
     sound:["听原音","听采样后"], draw(g,s){
       const f=Math.abs(s.tone-Math.round(s.tone/s.fs)*s.fs);
-      const p=plot(g,[49,42,532,144],[0,.25],[-1.18,1.18],"蓝线是输入，绿虚线是还原的低频余弦",[[0,"0"],[.125,"0.125"],[.25,"0.25 s"]],[-1,0,1]);
+      const p=plot(g,[49,42,532,144],[0,.25],[-1.18,1.18],"横轴 t（秒） ·  输入 x(t) 与折回后的波形，点为 x[n]",[[0,"0"],[.125,"0.125"],[.25,"0.25 s"]],[-1,0,1]);
       p.curve(t=>cos(tau*s.tone*t));p.curve(t=>cos(tau*f*t),green,2.5,[6,5]);
       for(let i=0;i<=s.fs*.25;i++)g.dot(p.X(i/s.fs),p.Y(cos(tau*s.tone*i/s.fs)),4.2,orange);
-      const q=plot(g,[49,251,532,51],[0,50],[0,1.12],"频率（Hz） ·  竖虚线是采样率的一半",[0,10,20,30,40,50]);
+      const q=plot(g,[49,251,532,51],[0,50],[0,1.12],"频率 f（Hz）  ·  虚线为 fₛ/2",[0,10,20,30,40,50]);
       q.stem(s.tone,1);q.stem(f,.75,orange);
       g.line([[q.X(s.fs/2),245],[q.X(s.fs/2),304]],ink,1.7,[4,3]);
       return '采样率的一半是 <b>'+num(s.fs/2)+' Hz</b>。'+(f!==s.tone?'橙点对应的低频是 <b>'+num(f)+' Hz</b>。':s.tone===s.fs/2?'恰好卡在边界，换相位可能丢失信号。':'低频还原结果与输入一致。')+' 试听将频率放大 20 倍。';
@@ -2003,7 +2139,7 @@ const experiments={
     hint:"保持四个样本不变，只补零。橙点会变密，蓝色曲线完全重合。",
     controls:{n:choose("DFT 长度",["4 点","8 点","16 点","32 点"]),k:slider("所选频点 k",0,3,1,1)},
     draw(g,s){
-      const n=4*2**s.n,q=plot(g,whole,[0,2],[0,3.5],"蓝线是 DTFT 幅度  ·  橙点是 DFT 取样",freqTicks,[0,1,2,3]);
+      const n=4*2**s.n,q=plot(g,whole,[0,2],[0,3.5],"横轴 ω  ·  曲线 |X(eʲω)| 与取样值 |X[k]|",freqTicks,[0,1,2,3]);
       q.curve(w=>amplitude(seq4,w*pi));
       bins(n).forEach(k=>q.stem(2*k/n,amplitude(seq4,k*tau/n),k===s.k?ink:orange,k===s.k?7:4));
       return '第 '+s.k+' 点的角频率为 <b>'+num(2*s.k/n,4)+'π</b>。对应 X['+s.k+'] = <b>'+complex(...ft(seq4,s.k*tau/n))+'</b>。';
@@ -2014,7 +2150,7 @@ const experiments={
     controls:{k:slider("下标 k",0,7,1,1)},
     draw(g,s){
       const data=bins(8).map(i=>ft([1,2,0,0],tau*i/8)),k=s.k,q=(8-k)%8;
-      stemPair(g,data.map(v=>v[0]),data.map(v=>v[1]),"实部  ·  左右相等","虚部  ·  符号相反",i=>i===k||i===q);
+      stemPair(g,data.map(v=>v[0]),data.map(v=>v[1]),"实部 Re X[k]  ·  横轴 k","虚部 Im X[k]  ·  横轴 k",i=>i===k||i===q);
       return 'X['+k+'] = <b>'+complex(...data[k])+'</b>，X['+q+'] = <b>'+complex(...data[q])+'</b>。'+(q===k?'它和自己配对，虚部为 0。':'两点关于实轴对称。');
     }
   },
@@ -2023,7 +2159,7 @@ const experiments={
     controls:{n:slider("循环长度 N",3,7,1,4)},
     draw(g,s){
       const a=[1,2,3,2,1],b=list(s.n,i=>a.reduce((sum,v,j)=>sum+(j%s.n===i?v:0),0));
-      stemPair(g,a,b,"[1, 1, 1] 与自身做线性卷积","按 N 格折回并相加",(i,k)=>k?i<5-s.n:i>=s.n);
+      stemPair(g,a,b,"线性卷积 yₗᵢₙ[n]  ·  横轴 n","循环卷积 yɴ[n]  ·  横轴 n",(i,k)=>k?i<5-s.n:i>=s.n);
       return '完整长度为 3 + 3 − 1 = <b>5</b>。当前结果是 <b>['+b.join(", ")+']</b>。'+(s.n<5?'橙色标出发生折叠的位置。':'没有尾部折回。');
     }
   },
@@ -2034,7 +2170,7 @@ const experiments={
       const L=16*2**s.l,N=L*[1,2,8][s.pad];
       const a=list(L,n=>cos(tau*8*n/64)+cos(tau*10*n/64));
       const fn=f=>amplitude(a,tau*f/64)*2/L;
-      const p=plot(g,whole,[0,20],[0,1.6],"同一段双音  ·  横轴为频率（Hz）",[0,4,8,10,12,16,20],[0,.5,1,1.5]);
+      const p=plot(g,whole,[0,20],[0,1.6],"横轴 f（Hz） ·  幅度 2|X[k]|/L，原始长度 L",[0,4,8,10,12,16,20],[0,.5,1,1.5]);
       p.curve(fn);for(let i=0;i<=20*N/64;i++)g.dot(p.X(i*64/N),p.Y(fn(i*64/N)),3.3,orange);
       return '记录了 <b>'+num(L/64,3)+' 秒</b>。频点相距 '+num(64/N,3)+' Hz，矩形窗主瓣的零点间距为 '+num(128/L)+' Hz。';
     }
@@ -2051,7 +2187,7 @@ const experiments={
           for(const t of [i,k])g.arrow(x[j]+39,y[i],x[j+1]-41,y[t],active?(i===t?blue:orange):grid,active?2:1);
         }
       }
-      ["倒序输入","偶组与奇组","输出 X[k]"].forEach((label,j)=>{
+      ["输入 x[n]","偶组 E 与奇组 O","输出 X[k]"].forEach((label,j)=>{
         g.txt(label,x[j],23,muted,17,"center");
         cols[j].forEach((v,i)=>g.txt(j>s.stage?"·":v,x[j],y[i],j===s.stage?blue:ink,20,"center",650));
       });
@@ -2063,7 +2199,7 @@ const experiments={
     controls:{m:slider("串联级数",1,6,1,1),w:slider("输入角频率",0,1,.05,.75,"π")},
     sound:["听输入","听输出"],
     draw(g,s){
-      const f=filterValues("response",s),p=plot(g,whole,[0,1],[0,1.1],"幅度增益  ·  1 表示保持原来的幅度",freqTicks.slice(0,3),[0,.5,1]);
+      const f=filterValues("response",s),p=plot(g,whole,[0,1],[0,1.1],"横轴 ω  ·  纵轴 |H(eʲω)|，1 表示保持原振幅",freqTicks.slice(0,3),[0,.5,1]);
       p.curve(f);p.mark(s.w,f(s.w));
       return '输入频率为 '+num(s.w)+'π 时，振幅保留 <b>'+num(100*f(s.w),1)+'%</b>。试听用 0.2π 和 0.75π 两个音。';
     }
@@ -2075,7 +2211,7 @@ const experiments={
       const a=[1,3,5],h=a.concat(s.even?[6,s.odd?-6:6]:[s.odd?0:6],a.slice().reverse().map(v=>s.odd?-v:v));
       const p=plot(g,rectA,[0,h.length-1],[-7,7],"冲激响应 h[n]",bins(h.length),[-6,0,6]);
       h.forEach((v,i)=>p.stem(i,v,i>=h.length/2?green:blue,5));
-      const q=plot(g,rectB,[0,1],[0,32],"幅度 |H|",freqTicks.slice(0,3),[0,30]);
+      const q=plot(g,rectB,[0,1],[0,32],"横轴 ω  ·  幅度 |H(eʲω)|",freqTicks.slice(0,3),[0,30]);
       q.curve(w=>amplitude(h,w*pi));if(s.odd)q.mark(0,0);if(s.even!==s.odd)q.mark(1,0);
       const i=s.even+s.odd*2;
       return '第 <b>'+["I","II","III","IV"][i]+' 型</b>。群延迟为 '+num((h.length-1)/2)+' 个样本（非零频段）。'+["两端都没有强制零点。","π 处必为零。","0 和 π 处都为零。","0 处必为零。"][i];
@@ -2087,9 +2223,9 @@ const experiments={
     sound:["听输入","听输出"],
     draw(g,s){
       const h=firValues(s),f=filterValues("fir",s);
-      const p=plot(g,[48,36,536,126],[0,1],[-80,4],"频率响应（dB）",freqTicks.slice(0,3),[-80,-40,0]);
+      const p=plot(g,[48,36,536,126],[0,1],[-80,4],"横轴 ω  ·  幅度 20 log₁₀|H(eʲω)|（dB）",freqTicks.slice(0,3),[-80,-40,0]);
       p.curve(w=>db(f(w)));p.mark(s.fc,db(f(s.fc)));
-      const q=plot(g,[48,221,536,80],[0,s.m-1],[-.25,1],"每根蓝线对应一个系数",[0,(s.m-1)/2,s.m-1]);
+      const q=plot(g,[48,221,536,80],[0,s.m-1],[-.25,1],"横轴 n  ·  窗函数处理后的系数 h[n]",[0,(s.m-1)/2,s.m-1]);
       h.forEach((v,i)=>q.stem(i,v,blue,2.7));
       return '对称中心在第 <b>'+(s.m-1)/2+'</b> 格。0.75π 处的增益为 <b>'+num(db(f(.75)),1)+' dB</b>。试听比较 0.2π 和 0.75π。';
     }
@@ -2112,7 +2248,7 @@ const experiments={
     sound:["听输入","听输出"],
     draw(g,s){
       const n=order(s),f=filterValues("butter",s);
-      const p=plot(g,whole,[0,1],[-65,2],"巴特沃思低通增益（dB） · 截止频率 0.5π",freqTicks.slice(0,3),[0,-15,-30,-45,-60]);
+      const p=plot(g,whole,[0,1],[-65,2],"横轴 ω · 增益（dB） · 限制点 (ωₛ, −Aₛ)",freqTicks.slice(0,3),[0,-15,-30,-45,-60]);
       p.curve(w=>db(f(w)));p.mark(.5,-3.0103,blue);
       g.line([[p.X(s.stop),p.Y(-s.as)],[p.X(1),p.Y(-s.as)]],orange,2,[4,4]);p.mark(s.stop,-s.as);
       return '向上取整得到 <b>'+n+' 阶</b>。阻带边缘实际衰减 <b>'+num(-db(f(s.stop)),2)+' dB</b>。试听比较 0.2π 和 0.75π。';
@@ -2124,7 +2260,7 @@ const experiments={
     draw(g,s){
       const a=s.c,b=a+3;
       const fn=x=>{const u=[x/a,a/x,(x*x-a*b)/((b-a)*x),(b-a)*x/(x*x-a*b)][s.kind];return 1/Math.sqrt(1+u**6)};
-      const p=plot(g,whole,[0,10],[0,1.18],"模拟域幅度  ·  横轴 Ω（rad/s）",bins(6).map(i=>2*i),[0,.707,1]);
+      const p=plot(g,whole,[0,10],[0,1.18],"纵轴 |H(jΩ)|  ·  横轴 Ω（rad/s）",bins(6).map(i=>2*i),[0,.707,1]);
       p.curve(fn);
       for(const [u,v] of [[[0,a]],[[a,10]],[[a,b]],[[0,a],[b,10]]][s.kind])g.line([[p.X(u),p.Y(1.09)],[p.X(v),p.Y(1.09)]],orange,4);
       p.mark(a,fn(a));if(s.kind>1)p.mark(b,fn(b));
@@ -2136,8 +2272,8 @@ const experiments={
     controls:{a:slider("延迟项系数 a",-1,1,.05,.5),v:slider("白噪声方差",.25,2,.25,1)},
     draw(g,s){
       const v=s.v,a=s.a,r=v*(1+a*a),f=w=>r+2*v*a*cos(w*pi);
-      const p=plot(g,rectA,[0,2],[0,4.1*v],"输出功率谱",freqTicks,[0,2*v,4*v]);p.curve(f);
-      const q=plot(g,rectB,[-2,2],[-v*1.1,2.2*v],"自相关  ·  横轴是错开的样本数",bins(5,-2));
+      const p=plot(g,rectA,[0,2],[0,4.1*v],"输出功率谱 Sᵧ(ω)  ·  横轴 ω",freqTicks,[0,2*v,4*v]);p.curve(f);
+      const q=plot(g,rectB,[-2,2],[-v*1.1,2.2*v],"自相关 Rᵧ[m]  ·  横轴 m 是错开的拍数",bins(5,-2));
       [0,a*v,r,a*v,0].forEach((u,i)=>q.stem(i-2,u,i===2?blue:orange,5));
       return '输出功率 Rᵧ[0] = <b>'+num(r,3)+'</b>。相隔一格的相关值为 <b>'+num(a*v,3)+'</b>，隔两格就没有共同输入。';
     }
@@ -2148,7 +2284,7 @@ const experiments={
     draw(g,s){
       const a=s.a?-.5:.5,m=2**s.bits,actual=[.875],ideal=bins(13).map(i=>.875*a**i);
       for(let i=1;i<=12;i++){const x=a*actual[i-1];actual.push(Math.sign(x)*(s.round?Math.floor:Math.round)(Math.abs(x)*m)/m)}
-      const p=plot(g,whole,[0,12],[-.6,1],"蓝线为精确值，橙点为有限字长结果",bins(7).map(v=>2*v),[-.5,0,.5,1]);
+      const p=plot(g,whole,[0,12],[-.6,1],"横轴 n  ·  对照精确值与每拍量化后的 y[n]",bins(7).map(v=>2*v),[-.5,0,.5,1]);
       g.line(ideal.map((v,i)=>[p.X(i),p.Y(v)]),blue,2.4);actual.forEach((v,i)=>p.stem(i,v,orange,4));
       return '量化间隔为 <b>1/'+m+'</b>。最后三步为 '+actual.slice(-3).map(v=>num(v,6)).join("，")+'。'+(s.round?'截向零后最终归零。':'恰好在中点时向远离零的方向舍入。');
     }
@@ -2182,7 +2318,7 @@ const demos={
  quant:[[{a:0,bits:3,round:0},"反复减半，舍入结果最终停在 1/8。"],[{a:1},"换成负反馈系数，结果在正负 1/8 之间跳动。"],[{round:1},"向零截尾，这次输出最终回到 0。"]]
 };
 function filmstrip(host,id,st,update){
-  const seq=demos[id];
+  let seq=demos[id];
   const button=document.createElement("button"),caption=host.querySelector(".instruction"),initial=caption.textContent;
   const tools=host.querySelector(".tools");
   tools.prepend(button);button.className="watch";
@@ -2198,9 +2334,9 @@ function filmstrip(host,id,st,update){
     const [params,text]=seq[index];
     const key=({dtft:"w",alias:"fs",zroc:"a",butter:"stop",noise:"a",response:"m",iir:"om",fir:"m"})[id];
     const from=st[key],to=params[key];
-    const tween=index&&key&&from!==to&&to!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const tween=index&&key&&!(id==="dtft"&&st.n===3)&&from!==to&&to!=null&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
     Object.assign(st,params);
-    if(id==="wave"&&index===0)st.samples=waveSamples(0);
+    if(id==="wave"&&index===0)st.samples=waveSamples(st.mode);
     const start=performance.now(),duration=tween?Math.min(2800,900+Math.abs(to-from)*(id==="dtft"?1600:10)):0;
     until=start+duration+2550;
     const captionText=(index+1)+" / "+seq.length+"　"+text;
@@ -2221,6 +2357,9 @@ function filmstrip(host,id,st,update){
   }
   button.onclick=()=>{
     if(playing){playing=false;cancelAnimationFrame(token);render("继续");return}
+    if(id==="dtft"&&!playing&&index===0){
+      seq=st.n===3?bins(6).map(k=>[{n:3,w:k/3},"第 "+k+" 格代 ω = "+sixLocations[k]+"。下表六项相加得到 X₆["+k+"]。"]):demos[id];
+    }
     active=true;playing=true;render("暂停");playFrame();
   };
   function interrupt(e){
@@ -2308,6 +2447,7 @@ function studio(id,host){
     '</div></div><div class="read"></div>';
   const canvas=host.querySelector("canvas"),inputs=Array.from(host.querySelectorAll("[data-param]"));
   const get=k=>host.querySelector('[data-param="'+k+'"]');
+  const liveReading=initReading(id,host);
   function update(){
     if(!host.isConnected)return;
     if(id==="dft"){
@@ -2317,12 +2457,21 @@ function studio(id,host){
     for(const control of inputs){
       const k=control.dataset.param,item=lab.controls[k];control.value=st[k];
       if(!item.options){
-        control.parentElement.querySelector("output").textContent=num(st[k],4)+item.unit;
+        control.parentElement.querySelector("output").textContent=(id==="dtft"&&k==="w"&&st.n===3&&Math.abs(3*st.w-Math.round(3*st.w))<0.000001?(sixLocations[Math.round(3*st.w)]||"2π"):num(st[k],4)+item.unit);
         control.style.setProperty("--filled",100*(st[k]-item.min)/(control.max-item.min)+"%");
       }
     }
     const g=surface(canvas,620,336);
-    if(g)host.querySelector(".read").innerHTML=lab.draw(g,st);
+    if(isWave)mixControls(host,st);
+    if(g){
+      host.querySelector(".read").innerHTML=lab.draw(g,st);liveReading(st);
+      if(id==="dtft"&&$("#sixread")){
+        const k=Math.round(st.w*3),exact=st.n===3&&Math.abs(st.w*3-k)<.00001;
+        document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(exact&&+b.dataset.k===k%6)));
+        $("#sixread").innerHTML=exact?rich("$k="+k%6+"$，$\\omega_{"+k%6+"}=2\\pi\\times "+k%6+"/6$。本格对应的角度是 "+sixLocations[k%6]+"。"):"选上方任意一格，回看六点 DFT 的取值。";
+      }
+      if(!host.classList.contains("expanded"))host.classList.toggle("tallLab",host.offsetHeight>innerHeight);
+    }
   }
   inputs.forEach(control=>{
     control.oninput=()=>{
@@ -2335,7 +2484,8 @@ function studio(id,host){
   });
   host.querySelector("#reset").onclick=()=>{
     for(const [k,item] of Object.entries(lab.controls))st[k]=item.value;
-    if(isWave)st.samples=waveSamples(0);
+    if(isWave)st.samples=waveSamples(st.mode);
+    host.querySelector(".instruction").textContent=lab.hint;
     update();
   };
   const zoom=host.querySelector("#zoom");
@@ -2351,7 +2501,8 @@ function studio(id,host){
   document.addEventListener("keydown",exit);
   host.querySelectorAll("[data-sound]").forEach(btn=>btn.onclick=()=>{
     if(isWave){
-      const parts=harmonicParts(st).slice(1).map(([a,phase],k)=>[220*(k+1),a,phase]);
+      const m=+btn.dataset.sound;
+      const parts=st.mode>=4?[[220,m===2?0:1,-pi/2],[660,m===1?0:st.gain,-pi/2]]:harmonicParts(st).slice(1).map(([a,phase],k)=>[220*(k+1),a,phase]);
       tones(parts);
     }else if(id==="alias"){
       const f=+btn.dataset.sound?Math.abs(st.tone-st.fs*Math.round(st.tone/st.fs)):st.tone;
@@ -2362,7 +2513,7 @@ function studio(id,host){
     }
     const initial=btn.innerHTML;
     btn.classList.add("listening");btn.disabled=true;
-    setTimeout(()=>{btn.innerHTML=initial;btn.disabled=false;btn.classList.remove("listening")},1600);
+    setTimeout(()=>{if(!isWave)btn.innerHTML=initial;btn.disabled=false;btn.classList.remove("listening");if(isWave)update()},1600);
   });
   let last=null;
   function coords(e){
@@ -2395,13 +2546,24 @@ function studio(id,host){
       update();
     };
     canvas.onpointerdown=e=>{
-      if(isWave&&coords(e)[1]>195)return;
+      if(isWave&&(st.mode>=4||coords(e)[1]>195))return;
       if(e.button!==0)return;
       canvas.setPointerCapture(e.pointerId);last=null;drag(e);
     };
     canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))drag(e)};
   }
   const stopFilm=filmstrip(host,id,st,update);
+  if(id==="dtft"){
+    const hint=host.querySelector(".instruction");
+    const setHint=()=>{hint.textContent=st.n===3?"例题用六个样本。点击例题中的格子，或拖动角度，观察下方逐项计算。":lab.hint};
+    host.switchSpectrum=k=>{
+      if(k===null&&st.n!==3){stopFilm();return}
+      stopFilm();st.n=k===null?0:3;st.w=k===null ? .25 : k/3;
+      setHint();update();
+    };
+    get("n").addEventListener("input",setHint);
+    get("w").addEventListener("input",setHint);
+  }
   const obs=new ResizeObserver(update);
   obs.observe(canvas);update();
   return ()=>{stopFilm();obs.disconnect();document.removeEventListener("keydown",exit);document.body.classList.remove("locked");document.querySelector("#head").inert=false};
@@ -2532,6 +2694,2343 @@ function review(day){
 
 </script>
 <script>
+window.past=[];
+const sources={"1-01": [0, "2010", "一·5", 1], "1-02": [0, "2013", "三", 3], "1-03": [0, "2010", "三", 2], "1-04": [0, "2014", "一·2", 1], "1-05": [0, "2012", "二·5", 1], "1-06": [0, "2011", "一·1", 1], "1-07": [0, "2009", "一·2", 1], "1-08": [0, "2015", "一·1", 1], "1-09": [0, "2015", "二·1", 2], "1-10": [0, "2012", "三·10", 2], "1-11": [0, "2012", "四·2", 2], "1-12": [1, "2015", "二·2", 2], "1-13": [1, "2014", "二·2", 1], "1-14": [1, "2014", "二·3", 1], "1-15": [1, "2012", "二·6", 1], "1-16": [1, "2011", "一·2", 1], "1-17": [1, "2014", "一·1", 1], "1-18": [1, "2013", "一·3", 1], "1-19": [1, "2013", "一·9–10", 2], "1-20": [1, "2012", "二·10、三·4、8", 2], "1-21": [1, "2012", "二·3", 1], "1-22": [1, "2009", "一·1", 1], "1-23": [2, "2014", "二·1", 1], "1-24": [2, "2014", "三·1", 2], "1-25": [2, "2012", "一·1", 1], "1-26": [2, "2012", "三·2、7", 2], "1-27": [2, "2011", "二·7", 2], "1-28": [2, "2009", "一·9", 1], "1-29": [2, "2009", "三、计算·二", 2], "1-30": [3, "2014", "三·2", 2], "1-31": [3, "2012", "一·2、6、二·2", 1], "1-32": [3, "2009", "一·14", 1], "2-01": [4, "2013", "一·1", 1], "2-02": [4, "2014", "二·4", 1], "2-03": [4, "2014", "二·5", 1], "2-04": [4, "2014", "一·3", 1], "2-05": [4, "2013", "一·2(1)", 1], "2-06": [4, "2012", "三·1", 2], "2-07": [5, "2013", "一·7、11", 2], "2-08": [5, "2014", "二·10", 2], "3-01": [6, "2014", "四·1", 3], "3-02": [6, "2010", "二", 1], "3-03": [6, "2012", "五·5", 4], "3-04": [6, "2009", "三、计算·三", 3], "3-05": [6, "2012", "五·1", 3], "3-06": [6, "2011", "三·1（及同页因果变式）", 3], "3-07": [6, "2015", "一·2、4", 1], "3-08": [6, "2014", "二·6", 2], "3-09": [6, "2014", "一·4", 1], "3-10": [6, "2013", "一·8", 2], "3-11": [6, "2012", "二·7、8", 2], "3-12": [7, "2015", "三", 2], "3-13": [7, "2013", "二", 2], "3-14": [7, "2014", "四·2", 3], "3-15": [7, "2009", "三、计算·十四", 9], "3-16": [8, "2012", "一·3、7、二·1", 1], "3-17": [8, "2013", "一·2(2)", 1], "4-01": [9, "2013", "一·6", 2], "4-02": [9, "2013", "六", 4], "4-03": [9, "2010", "一·6", 1], "4-04": [9, "2015", "一·3", 1], "4-05": [9, "2015", "二·3", 2], "4-06": [9, "2014", "一·5、6", 1], "4-07": [9, "2012", "一·4、二·4", 1], "4-08": [9, "2012", "二·9", 2], "4-09": [9, "2011", "一·4", 1], "4-10": [9, "2011", "二·2", 2], "4-11": [9, "2009", "一·3、11", 1], "4-12": [10, "2013", "四", 3], "4-13": [10, "2012", "五·4", 4], "4-14": [10, "2010", "五", 4], "4-15": [10, "2009", "三、计算·一", 2], "4-16": [10, "2009", "三、计算·五", 4], "4-17": [10, "2010", "七", 5], "4-18": [10, "2011", "二·9", 3], "4-19": [10, "2011", "一·3", 1], "4-20": [10, "2012", "一·5", 1], "4-21": [10, "2009", "一·12", 1], "4-22": [11, "2009", "三、计算·四", 4], "4-23": [11, "2009", "三、计算·十三", 8], "4-24": [11, "2012", "五·3", 4], "4-25": [11, "2013", "一·2(3)", 1], "4-26": [11, "2014", "二·7、8", 2], "4-27": [11, "2014", "二·9", 2], "4-28": [11, "2009", "一·4", 1], "4-29": [12, "2012", "四·1", 2], "4-30": [12, "2011", "二·1", 2], "4-31": [12, "2010", "一·7", 1], "4-32": [12, "2009", "一·15", 1], "5-01": [13, "2015", "四", 4], "5-02": [13, "2012", "四·4", 3], "5-03": [13, "2009", "三、计算·十二(1)(2)", 7], "5-04": [13, "2011", "二·4", 2], "5-05": [13, "2009", "一·13、17", 1], "5-06": [13, "2011", "一·5", 1], "5-07": [14, "2013", "七", 4], "5-08": [14, "2009", "三、计算·十一", 7], "5-09": [14, "2009", "三、计算·十二(3)", 7], "5-10": [14, "2015", "一·5", 1], "5-11": [15, "2010", "八", 6], "6-01": [16, "2014", "一·7", 1], "6-02": [16, "2010", "一·3", 1], "6-03": [16, "2010", "一·4", 1], "6-04": [16, "2009", "三、计算·七(4)", 5], "6-05": [16, "2013", "二(b)", 2], "6-06": [17, "2014", "一·9、10", 1], "6-07": [17, "2012", "三·3、5、9", 2], "6-08": [17, "2009", "一·8", 1], "7-01": [18, "2014", "四·4", 3], "7-02": [18, "2013", "五", 4], "7-03": [18, "2010", "六", 4], "7-04": [18, "2009", "三、计算·八", 6], "7-05": [18, "2015", "八(2)", 6], "7-06": [18, "2015", "二·5", 2], "7-07": [18, "2014", "二·15", 2], "7-08": [18, "2013", "一·5", 1], "7-09": [18, "2011", "一·10", 2], "7-10": [18, "2009", "三、计算·六", 5], "7-11": [18, "2009", "一·7、10", 1], "7-12": [19, "2015", "六", 5], "7-13": [19, "2015", "一·7", 1], "7-14": [19, "2014", "二·13、14", 2], "7-15": [19, "2011", "一·7、8", 1], "7-16": [19, "2011", "二·6、8", 2], "7-17": [19, "2010", "一·1", 1], "7-18": [19, "2009", "一·6", 1], "7-19": [20, "2013", "一·4", 1], "7-20": [20, "2009", "三、计算·十", 6], "7-21": [20, "2014", "一·8", 1], "7-22": [20, "2011", "一·6", 1], "8-01": [21, "2011", "三·4", 3], "8-02": [21, "2015", "一·6", 1], "8-03": [21, "2010", "一·2", 1], "8-04": [21, "2015", "二·4", 2], "8-05": [21, "2012", "三·6", 2], "8-06": [21, "2011", "一·9、二·5", 2], "8-07": [21, "2014", "二·12", 2], "8-08": [21, "2009", "一·5", 1], "8-09": [22, "2015", "五", 4], "8-10": [22, "2011", "七", 3], "8-11": [22, "2014", "四·3", 3], "8-12": [22, "2015", "八(1)", 6], "8-13": [22, "2012", "四·3", 3], "8-14": [22, "2014", "二·11", 2], "8-15": [22, "2015", "一·8", 1], "8-16": [23, "2009", "三、计算·十五", 9], "8-17": [23, "2010", "四", 3], "8-18": [23, "2012", "五·2", 3], "8-19": [23, "2009", "三、计算·七(1)–(3)", 5], "8-20": [23, "2011", "三·1（结构小问）", 3], "8-21": [23, "2011", "二·3", 2], "8-22": [23, "2009", "一·16", 1]};
+
+</script>
+<script>
+window.past.push(...[
+  {
+    "id": "1-01",
+    "q": "连续时间信号 $x_c(t)$ 的频谱在 $|\\Omega|\\ge 2\\pi(5000)$ 时为零。以最小多少 Hz 的采样率得到的 $x[n]=x_c(nT)$ 不发生混叠？按这个采样率做 FFT，至少用多少点才能保证谱线间隔对应的模拟频率小于 $5\\,\\mathrm{Hz}$？",
+    "steps": [
+      "题中给的是角频率。除以 $2\\pi$ 后，最高频率为 $5000\\,\\mathrm{Hz}$。基带采样率至少为它的两倍。",
+      "$N$ 点 FFT 把采样率对应的频带均分成 $N$ 份。代入 $\\Delta f=f_s/N$，得 $10000/N<5$，即 $N>2000$。",
+      "原卷解写成 $N\\ge 2000$。取 $2000$ 时恰好等于 $5\\,\\mathrm{Hz}$，达不到题目中的“小于”。"
+    ],
+    "a": "最低 $f_s=10000\\,\\mathrm{Hz}$。任意点数最小为 $2001$，若限定基 2 FFT 则取 $2048$。"
+  },
+  {
+    "id": "1-02",
+    "q": "连续信号 $x_c(t)$ 在 $|\\Omega|\\ge\\Omega_N$ 时有 $X_c(j\\Omega)=0$。依次经采样、数字理想低通、理想重建后得到 $y_c(t)$，前后采样周期均为 $T$。低通在 $|\\omega|\\le\\omega_c$ 上增益为 1，主周期内其余为 0。\n① 若要 $y_c(t)=x_c(t)$，求 $T$ 的最大值。② 若整个系统等效为低通滤波器，求 $T$ 的范围。③ 若 $1/T=20\\,\\mathrm{kHz}$，等效截止频率为 $3\\,\\mathrm{kHz}$，求 $\\omega_c$ 及 $\\Omega_N$ 的范围。",
+    "steps": [
+      "模拟频率乘 $T$ 就是数字频率。输入最高边界变成 $\\Omega_N T$。全部通过要求 $\\Omega_NT\\le\\omega_c$。",
+      "要切掉一部分高频，输入频带须延伸到截止点之外。与此同时，第一份移到 $2\\pi$ 附近的频谱从 $2\\pi-\\Omega_NT$ 开始，不能进入通带。",
+      "原卷第②问计入临界点，联立 $\\Omega_NT\\ge\\omega_c$ 和 $2\\pi-\\Omega_NT\\ge\\omega_c$。若明确要求切掉非零频段，下限取严格大于。",
+      "第③问代入 $\\omega_c=2\\pi\\times 3000/20000=0.3\\pi$。取两端都有余量，得 $0.3\\pi<\\Omega_N/20000<1.7\\pi$。若允许镜像恰好接触截止点，上限可取等号。"
+    ],
+    "a": "① $T_{\\max}=\\omega_c/\\Omega_N$。② 按原卷边界约定，$\\frac{\\omega_c}{\\Omega_N}\\le T\\le\\frac{2\\pi-\\omega_c}{\\Omega_N}$。③ $\\omega_c=0.3\\pi$，原卷取 $6000\\pi<\\Omega_N<34000\\pi\\,\\mathrm{rad/s}$。"
+  },
+  {
+    "id": "1-03",
+    "q": "连续输入 $x_c(t)$ 经采样、数字带通滤波和理想重建，$T_1=T_2=0.02\\,\\mathrm{s}$。输入谱 $X_c(j\\Omega)$ 在 $|\\Omega|<20\\pi$ 时为 2，在 $20\\pi<|\\Omega|<55\\pi$ 时为 1，其余为 0。\n在 $[-\\pi,\\pi]$ 内，$H(e^{j\\omega})$ 仅在 $0.2\\pi\\le|\\omega|\\le0.8\\pi$ 为 1，其他位置为 0。画采样谱 $X(e^{j\\omega})$、滤波后频谱 $Y(e^{j\\omega})$ 和重建谱 $Y_c(j\\Omega)$，标明幅度。",
+    "steps": [
+      "采样时横坐标乘 $0.02$，高度乘 $1/0.02=50$。两个正频率边界变为 $0.4\\pi$ 和 $1.1\\pi$，对应两级高度 100、50。",
+      "以 $2\\pi$ 为间隔复制。右侧副本的左边界为 $2\\pi-1.1\\pi=0.9\\pi$。从这里到 $\\pi$，两份高度 50 相加为 100。负频侧对称。",
+      "滤波时逐点乘 $H$。只留下 $0.2\\pi$ 到 $0.4\\pi$ 的高台 100 和 $0.4\\pi$ 到 $0.8\\pi$ 的低台 50，以及它们的负频镜像。",
+      "重建时取主周期，横坐标除以 $0.02$，高度乘 $0.02$。三条正频率边界变为 $10\\pi,20\\pi,40\\pi$。"
+    ],
+    "a": "采样谱从零频向右依次高 100、50、100。滤波后只剩通带内的两级。重建谱在 $10\\pi<|\\Omega|<20\\pi$ 高 2，在 $20\\pi<|\\Omega|<40\\pi$ 高 1，其余区间为 0。跳变处按图画竖线。"
+  },
+  {
+    "id": "1-04",
+    "q": "连续带限信号 $x_a(t)$ 的最高截止角频率为 $\\Omega_c$，采样角频率 $\\Omega_s\\ge2\\Omega_c$。将冲激采样信号送入增益为 $T$ 的理想低通，截止角频率通常填多少才能恢复原信号？",
+    "steps": [
+      "原谱最远到 $\\Omega_c$，右侧副本最靠近原点的位置是 $\\Omega_s-\\Omega_c$。低通的截止点可以放在两者之间。",
+      "取这两个边界的中点 $\\frac{\\Omega_c+\\Omega_s-\\Omega_c}{2}$。通带增益 $T$ 抵消采样引入的 $1/T$。"
+    ],
+    "a": "原卷填 $\\Omega_s/2=\\pi/T$。过采样时满足条件的截止点可以有多个。"
+  },
+  {
+    "id": "1-05",
+    "q": "若模拟信号带限，抽样满足奈奎斯特条件，理想条件下抽样信号通过哪种滤波器即可无失真地恢复原信号？\nA. 理想低通　B. 理想高通　C. 理想带通　D. 理想带阻",
+    "steps": [
+      "抽样让基带频谱按采样频率重复。满足采样条件时，中央的一份可以单独取出。",
+      "要保留零频附近的原谱，同时去掉左右高频处的副本，就让低频通过。"
+    ],
+    "a": "选 A，理想低通滤波器。"
+  },
+  {
+    "id": "1-06",
+    "q": "若一模拟信号为带限，且对其抽样满足奈奎斯特采样定理，则只要将抽样信号通过哪种滤波器即可完全不失真地恢复原信号？\nA. 理想低通　B. 理想高通　C. 理想带通　D. 理想带阻",
+    "steps": [
+      "冲激抽样后，相邻频谱相距 $\\Omega_s=2\\pi/T$。原谱位于中间，带宽满足奈奎斯特条件。",
+      "取截止角频率 $\\pi/T$ 隔开两份频谱，再用增益 $T$ 恢复原高度。"
+    ],
+    "a": "选 A，理想低通滤波器。"
+  },
+  {
+    "id": "1-07",
+    "q": "根据奈奎斯特采样定理，为使实信号采样后能不失真还原，采样频率 $f_s$ 与信号最高频率 $f_{\\max}$ 应满足什么关系？",
+    "steps": [
+      "原谱从 $-f_{\\max}$ 延伸至 $f_{\\max}$。采样后，右侧相邻频谱从 $f_s-f_{\\max}$ 开始。",
+      "不重叠要求 $f_s-f_{\\max}\\ge f_{\\max}$。刚好相等时，还要留意带边是否有独立谱线。"
+    ],
+    "a": "按基带采样定理填 $f_s\\ge2f_{\\max}$。若带边有正弦分量，通常取严格大于。"
+  },
+  {
+    "id": "1-08",
+    "q": "数字频率 $\\omega$ 是模拟角频率 $\\Omega$ 对采样频率 $f_s$ 的归一化。写出换算关系，并判断这里的 $\\omega$ 取值连续还是离散。",
+    "steps": [
+      "连续复指数为 $e^{j\\Omega t}$，每隔 $T=1/f_s$ 秒采一个样本，得到 $e^{j\\Omega nT}$。对照 $e^{j\\omega n}$ 就能读出 $\\omega$。",
+      "样本编号 $n$ 取整数。计算 DTFT 时可以代入任意角频率，例如 $0.2\\pi$ 或 $0.201\\pi$。做 $N$ 点 DFT 才限定到 $\\omega_k=2\\pi k/N$。"
+    ],
+    "a": "$\\omega=\\Omega T=\\Omega/f_s$，单位为弧度每样本。DTFT 的频率变量连续，频谱按 $2\\pi$ 重复。"
+  },
+  {
+    "id": "1-09",
+    "q": "判断下述说法。模拟信号也可以与数字信号一样在计算机上进行数字信号处理，只要加一道采样的工序就可以了。",
+    "steps": [
+      "采样决定何时测量。例如每毫秒测一次，测出的电压仍可取连续的实数值。",
+      "计算机需把电压映射到有限个幅值等级，再以二进制码表示，这两步分别叫量化和编码。"
+    ],
+    "a": "错误。还需要量化和编码。"
+  },
+  {
+    "id": "1-10",
+    "q": "判断下述说法。在时域对连续信号进行抽样，在频域中，所得频谱是原信号频谱的周期延拓。",
+    "steps": [
+      "标准冲激抽样相当于把连续信号乘一串间隔为 $T$ 的单位冲激。对应频谱为 $X_s(j\\Omega)=\\frac1T\\sum_{m=-\\infty}^{\\infty}X_c(j(\\Omega-m\\Omega_s))$。",
+      "副本间距为 $\\Omega_s=2\\pi/T$，每份高度还要乘 $1/T$。若有重叠，重叠处还要相加。"
+    ],
+    "a": "原卷判错。只写周期延拓漏掉了幅度因子 $1/T$。"
+  },
+  {
+    "id": "1-11",
+    "q": "画出模拟信号数字化处理的框图，并简要说明框图中每一部分的功能。",
+    "steps": [
+      "前置模拟低通先限制带宽，避免过高的频率在采样后折回低频。A/D 将信号采样、量化、编码，得到数字序列。",
+      "数字信号处理器执行所需算法，例如滤波。D/A 把数字序列转换成模拟输出，末端重建低通抑制频谱镜像并平滑波形。"
+    ],
+    "a": "模拟输入 → 抗混叠滤波器 → A/D 转换器 → 数字信号处理器 → D/A 转换器 → 重建滤波器 → 模拟输出。"
+  },
+  {
+    "id": "1-12",
+    "q": "判断下述说法。已知离散时间系统 $y[n]=T\\{x[n]\\}=x[5n+3]$，则该系统为线性时不变系统。",
+    "steps": [
+      "将输入换成 $a x_1+b x_2$，输出为 $a x_1[5n+3]+b x_2[5n+3]$，满足线性叠加。",
+      "将输入推迟一拍再过系统，输出为 $x[5n+2]$。先过系统再把输出推迟一拍，得到 $y[n-1]=x[5n-2]$。",
+      "在 $n=0$ 处，两种次序分别读取 $x[2]$ 和 $x[-2]$，二者未必相同。"
+    ],
+    "a": "错误。系统线性，但随时间变化。"
+  },
+  {
+    "id": "1-13",
+    "q": "下列系统中，哪一个是非线性系统？$n_0$ 为固定整数。\nA. $y[n]=2x[n]+3$　B. $y[n]=x[n]+3x[n-2]$\nC. $y[n]=x[n-n_0]$　D. $y[n]=x[-n]$",
+    "steps": [
+      "线性系统必须把全零输入变成全零输出。A 在输入为零时仍然输出 3。",
+      "B 把样本加权相加，C 和 D 只改变读取位置。它们都保留叠加关系。"
+    ],
+    "a": "选 A，$y[n]=2x[n]+3$。"
+  },
+  {
+    "id": "1-14",
+    "q": "给定下述系统的差分方程，选出非因果系统。\nA. $y[n]=\\frac1N\\sum_{k=0}^{N-1}x[n-k]$　B. $y[n]=\\sum_{k=n-5}^{n+5}x[k]$\nC. $y[n]=x[n-5]$　D. $y[n]=e^{x[n]}$",
+    "steps": [
+      "因果性的判据是当前输出只能读取当前或过去的输入。A 的最大输入下标为 $n$，C 读 $n-5$，D 只读 $n$。",
+      "B 求和一直加到 $n+5$。计算 $y[0]$ 时就需要未来的 $x[1]$ 至 $x[5]$。"
+    ],
+    "a": "选 B。D 虽然非线性，但仍然因果。"
+  },
+  {
+    "id": "1-15",
+    "q": "下列哪一个系统是因果系统？\nA. $y[n]=x[n+2]$　B. $y[n]=\\cos(n+1)x[n]$\nC. $y[n]=x[2n]$　D. $y[n]=x[-n]$",
+    "steps": [
+      "A 始终读取未来两拍的输入。C 在 $n=1$ 时读 $x[2]$，D 在 $n=-1$ 时读 $x[1]$。各找到一次未来输入就足以排除。",
+      "B 的 $\\cos(n+1)$ 是已知系数，输入下标仍是 $n$。"
+    ],
+    "a": "选 B，$y[n]=\\cos(n+1)x[n]$。"
+  },
+  {
+    "id": "1-16",
+    "q": "下列系统中哪个属于线性系统？其中 $y[n]$ 为输出序列，$x[n]$ 为输入序列。\nA. $y[n]=x^3[n]$　B. $y[n]=x[n]x[n+2]$\nC. $y[n]=x[n]+2$　D. $y[n]=x[n^2]$",
+    "steps": [
+      "将输入放大 2 倍，A 的输出变为 8 倍，B 变为 4 倍。C 对零输入给出 2。三者都违反线性。",
+      "D 平方的是下标。给两个输入加权，取第 $n^2$ 项的结果正好是 $a x_1[n^2]+b x_2[n^2]$。"
+    ],
+    "a": "选 D，$y[n]=x[n^2]$。"
+  },
+  {
+    "id": "1-17",
+    "q": "离散线性时不变系统稳定的充要条件是系统的单位脉冲响应满足 $\\sum_{n=-\\infty}^{\\infty}|h[n]|$ 怎样的条件？",
+    "steps": [
+      "$h[n]$ 是输入单位冲激时系统的输出。对有界输入 $|x[n]|\\le M$，卷积给出 $|y[n]|\\le M\\sum_k|h[k]|$，绝对和有限即可保证输出有界。",
+      "反过来，令 $x[-k]$ 的相位抵消 $h[k]$ 的相位，幅度取 1。此时 $y[0]=\\sum_k|h[k]|$。若和发散，这个有界输入就无法产生有界输出。"
+    ],
+    "a": "必须且只需绝对可和，即 $\\sum_{n=-\\infty}^{\\infty}|h[n]|<\\infty$。"
+  },
+  {
+    "id": "1-18",
+    "q": "单位脉冲响应为 $h[n]=\\delta[n]-\\delta[n-1]$ 的卷积系统，分别属于时变还是时不变、因果还是非因果、稳定还是不稳定、线性还是非线性？",
+    "steps": [
+      "$\\delta[n]$ 只在 $n=0$ 时等于 1。用输入与它卷积保留原序列，与 $\\delta[n-1]$ 卷积推迟一拍，因此 $y[n]=x[n]-x[n-1]$。",
+      "固定系数加减满足线性。输入整体推迟，输出也同样推迟，说明时不变。式中只出现当前和上一拍的输入，所以因果。",
+      "若 $|x[n]|\\le M$，则 $|y[n]|\\le 2M$，所以稳定。"
+    ],
+    "a": "按题目顺序填时不变、因果、稳定、线性。"
+  },
+  {
+    "id": "1-19",
+    "q": "分别判断两句话。① 因果线性时不变系统的单位冲激响应未必是正半轴序列。② 线性常系数差分方程无论初始状态如何，总是代表线性时不变系统。",
+    "steps": [
+      "① 原卷的正半轴指 $n\\ge 0$。因果系统受到位于 $n=0$ 的冲激前不能先响应，因此 $n<0$ 时必须有 $h[n]=0$。注意原句含“未必”。",
+      "② 举例取 $y[n]=0.5y[n-1]+x[n]$，固定 $y[-1]=1$。即使 $x[n]$ 全零，仍有 $y[0]=0.5$，违反线性。"
+    ],
+    "a": "① 错。② 错。讨论差分方程对应的线性时不变系统时通常取初始静止。"
+  },
+  {
+    "id": "1-20",
+    "q": "① 因果稳定的线性时不变系统，单位抽样响应 $h[n]$ 在 $n<0$ 时等于多少？A. $0$　B. $\\infty$　C. $-\\infty$　D. $1$\n② 判断 $y[n]=\\cos(x[n])$ 所代表的系统为非线性系统。\n③ 判断常系数差分方程表示的系统为线性移不变系统。",
+    "steps": [
+      "① 冲激在零时刻才出现，因果系统在它到来前的响应为零。",
+      "② 输入全零时 $\\cos(0)=1$，违反线性系统的零输入检验。",
+      "③ 系数固定仍需方程线性、初始条件合适。例如固定非零初始状态可以让全零输入产生非零输出。"
+    ],
+    "a": "① A，$h[n]=0$。② 对。③ 错。"
+  },
+  {
+    "id": "1-21",
+    "q": "线性时不变系统输入 $x[n]$ 时输出 $y[n]$。输入为 $3x[n-2]$ 时，输出是哪一项？\nA. $y[n-2]$　B. $3y[n-2]$　C. $3y[n]$　D. $y[n]$",
+    "steps": [
+      "时不变性保证输入推迟两拍后，输出也推迟两拍，即 $y[n-2]$。",
+      "线性保证输入再放大 3 倍，输出同步放大 3 倍。"
+    ],
+    "a": "选 B，$3y[n-2]$。"
+  },
+  {
+    "id": "1-22",
+    "q": "线性时不变系统的输入为 $x[n]$ 时输出为 $y[n]$。输入为 $2x[n]$ 时输出为何？输入为 $x[n-3]$ 时输出为何？",
+    "steps": [
+      "第一种只改变输入幅度。由线性，输出也变为原来的两倍。",
+      "第二种把整串输入往后移 3 个样本。由时不变性，输出跟着右移 3 格。"
+    ],
+    "a": "两空分别填 $2y[n]$、$y[n-3]$。"
+  },
+  {
+    "id": "1-23",
+    "q": "序列 $x[n]=e^{j(\\frac16 n-\\pi)}$ 的周期为哪一项？\nA. 12　B. 6　C. 3　D. 非周期序列",
+    "steps": [
+      "相隔 $N$ 个样本重新取到同一值，必须有 $e^{jN/6}=1$，即 $N/6=2\\pi k$，$k$ 为整数。常相位 $-\\pi$ 在相减时消失。",
+      "$N=12\\pi k$ 不可能是正整数。特别留意题中 $n$ 前系数为 $1/6$。若改成 $\\pi/6$，才会得到周期 12。"
+    ],
+    "a": "按原卷印刷式选 D，非周期序列。"
+  },
+  {
+    "id": "1-24",
+    "q": "设 $x[n]=R_4[n]$，试用图形表示 $x[n]$ 的共轭对称分量 $x_e[n]$ 和共轭反对称分量 $x_o[n]$。$R_4[n]$ 在 $0\\le n\\le3$ 为 1，其余为 0。",
+    "steps": [
+      "$x[n]$ 为实序列，共轭不改变数值。翻转后 $x^*[-n]$ 在 $-3\\le n\\le0$ 为 1，其余为 0。",
+      "取半和 $x_e[n]=(x[n]+x^*[-n])/2$，取半差 $x_o[n]=(x[n]-x^*[-n])/2$。",
+      "两串只在原点重合。那里半和为 1，半差为 0。其他非零位置只有一串贡献，绝对值均为 $1/2$。"
+    ],
+    "a": "按 $n=-3,\\ldots,3$ 排列，$x_e=(0.5,0.5,0.5,1,0.5,0.5,0.5)$，$x_o=(-0.5,-0.5,-0.5,0,0.5,0.5,0.5)$。其余位置均为 0。"
+  },
+  {
+    "id": "1-25",
+    "q": "序列 $x[n]=\\sin(3\\pi n/5)$ 的最小正周期是多少？",
+    "steps": [
+      "每向前走一个样本，角度前进 $3\\pi/5$。走 $N$ 个样本后，角度累积应为整圈，即 $\\frac{3\\pi}{5}N=2\\pi k$。",
+      "约去 $\\pi$，得 $3N=10k$。3 和 10 互质，最小正整数解为 $N=10$、$k=3$。"
+    ],
+    "a": "最小正周期为 10 个样本。"
+  },
+  {
+    "id": "1-26",
+    "q": "分别判断两句话。① $x[n]=\\sin(\\omega_0n)$ 所代表的序列不一定是周期的。② 对正弦信号进行等间隔采样得到的正弦序列一定是周期序列。",
+    "steps": [
+      "离散序列必须相隔整数个样本才算重复。对一般正弦序列，需要存在整数 $N>0$、$k$ 使 $\\omega_0N=2\\pi k$。",
+      "例如 $\\omega_0=1$ 时，$1/(2\\pi)$ 是无理数，找不到这样的 $N$。连续信号 $\\sin t$ 每秒采一次恰好就得到这个反例。"
+    ],
+    "a": "① 对。② 错。采样后的角频率 $\\Omega T$ 仍须满足离散周期条件。"
+  },
+  {
+    "id": "1-27",
+    "q": "求 $x[n]=A\\cos\\left(\\frac{3\\pi}{7}n+\\frac{\\pi}{6}\\right)$ 的最小正周期，设 $A\\ne0$。",
+    "steps": [
+      "只看每一步增加的角度 $3\\pi/7$。固定初相 $\\pi/6$ 不参与周期计算。",
+      "每个样本转 $\\frac{3\\pi/7}{2\\pi}=\\frac3{14}$ 圈。分数已约到最简，要走 14 个样本才能首次转满整数圈。"
+    ],
+    "a": "$N=14$，这段内相位累计转 3 圈。"
+  },
+  {
+    "id": "1-28",
+    "q": "若正弦序列 $x[n]=\\sin(30n\\pi/120)$ 是周期的，求其最小正周期 $N$。",
+    "steps": [
+      "先约分得到 $x[n]=\\sin(\\pi n/4)$，每一步前进 $\\pi/4$。",
+      "解 $\\pi N/4=2\\pi k$ 得 $N=8k$。取 $k=1$ 就能重复。"
+    ],
+    "a": "$N=8$。"
+  },
+  {
+    "id": "1-29",
+    "q": "按图，$n=0,\\ldots,5$ 时 $x[n]$ 依次为 $(1,2,3,4,0.5,0)$，其余为零。画出下列序列。\n① $x[n-2]$　② $x[3-n]$\n③ $x[(n-1)\\bmod 6]$　④ $x[(-n-1)\\bmod 6]$。后两问取 $0\\le n\\le 5$。",
+    "steps": [
+      "① 把原下标记为 $m$。由 $m=n-2$ 知 $n=m+2$，故把所有点右移 2 格。",
+      "② 解 $m=3-n$ 得 $n=3-m$。原下标 $0,1,2,3,4$ 依次落到 $3,2,1,0,-1$。",
+      "③ 在 $n=0,\\ldots,5$ 逐个算余数，得到读数顺序 $5,0,1,2,3,4$。",
+      "④ 负下标加 6 折回，读数顺序为 $5,4,3,2,1,0$。例如 $n=1$ 时 $-2\\bmod 6=4$，应取 $x[4]=0.5$。"
+    ],
+    "a": "① $n=2,\\ldots,7$ 取 $(1,2,3,4,0.5,0)$。② $n=-2,\\ldots,3$ 取 $(0,0.5,4,3,2,1)$。③ $(0,1,2,3,4,0.5)$。④ $(0,0.5,4,3,2,1)$。② 和④的数值排列相同，但起始下标不同。"
+  },
+  {
+    "id": "1-30",
+    "q": "设线性时不变系统的单位脉冲响应为 $h[n]=2R_4[n]$，输入为 $x[n]=\\delta[n]-\\delta[n-2]$。画出输出 $y[n]$。这里 $R_4[n]$ 在 $n=0,1,2,3$ 为 1，其余为零。",
+    "steps": [
+      "$h[n]$ 表示输入一个单位冲激后产生的输出。原输入里第一个冲激产生 $h[n]$，即第 0 到 3 格各高 2。",
+      "第二个冲激晚来两拍，且系数为 $-1$，它产生 $-h[n-2]$，即第 2 到 5 格各高 $-2$。",
+      "两串按下标对齐相加，第 2、3 格正好抵消。该过程就是卷积 $y[n]=(x*h)[n]$。"
+    ],
+    "a": "$y[n]=h[n]-h[n-2]$。从 $n=0$ 到 5 依次为 $(2,2,0,0,-2,-2)$，其余为零。"
+  },
+  {
+    "id": "1-31",
+    "q": "① 线性时不变系统的组合满足哪三种卷积运算律？② 若输入为 $x[n]$、单位冲激响应为 $h[n]$，写出零状态输出 $y[n]$。\n③ 序列 $x_1[n]$ 的长度为 4，$x_2[n]$ 的长度为 3，两者线性卷积的长度是哪一项？A. 3　B. 4　C. 6　D. 7",
+    "steps": [
+      "交换两系统的级联顺序不改变结果。三级系统可先合并任意相邻两级。并联后再级联可把后一级分别作用在两条支路。",
+      "零状态指初始储能为零。把输入的第 $k$ 个样本视为强度 $x[k]$ 的冲激，它会在时刻 $n$ 贡献 $x[k]h[n-k]$，把全部贡献相加即可。",
+      "若两序列从 0 开始，最后的有效下标分别是 3 和 2。卷积最后到 $3+2=5$，从 0 数起共 6 点。"
+    ],
+    "a": "① 交换律、结合律、分配律。② $y[n]=\\sum_{k=-\\infty}^{\\infty}x[k]h[n-k]$。③ 选 C，$4+3-1=6$ 点。"
+  },
+  {
+    "id": "1-32",
+    "q": "填出线性移不变系统组合的三种运算规律。",
+    "steps": [
+      "设两系统的单位冲激响应为 $h_1,h_2$，星号表示卷积。交换级联次序得 $h_1*h_2=h_2*h_1$。",
+      "两级可先合并再处理输入，即 $(x*h_1)*h_2=x*(h_1*h_2)$。",
+      "并联各支路输出可分别计算再相加，即 $x*(h_1+h_2)=x*h_1+x*h_2$。"
+    ],
+    "a": "依次是交换律、结合律、分配律。"
+  },
+  {
+    "id": "2-01",
+    "q": "原图中 $n=0,\\ldots,5$ 的样本依次为 $(0,-1,2,0,-2,1)$，其他样本为零。$X(e^{j\\omega})$ 表示该序列的 DTFT，$X[k]$ 表示它的 6 点 DFT。求 $X(e^{j0})$、$X(e^{j\\pi})$、$X[0]$、$X[3]$ 和 $\\int_{-\\pi}^{\\pi}|X(e^{j\\omega})|^2\\,d\\omega$。",
+    "steps": [
+      "DTFT 给出一条随角频率 $\\omega$ 变化的频谱。依次代入四个非零样本，得 $X(e^{j\\omega})=-e^{-j\\omega}+2e^{-j2\\omega}-2e^{-j4\\omega}+e^{-j5\\omega}$。",
+      "取 $\\omega=0$ 时，指数全为 1，得 $-1+2-2+1=0$。取 $\\omega=\\pi$ 时，$e^{-j\\pi n}=(-1)^n$，所有奇数下标的项反号，得 $1+2-2-1=0$。",
+      "原卷的 $X(0)$ 和 $X(3)$ 是 DFT 的第 0 格和第 3 格，这里用方括号写成 $X[0]$ 和 $X[3]$。6 点 DFT 把一圈均分成 6 份，每格走 $2\\pi/6=\\pi/3$。",
+      "第 0 格对应 $\\omega=0\\times\\pi/3=0$。第 3 格对应 $\\omega=3\\times\\pi/3=\\pi$。这两格正好取上一步算出的频谱值。",
+      "由帕塞瓦尔公式，题中积分等于 $2\\pi\\sum_n |x[n]|^2$。四个非零样本的平方和为 $1+4+4+1=10$。"
+    ],
+    "a": "按题目顺序填 $0,\\ 0,\\ 0,\\ 0,\\ 20\\pi$。"
+  },
+  {
+    "id": "2-02",
+    "q": "已知 $X(e^{j\\omega})$ 在 $|\\omega|\\le\\omega_0$ 时为 1，在 $\\omega_0<|\\omega|\\le\\pi$ 时为 0。求逆 DTFT $x[n]$，并写出 $n=0$ 的值。\nA. $\\frac{\\pi n}{\\sin(\\omega_0n)}$　B. $\\frac{\\sin\\omega_0}{\\pi n}$　C. $\\frac{\\sin(\\omega_0 n)}{n\\omega_0}$　D. $\\frac{\\sin(\\omega_0n)}{\\pi n}$",
+    "steps": [
+      "逆变换为 $x[n]=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}X(e^{j\\omega})e^{j\\omega n}\\,d\\omega$。带外全为零，积分只剩 $[-\\omega_0,\\omega_0]$。",
+      "若 $n\\ne0$，积分后把上下限代进去，得 $x[n]=\\frac{e^{j\\omega_0 n}-e^{-j\\omega_0 n}}{2\\pi jn}$。分子等于 $2j\\sin(\\omega_0 n)$。",
+      "若 $n=0$，直接在原积分里取 $e^{j\\omega n}=1$，积分区间长 $2\\omega_0$。这样可避免出现 $0/0$。"
+    ],
+    "a": "选 D。$n\\ne0$ 时 $x[n]=\\frac{\\sin(\\omega_0 n)}{\\pi n}$，另有 $x[0]=\\omega_0/\\pi$。"
+  },
+  {
+    "id": "2-03",
+    "q": "已知原图中 $x[-1]=x[5]=1$，$x[0]=x[4]=1.5$，其余为零。求 $\\int_{-\\pi}^{\\pi}X(e^{j\\omega})\\,d\\omega$。\nA. $3\\pi$　B. $4\\pi$　C. $2\\pi$　D. $0$",
+    "steps": [
+      "积分中出现的是频谱本身。写出逆变换 $x[n]=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}X(e^{j\\omega})e^{j\\omega n}\\,d\\omega$。",
+      "令 $n=0$，指数正好为 1。两边乘 $2\\pi$，题中积分就是 $2\\pi x[0]$。图上纵轴处的样本为 1.5。"
+    ],
+    "a": "选 A，$2\\pi\\times1.5=3\\pi$。只有题中出现模平方时才在这里改用能量关系。"
+  },
+  {
+    "id": "2-04",
+    "q": "共轭对称序列满足 $x[n]=x^*[-n]$，其虚部具有怎样的对称性？",
+    "steps": [
+      "设 $x[n]=a[n]+jb[n]$。星号表示共轭，即虚部变号，所以 $x^*[-n]=a[-n]-jb[-n]$。",
+      "两边虚部相等，得 $b[n]=-b[-n]$。特别地，$b[0]$ 只能为 0。"
+    ],
+    "a": "虚部为奇函数，实部为偶函数。"
+  },
+  {
+    "id": "2-05",
+    "q": "求复指数序列 $x[n]=e^{j0.5n}$（$-\\infty<n<\\infty$）的离散时间傅里叶变换。",
+    "steps": [
+      "这个无限序列在每个样本都前进 $0.5$ 弧度，始终只含一个频率。它不衰减，频谱要用冲激表示。",
+      "设主周期内在 $\\omega=0.5$ 有一根权重 $A$ 的冲激。代入逆 DTFT，得到 $\\frac{A}{2\\pi}e^{j0.5n}$。要还原原序列，必须取 $A=2\\pi$。",
+      "DTFT 每隔 $2\\pi$ 重复，所以在 $0.5+2\\pi k$ 处都要放一根相同的冲激。"
+    ],
+    "a": "$X(e^{j\\omega})=2\\pi\\sum_{k=-\\infty}^{\\infty}\\delta(\\omega-0.5-2\\pi k)$，这里按广义函数理解。"
+  },
+  {
+    "id": "2-06",
+    "q": "判断下述说法。序列的傅里叶变换是数字角频率 $\\omega$ 的周期函数，周期为 $2\\pi$。",
+    "steps": [
+      "在 DTFT 定义 $\\sum_n x[n]e^{-j\\omega n}$ 中，把 $\\omega$ 换成 $\\omega+2\\pi$。每项会多乘一个 $e^{-j2\\pi n}$。",
+      "$n$ 是整数，所以多转了整数圈，因子恒为 1。每一项都没变，和也没变。"
+    ],
+    "a": "正确。$2\\pi$ 一定是一个周期，具体序列可能有更小的正周期。"
+  },
+  {
+    "id": "2-07",
+    "q": "分别判断两句话。① 任何信号通过线性时不变离散时间系统，不可能产生比输入信号本身更多的频率分量。② 线性时不变离散时间系统存在系统函数，则频率响应必然存在且连续。",
+    "steps": [
+      "① 设 $h[n]$ 是单位冲激输入时的输出，$H(e^{j\\omega})$ 是它的 DTFT。零状态且频谱存在时，$Y(e^{j\\omega})=H(e^{j\\omega})X(e^{j\\omega})$。输入在某频率为零，乘完仍为零。",
+      "② 系统函数 $H(z)$ 是 $h[n]$ 的 Z 变换。要在单位圆上得到通常的频率响应，须能在 $z=e^{j\\omega}$ 处求和。",
+      "例如 $h[n]=2^nu[n]$ 有 $H(z)=1/(1-2z^{-1})$，但只在 $|z|>2$ 收敛，单位圆上级数发散。"
+    ],
+    "a": "① 对，按零状态频域分析的通常条件。② 错，系统函数存在不保证单位圆位于收敛域内。"
+  },
+  {
+    "id": "2-08",
+    "q": "相频特性反映各频率成分通过滤波器后的哪种情况？\nA. 波形突变　B. 振幅衰减　C. 时间延时　D. 幅度突变",
+    "steps": [
+      "以推迟 $d$ 个样本为例。$\\cos(\\omega n)$ 变成 $\\cos(\\omega n-\\omega d)$，相位变化为 $-\\omega d$。",
+      "因此相频特性记录了各频率的相位变化，可据此分析延时。振幅衰减则由幅频特性决定。"
+    ],
+    "a": "选 C，时间延时。"
+  },
+  {
+    "id": "3-01",
+    "q": "已知 $X(z)=\\frac{5-7z^{-1}}{2-5z^{-1}+2z^{-2}}$，求出 $X(z)$ 对应的各种可能的序列表达式及各自的收敛域。",
+    "steps": [
+      "令 $q=z^{-1}$，分母为 $2(1-0.5q)(1-2q)$。设 $X=\\frac{A}{1-0.5q}+\\frac{B}{1-2q}$。通分后对照系数得 $A+B=2.5$，$2A+0.5B=3.5$，解得 $A=1.5,B=1$。",
+      "对因子 $1/(1-aq)$，若收敛域位于极点圆外，用右边序列 $a^nu[n]$。若在圆内，用左边序列 $-a^nu[-n-1]$。两种写法的负号和起点都不同。",
+      "若 $|z|>2$，两项都取右边，$x[n]=(1.5\\cdot0.5^n+2^n)u[n]$。",
+      "若 $0.5<|z|<2$，小极点取右边，大极点取左边，$x[n]=1.5\\cdot0.5^nu[n]-2^nu[-n-1]$。",
+      "若 $|z|<0.5$，两项都取左边，$x[n]=-(1.5\\cdot0.5^n+2^n)u[-n-1]$。"
+    ],
+    "a": "共有三种。极点半径 $0.5$、$2$ 把平面分为内、中、外三个区域，分别对应左边、双边、右边序列。"
+  },
+  {
+    "id": "3-02",
+    "q": "因果线性时不变系统的系统函数为 $H(z)=\\frac{2}{1-\\frac12 z^{-1}}-\\frac{1}{1+\\frac14 z^{-1}}$。① 求收敛域。② 系统是否稳定？说明理由。\n③ 若 $y[n]=-\\frac13(-\\frac14)^nu[n]-\\frac43\\,2^nu[-n-1]$，求输入的 Z 变换 $X(z)$ 及收敛域。④ 该系统是否存在因果稳定的逆系统？",
+    "steps": [
+      "极点为 $1/2$ 和 $-1/4$。因果意味着两项均向右延伸，故 $|z|>1/2$。该区域包含单位圆，系统稳定。",
+      "令 $q=z^{-1}$，通分得到 $H=\\frac{1+q}{(1-0.5q)(1+0.25q)}$。",
+      "输出第一项向右延伸，第二项向左延伸，变换左边序列时会再引入一个负号。故 $Y=\\frac{-1/3}{1+0.25q}+\\frac{4/3}{1-2q}=\\frac{1+q}{(1+0.25q)(1-2q)}$，收敛域为 $1/4<|z|<2$。",
+      "由 $X=Y/H$ 约去公因子，得 $X=\\frac{1-0.5q}{1-2q}$。输出含左边的 $2^n$，且系统因果，因此该极点要取内域 $|z|<2$，与系统收敛域有公共环带。",
+      "$H$ 的零点 $z=-1$ 成为 $1/H$ 的极点，恰好落在单位圆上，逆系统不可能稳定。"
+    ],
+    "a": "① $|z|>1/2$。② 稳定。③ $X(z)=\\frac{1-0.5z^{-1}}{1-2z^{-1}}$，$|z|<2$。④ 不存在因果稳定逆系统。"
+  },
+  {
+    "id": "3-03",
+    "q": "系统由差分方程 $y[n]=y[n-1]+y[n-2]+x[n-1]$ 描述。① 求系统函数 $H(z)$。② 限定系统稳定，求收敛域和单位脉冲响应 $h[n]$。",
+    "steps": [
+      "原卷题干在 $y[n-2]$ 和 $x[n-1]$ 间疑漏加号。这里按原卷解答采用相加的形式。令 $q=z^{-1}$，两边变换得 $(1-q-q^2)Y=qX$。",
+      "解 $z^2-z-1=0$ 得 $a=(1+\\sqrt5)/2$，$b=(1-\\sqrt5)/2$。稳定要求收敛域包含单位圆，故 $|b|<|z|<a$。",
+      "拆分 $H=\\frac1{\\sqrt5}\\left(\\frac1{1-aq}-\\frac1{1-bq}\\right)$。$a$ 对应左边序列，要加负号，$b$ 对应右边序列，保留式中已有的减号。"
+    ],
+    "a": "$H(z)=\\frac{z}{z^2-z-1}$，$|b|<|z|<a$。$h[n]=-\\frac{a^n u[-n-1]+b^n u[n]}{\\sqrt5}$。"
+  },
+  {
+    "id": "3-04",
+    "q": "已知稳定的线性时不变系统 $H(z)=\\frac{2(1-z^{-1})}{(1-0.5z^{-1})(1-2z^{-1})}$，确定收敛域及单位脉冲响应 $h[n]$。",
+    "steps": [
+      "极点为 $0.5$、$2$。稳定要求收敛域包含 $|z|=1$，只有中间的环域符合。",
+      "令 $q=z^{-1}$，设 $H=A/(1-0.5q)+B/(1-2q)$。通分得 $A+B=2$、$2A+0.5B=2$，所以 $A=2/3$、$B=4/3$。原卷参考解的系数有误，可用通分检验。",
+      "对极点 $0.5$，收敛域在其外侧，用右边序列。对极点 2，收敛域在其内侧，用带负号的左边序列。"
+    ],
+    "a": "$0.5<|z|<2$，$h[n]=\\frac23(0.5)^nu[n]-\\frac43\\,2^nu[-n-1]$。"
+  },
+  {
+    "id": "3-05",
+    "q": "已知 $X(z)=\\frac{z^2}{(z+1)(z-2)}$，收敛域为 $|z|>2$，求 $x[n]$。",
+    "steps": [
+      "将分子分母同除以 $z^2$，令 $q=z^{-1}$，可得 $X=1/[(1+q)(1-2q)]$。",
+      "令 $X=A/(1+q)+B/(1-2q)$。通分得 $A+B=1$，$-2A+B=0$，故 $A=1/3,B=2/3$。",
+      "$|z|>2$ 在两个极点圆外，两项都对应从 0 开始的右边序列。第一项的极点是 $-1$。"
+    ],
+    "a": "$x[n]=\\left[\\frac13(-1)^n+\\frac23\\,2^n\\right]u[n]$。"
+  },
+  {
+    "id": "3-06",
+    "q": "线性时不变系统的 $H(z)=\\frac{-\\frac32z^{-1}}{(1-\\frac12z^{-1})(1-2z^{-1})}$。按原卷的两个版本分别讨论直接型结构、稳定性和单位脉冲响应。① $1/2<|z|<2$。② 已知系统因果。",
+    "steps": [
+      "展开分母再移项，得 $y[n]=2.5y[n-1]-y[n-2]-1.5x[n-1]$。直接Ⅰ型有两条输出反馈支路，增益为 $2.5,-1$，另有一条输入延时支路，增益为 $-1.5$。",
+      "令 $q=z^{-1}$，拆成 $H=\\frac1{1-0.5q}-\\frac1{1-2q}$。先看各自的收敛方向，再确定时域的符号。",
+      "① 给定环域包含单位圆，故稳定。小极点向右，大极点向左，后者再乘式中负号，得 $h[n]=(0.5)^nu[n]+2^nu[-n-1]$。普通初始静止的正向递推无法实现这段负时间响应。可将两项并联，第二支反向递推。",
+      "② 已知因果时，收敛域改为 $|z|>2$。前面给出的直接Ⅰ型可从零状态向前递推，两个极点都对应右边序列。"
+    ],
+    "a": "① 稳定、非因果。② 因果、不稳定，$h[n]=[(0.5)^n-2^n]u[n]$。直接型差分方程相同，边界条件不同。"
+  },
+  {
+    "id": "3-07",
+    "q": "① 双边序列 Z 变换的收敛域是什么形状？② 离散因果线性时不变系统 $H(z)=\\frac{8(z^2-z-1)}{2z^2+5z+2}$，求极点、稳定性、单位冲激响应初值 $h[0]$ 和终值。",
+    "steps": [
+      "双边序列的右侧部分要求 $|z|>r_1$，左侧部分要求 $|z|<r_2$。交集为圆环，若两部分没有公共区域，则为空集。",
+      "分母分解为 $(2z+1)(z+2)$，与分子没有公因子。因果系统收敛域为 $|z|>2$，不含单位圆，故不稳定。",
+      "因果序列初值 $h[0]=\\lim_{z\\to\\infty}H(z)=8/2=4$。极点 $-2$ 产生非零的 $(-2)^n$ 项，正负交替且越来越大。"
+    ],
+    "a": "① 圆环或空集。② 极点 $-1/2$ 和 $-2$，系统不稳定，$h[0]=4$，终值不存在。"
+  },
+  {
+    "id": "3-08",
+    "q": "求 $x[n]=2^{-n}u[-n]$ 的双边 Z 变换及其收敛域。\nA. $\\frac1{1-2z},\\ |z|>\\frac12$　B. $\\frac1{1-2z},\\ |z|<\\frac12$\nC. $\\frac1{1-0.5z},\\ |z|>2$　D. $\\frac1{1-0.5z},\\ |z|<2$",
+    "steps": [
+      "$u[-n]$ 使 $n\\le0$ 的项保留下来，零点也算。由定义 $X(z)=\\sum_{n=-\\infty}^0 2^{-n}z^{-n}$。",
+      "令 $m=-n$，就得到 $1+2z+(2z)^2+\\cdots$。这是公比为 $2z$ 的几何级数，收敛要求 $|2z|<1$。"
+    ],
+    "a": "选 B，$X(z)=\\frac1{1-2z}$，$|z|<1/2$。"
+  },
+  {
+    "id": "3-09",
+    "q": "序列有理 Z 变换的收敛域总是用什么限定其边界？",
+    "steps": [
+      "先约去分子分母的公因子，再找剩余极点。极点上函数发散，收敛域不能经过极点。",
+      "例如极点为 $-0.5$ 和 2 时，可能的分界圆为 $|z|=0.5$ 和 $|z|=2$。半径取极点的模。"
+    ],
+    "a": "填极点。具体的边界圆由未抵消极点的模确定。"
+  },
+  {
+    "id": "3-10",
+    "q": "判断下述说法。离散时间系统的极点全部在 Z 平面的单位圆内，则系统一定是稳定的。",
+    "steps": [
+      "线性时不变系统的稳定判据是收敛域包含单位圆。题目没有说明系统因果，极点位置不能唯一确定收敛域。",
+      "取 $H(z)=1/(1-0.5z^{-1})$，收敛域取 $|z|<0.5$。它唯一的极点在单位圆内，但 $h[n]=-(0.5)^nu[-n-1]$ 向左不断增大，绝对和发散。"
+    ],
+    "a": "错误。若再限定为因果有理系统，所有极点在单位圆内就能保证稳定。"
+  },
+  {
+    "id": "3-11",
+    "q": "① 线性时不变离散系统稳定的充要条件是系统函数的收敛域包括哪一项？A. 实轴　B. 原点　C. 单位圆　D. 虚轴\n② 已知序列 Z 变换的收敛域为 $|z|>2$，则该序列为哪一类？A. 有限长序列　B. 无限长序列　C. 反因果序列　D. 因果序列",
+    "steps": [
+      "① 在 $|z|=1$ 上，$|z^{-n}|=1$。Z 变换绝对收敛正好要求 $\\sum_n|h[n]|<\\infty$，这就是稳定判据。",
+      "② 外域对应右边序列。按原卷约定，外域包含无穷远点，序列在 $n<0$ 为零，选 D。",
+      "严格说，第二问的选项有重叠。有有限非零收敛半径，序列也必为无限长，B 同样描述了长度。若仅给有限平面外域而未约定无穷远点，不能排除有限个负下标的非零样本。"
+    ],
+    "a": "① C，单位圆。② 原卷选 D，因果序列，需注意无穷远点约定。"
+  },
+  {
+    "id": "3-12",
+    "q": "已知 $y[n]-3y[n-1]+2y[n-2]=x[n]+2x[n-1]$，初始状态为 $y[-1]=1,y[-2]=2$，激励为 $x[n]=3^nu[n]$。求系统函数、频率响应、零输入响应、零状态响应和全响应。",
+    "steps": [
+      "系统函数按零初始条件求。令 $q=z^{-1}$，有 $H=\\frac{1+2q}{(1-q)(1-2q)}$。按因果递推取 $|z|>2$，单位圆不在收敛域内。",
+      "原卷把 $q=e^{-j\\omega}$ 形式代入得到 $\\frac{1+2e^{-j\\omega}}{1-3e^{-j\\omega}+2e^{-2j\\omega}}$。但 $z=1$ 就是极点，冲激响应也包含增长项，通常意义的 DTFT 频率响应不存在。",
+      "零输入时把所有输入设为 0。由初始条件递推，$y_{zi}[0]=3-4=-1$，$y_{zi}[1]=3(-1)-2=-5$。齐次解为 $A+B2^n$，联立 $A+B=-1$、$A+2B=-5$ 得 $A=3,B=-4$。",
+      "零状态时把初始状态清零。$X=1/(1-3q)$，所以 $Y_{zs}=HX=\\frac{1.5}{1-q}-\\frac8{1-2q}+\\frac{7.5}{1-3q}$。三个系数可依次乘掉相应分母，再代入 $q=1,1/2,1/3$ 求出。",
+      "每一项都按右边序列还原。把两种响应相加并验算 $y[0]=0$，与原方程代入初始条件一致。"
+    ],
+    "a": "对 $n\\ge0$，$y_{zi}[n]=3-4\\cdot2^n$，$y_{zs}[n]=1.5-8\\cdot2^n+7.5\\cdot3^n$，$y[n]=4.5-12\\cdot2^n+7.5\\cdot3^n$。"
+  },
+  {
+    "id": "3-13",
+    "q": "某因果线性时不变系统满足 $y[n]=0.9y[n-1]+x[n]+0.9x[n-1]$。① 求 $H(z)$ 和单位脉冲响应 $h[n]$。② 写出频率响应，判断低通还是高通。③ 是否存在因果稳定的逆系统？",
+    "steps": [
+      "零初始状态下，将所有输出项移到左边，得 $(1-0.9z^{-1})Y=(1+0.9z^{-1})X$。因此 $H(z)=\\frac{1+0.9z^{-1}}{1-0.9z^{-1}}$，因果收敛域为 $|z|>0.9$。",
+      "把 $H$ 写成 $-1+2/(1-0.9z^{-1})$。常数项对应 $-\\delta[n]$，第二项对应 $2(0.9)^nu[n]$。",
+      "单位圆在收敛域内，故 $H(e^{j\\omega})=\\frac{1+0.9e^{-j\\omega}}{1-0.9e^{-j\\omega}}$。直流增益为 19，在 $\\pi$ 处为 $1/19$。幅度平方 $\\frac{1.81+1.8\\cos\\omega}{1.81-1.8\\cos\\omega}$ 从 0 到 $\\pi$ 单调下降。",
+      "逆系统 $\\frac1{H(z)}=\\frac{1-0.9z^{-1}}{1+0.9z^{-1}}$ 的极点为 $-0.9$，取因果外域 $|z|>0.9$，包含单位圆。"
+    ],
+    "a": "$h[n]=-\\delta[n]+2(0.9)^nu[n]$。这是低通滤波器，存在因果稳定的逆系统。"
+  },
+  {
+    "id": "3-14",
+    "q": "用 Z 变换法解差分方程 $y[n]-0.9y[n-1]=0.05u[n]$。已知 $n<0$ 时 $y[n]=0$。",
+    "steps": [
+      "初始静止，$y[n-1]$ 对应 $z^{-1}Y(z)$。单位阶跃 $u[n]$ 对应 $1/(1-z^{-1})$，故 $(1-0.9z^{-1})Y=0.05/(1-z^{-1})$。",
+      "令 $q=z^{-1}$，拆分 $Y=\\frac{0.05}{(1-q)(1-0.9q)}=\\frac{0.5}{1-q}-\\frac{0.45}{1-0.9q}$，收敛域为 $|z|>1$。",
+      "两项分别还原为 $0.5u[n]$ 和 $-0.45(0.9)^nu[n]$。在 $n=0$ 验算得到 $0.05$，与题设一致。"
+    ],
+    "a": "$y[n]=0.5[1-(0.9)^{n+1}]u[n]$。"
+  },
+  {
+    "id": "3-15",
+    "q": "已知系统函数 $H(z)=\\frac{2+0.25z^{-1}}{1-0.25z^{-1}+0.3z^{-2}}$，求差分方程。",
+    "steps": [
+      "由 $H=Y/X$，交叉相乘得 $(1-0.25z^{-1}+0.3z^{-2})Y=(2+0.25z^{-1})X$。",
+      "$z^{-1}$ 表示延时一拍，$z^{-2}$ 表示延时两拍。系数和符号保持不变。"
+    ],
+    "a": "$y[n]-0.25y[n-1]+0.3y[n-2]=2x[n]+0.25x[n-1]$。"
+  },
+  {
+    "id": "3-16",
+    "q": "① 求 $x[n]=R_4[n]$ 的 Z 变换及收敛域。② 对因果序列，$z\\to\\infty$ 时 $X(z)$ 的极限是什么？③ 求 $\\delta[n]$ 的 Z 变换。A. $1$　B. $\\delta(\\omega)$　C. $2\\pi\\delta(\\omega)$　D. $2\\pi$",
+    "steps": [
+      "① $R_4[n]$ 只在第 0 至第 3 格为 1，代入定义得 $1+z^{-1}+z^{-2}+z^{-3}$。负幂只在原点无定义，$z=1$ 时原式为 4。",
+      "② 因果序列从 0 开始，$X(z)=x[0]+x[1]z^{-1}+\\cdots$，让 $z$ 趋于无穷，负幂项消失。",
+      "③ $\\delta[n]$ 只在 $n=0$ 有一个 1，对变换的贡献是 $z^0=1$。"
+    ],
+    "a": "① $X(z)=1+z^{-1}+z^{-2}+z^{-3}$，$|z|>0$。② $x[0]$。③ 选 A，1。"
+  },
+  {
+    "id": "3-17",
+    "q": "求 $x[n]=e^{j0.5n}u[n]$ 的 Z 变换及收敛域。",
+    "steps": [
+      "单位阶跃让 $n<0$ 的样本全为零。从 $n=0$ 开始求和，得到 $X(z)=\\sum_{n=0}^{\\infty}(e^{j0.5}z^{-1})^n$。",
+      "公比 $e^{j0.5}z^{-1}$ 的模为 $1/|z|$。要使级数收敛，须有 $1/|z|<1$。首项为 1，用等比级数求和。"
+    ],
+    "a": "$X(z)=\\frac1{1-e^{j0.5}z^{-1}}$，$|z|>1$。"
+  }
+]);
+
+
+(()=>{
+const blue="#1e4bed",orange="#c3460c",ink="#163555",axis="#8498b2";
+const text=(x,y,s,start=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+(start?"start":"middle")+'" fill="'+ink+'" font-size="14">'+s+'</text>';
+const line=(x,y,a,b,c=axis,w=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+function shell(items){
+ const title=items.map(x=>x[0]).join("，");
+ return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+title+'" viewBox="0 0 560 '+(items.length*148)+'" style="display:block;width:100%;min-width:420px;max-width:620px;height:auto;margin:12px auto">'+items.map(([label,s],i)=>'<g transform="translate(0 '+i*148+')">'+text(10,18,label,true)+s+'</g>').join('')+'</svg>'
+}
+function stems(label,lo,vs){
+ const pos=i=>58+440*i/(vs.length-1),H=Math.max(...vs.map(Math.abs)),t=vs.some(v=>v<0)?38:73,y=t===38?79:106;
+ let s=line(24,y,535,y);
+ vs.forEach((v,i)=>{const x=pos(i),b=y-t*v/H,c=v<0?orange:blue;
+ if(lo+i===0)s+=line(x,30,x,123);
+ s+=line(x,y,x,b,c,2)+'<circle cx="'+x+'" cy="'+b+'" r="3.8" fill="'+c+'"/>'+text(x,142,lo+i);
+ if(v)s+=text(x+18,b+4,v);
+ });
+ return [label,s+text(541,y+4,"n")];
+}
+function freq(label,levels,unit,amount){
+ let s=line(8,112,548,112)+line(280,33,280,116);
+
+ const xx=t=>280+t*220/unit;
+ for(const sign of [-1,1]){
+  let last=0;
+  for(const [bound,height] of levels){
+   const y=112-34*height,x=xx(sign*bound);
+   if(height)s+=line(xx(sign*last),y,x,y,blue,2.4);
+   s+=text(x,unit===1&&bound===1?144:131,(sign<0?"−":"")+(bound===1?"":bound)+"π");
+   last=bound;
+  }
+  levels.forEach(([b,h],i)=>{const n=b===1&&unit===1?h:levels[i+1]?.[1]||0;s+=line(xx(sign*b),112-34*h,xx(sign*b),112-34*n,blue,2)});
+ }
+ for(let i=1;i<=Math.max(...levels.map(p=>p[1]));i++)s+=text(296,108-34*i,amount*i);
+ return [label,s+text(280,131,"0")];
+}
+window.pastPrompt123=id=>{
+ if(id==="1-03")return shell([freq("输入谱 Xc(jΩ)   ·   横轴 Ω",[[20,2],[55,1]],55,1),freq("带通滤波器 H   ·   横轴 ω，取一个主周期",[[.2,0],[.8,1]],1,1)]);
+ if(id==="1-29")return shell([stems("x[n]",-1,[0,1,2,3,4,.5,0])]);
+ if(id==="2-01")return shell([stems("输入 x[n]",0,[0,-1,2,0,-2,1,0])]);
+ if(id==="2-03")return shell([stems("输入 x[n]",-2,[0,1,1.5,0,0,0,1.5,1,0])]);
+ return "";
+};
+window.pastPlot123=id=>{
+ if(id==="1-03")return shell([freq("采样谱 X   ·   横轴 ω，主周期两端继续重复",[[.4,2],[.9,1],[1,2]],1,50),freq("滤波后 Y   ·   横轴 ω，取一个主周期",[[.2,0],[.4,2],[.8,1]],1,50),freq("重建谱 Yc(jΩ)   ·   横轴 Ω",[[10,0],[20,2],[40,1]],40,1)]);
+ if(id==="1-24")return shell([stems("共轭对称分量",-3,[.5,.5,.5,1,.5,.5,.5]),stems("共轭反对称分量",-3,[-.5,-.5,-.5,0,.5,.5,.5])]);
+ if(id==="1-29")return shell([stems("①   x[n − 2]",0,[0,0,1,2,3,4,.5,0]),stems("②   x[3 − n]",-2,[0,.5,4,3,2,1,0]),stems("③   x[(n − 1) mod 6]",0,[0,1,2,3,4,.5]),stems("④   x[(−n − 1) mod 6]",0,[0,.5,4,3,2,1])]);
+ if(id==="1-30")return shell([stems("单位冲激响应 h[n]",0,[2,2,2,2,0,0]),stems("第二个冲激产生的 −h[n − 2]",0,[0,0,-2,-2,-2,-2]),stems("输出 y[n]",0,[2,2,0,0,-2,-2])]);
+ return "";
+};
+})();
+
+</script>
+<script>
+window.past.push(...[
+ {
+  "id": "4-01",
+  "q": "实连续信号 $x_c(t)$ 在 $|\\Omega|\\ge 2\\pi\\cdot5000$ 时频谱为零。每秒采样 $10000$ 次，所得 $x[n]=x_c(nT)$ 长度为 $1000$。记其 $1000$ 点 DFT 为 $X[k]$。若 $X[400]=1+j$，填出满足 $X[\\square]=1-j$ 的共轭频点，并求 $k=400$ 对应的模拟角频率 $\\Omega_k$ 及 $X_c(j\\Omega_k)$。",
+  "steps": [
+   "实信号的正负频率互为共轭。下标 $-400$ 绕回一圈是 $1000-400=600$，所以 $X[600]=1-j$。",
+   "一格代表 $f_s/N=10\\,\\mathrm{Hz}$。第 $400$ 格对应 $4000\\,\\mathrm{Hz}$，乘 $2\\pi$ 才是角频率。",
+   "按原题把这段样本当作全部有效样本。无混叠时采样谱放大了 $1/T$ 倍，换回连续谱要乘 $T=10^{-4}\\,\\mathrm{s}$。一般只截取一段记录时，无法由它精确还原整段连续信号的频谱。"
+  ],
+  "a": "$k'=600$，$\\Omega_{400}=8000\\pi\\,\\mathrm{rad/s}$，$X_c(j\\Omega_{400})=10^{-4}(1+j)$。"
+ },
+ {
+  "id": "4-02",
+  "q": "长 $N$ 的序列 $x[n]$ 在 $0\\le n<N$ 取值，末尾补 $N$ 个零得到 $x_1[n]$。两者的 $N$ 点、$2N$ 点 DFT 分别记为 $X[k]$ 和 $X_1[k]$。能否用 $X_1[k]$ 表示 $X[k]$？说明理由。",
+  "steps": [
+   "补零后每格从 $2\\pi/N$ 缩到 $\\pi/N$，要走两格才到原来一格的位置。",
+   "把新下标取为 $2k$。后 $N$ 项全为零，故 $X_1[2k]=\\sum_{n=0}^{N-1}x[n]e^{-j2\\pi(2k)n/(2N)}$。指数里的两个 $2$ 约掉，正好就是原来的 DFT。"
+  ],
+  "a": "可以。$X[k]=X_1[2k]$，$0\\le k<N$。依次读新谱第 $0,2,4,\\ldots,2N-2$ 格。"
+ },
+ {
+  "id": "4-03",
+  "q": "长 $10$ 的序列 $x[n]$，其 $10$ 点 DFT 记为 $X_{10}[k]$，末尾补零后的 $100$ 点 DFT 记为 $X_{100}[k]$。已知 $X_{10}[1]=5+3j$，$X_{10}[8]=7$。填空 $X_{100}[\\square]=5+3j$，$X_{100}[\\square]=7$。",
+  "steps": [
+   "在同一数字角频率处，两次取到的谱值一样。设原下标为 $k$，新下标为 $m$，令 $2\\pi k/10=2\\pi m/100$。",
+   "解出 $m=10k$。代入 $1$ 和 $8$，得到 $10$ 和 $80$。后面添加的零不改变求和结果。"
+  ],
+  "a": "$X_{100}[10]=5+3j$，$X_{100}[80]=7$。"
+ },
+ {
+  "id": "4-04",
+  "q": "某序列的 DFT 表达式为 $X[k]=\\sum_{n=0}^{N-1}x[n]W_M^{kn}$。从式中读出时域序列的长度和相邻频率样点间的数字角频率间隔。",
+  "steps": [
+   "先看求和的下标 $n$。从 $0$ 数到 $N-1$，共有 $N$ 项。",
+   "再展开 $W_M^{kn}=e^{-j(2\\pi k/M)n}$。第 $k$ 格的角频率是 $2\\pi k/M$，第 $k+1$ 格比它多 $2\\pi/M$。"
+  ],
+  "a": "时域长度 $N$，频率间隔 $2\\pi/M$ 弧度每样本。"
+ },
+ {
+  "id": "4-05",
+  "q": "判断正误。一个信号序列如果能做序列傅里叶变换（DTFT），就能对它直接做 DFT。",
+  "steps": [
+   "例如 $x[n]=(1/2)^n u[n]$ 的绝对值之和为 $2$，所以它有 DTFT。这个序列向右一直延伸。",
+   "普通 $N$ 点 DFT 只接收 $N$ 个样本。截出前 $N$ 项再做 DFT，得到截断序列的频谱样值，未计入尾部。例如此时直流和为 $2(1-2^{-N})$，小于原来的 $2$。"
+  ],
+  "a": "错。原序列可以无限长。要用有限点 DFT 需另行指定截取或折叠等处理。"
+ },
+ {
+  "id": "4-06",
+  "q": "① $x[n]$ 的 $N$ 点 DFT 是它的 Z 变换在什么曲线上的 $N$ 点等间隔采样？\n② 有限长序列的 $X[k]$ 正好是它周期延拓后离散傅里叶级数 $\\widetilde X[k]$ 的什么部分？",
+  "steps": [
+   "取 $z=e^{j2\\pi k/N}$，则 $z^{-n}=e^{-j2\\pi kn/N}$，这恰好是 DFT 每一项的权重。所有这些 $z$ 满足 $|z|=1$。",
+   "原卷把 $1/N$ 放在 DFS 反变换中。这样两种正变换的求和式相同，但 $\\widetilde X[k]$ 在整数轴上每 $N$ 点重复，$X[k]$ 只保留一段。"
+  ],
+  "a": "① 单位圆。② 主值序列，即 $0\\le k<N$ 的一个周期。若另一本书把 $1/N$ 放在 DFS 正变换中，则要写 $X[k]=N\\widetilde X[k]$。"
+ },
+ {
+  "id": "4-07",
+  "q": "① 写出抽样序列 Z 变换与 DFT 的关系。\n② 单选。下列描述中，哪项最适合 DFT？\nA. 时域为离散序列，频域为连续信号\nB. 时域为离散周期序列，频域也为离散周期序列\nC. 时域为离散无限长序列，频域为连续周期信号\nD. 时域为离散有限长序列，频域也为离散有限长序列",
+  "steps": [
+   "对取自 $n=0,\\ldots,N-1$ 的数据，$X(z)=\\sum_{n=0}^{N-1}x[n]z^{-n}$。把 $z$ 换成单位圆上第 $k$ 个等分点就得到 $X[k]$。",
+   "一次 $N$ 点 DFT 输入 $N$ 个样本，输出 $N$ 个谱值。做循环移位时可以把它们周期延拓，选项 B 描述的是延拓后的视角。"
+  ],
+  "a": "① $X[k]=X(z)|_{z=e^{j2\\pi k/N}}$。② 选 D。"
+ },
+ {
+  "id": "4-08",
+  "q": "单选。序列长度为 $M$。为使频域抽样信号 $X[k]$ 能无时域混叠地恢复原序列，频域抽样点数 $N$ 需满足什么条件？\nA. $N\\ge M$　B. $N\\le M$　C. $N\\le 2M$　D. $N\\ge2M$",
+  "steps": [
+   "频域等距取 $N$ 点再逆变换，时域中相隔 $N$ 的样本会叠在同一格。",
+   "例如长 $5$ 的序列只取 $4$ 个频点，恢复后的第 $0$ 格是 $x[0]+x[4]$。要避免这种重叠，至少要给每个样本留一格。"
+  ],
+  "a": "选 A。$N\\ge M$，最少 $M$ 点。"
+ },
+ {
+  "id": "4-09",
+  "q": "单选。长 $M$ 的序列要从频域抽样值 $X[k]$ 中恢复，且不发生时域混叠，抽样点数 $N$ 的条件为哪项？\nA. $N\\ge M$　B. $N\\le M$　C. $N\\le2M$　D. $N\\ge2M$",
+  "steps": [
+   "在频点 $\\omega_k=2\\pi k/N$ 上，$e^{-j\\omega_k(n+N)}=e^{-j\\omega_k n}$。因此两份相隔 $N$ 的样本只能以和的形式出现。",
+   "当 $N=M$，下标 $0$ 到 $M-1$ 全部落在不同格中，已经足够。D 是更强的限制，会漏掉可以用的点数。"
+  ],
+  "a": "选 A。$N\\ge M$。"
+ },
+ {
+  "id": "4-10",
+  "q": "有限长序列的 Z 变换记为 $X(z)$，DTFT 记为 $X(e^{j\\omega})$，$N$ 点 DFT 记为 $X[k]$。分别写出 $X(z)$ 与 $X[k]$、$X[k]$ 与 $X(e^{j\\omega})$ 的关系。",
+  "steps": [
+   "对同一段 $N$ 点数据，先令 $z=e^{j\\omega}$。此时 $z^{-n}$ 变为 $e^{-j\\omega n}$，就得到单位圆上的整条 DTFT 曲线。",
+   "再把角度限制为 $\\omega_k=2\\pi k/N$，只取这条曲线上的 $N$ 个位置。比如 $N=4$ 时第 $1$ 格就是 $\\omega=\\pi/2$ 处。"
+  ],
+  "a": "$X[k]=X(z)|_{z=e^{j2\\pi k/N}}=X(e^{j\\omega})|_{\\omega=2\\pi k/N}$，$0\\le k<N$。"
+ },
+ {
+  "id": "4-11",
+  "q": "① 已知长度为 $N$ 的序列 $x[n]$ 的 DTFT 为 $X(e^{j\\omega})$，其 $N$ 点 DFT 是对它的哪种采样？\n② 补全 DFT 与 DFS 的联系。有限长序列可看成周期序列的____，周期序列可看成有限长序列的____。",
+  "steps": [
+   "把 DTFT 的自变量依次定在 $0,2\\pi/N,\\ldots,2\\pi(N-1)/N$，每一次求和就算出一格 $X[k]$。",
+   "周期序列只取 $0\\le n<N$，得到一段有限序列。把这段左右重复，又还原成周期序列。"
+  ],
+  "a": "① 在一个 $2\\pi$ 周期内作 $N$ 点等间隔采样。② 主值区间截取、周期延拓。"
+ },
+ {
+  "id": "4-12",
+  "q": "已知 $x[n]=4\\delta[n]+3\\delta[n-1]+2\\delta[n-2]+\\delta[n-3]$，其 $6$ 点 DFT 为 $X[k]$。\n① 长度为 $6$ 的 $y[n]$ 满足 $Y[k]=W_6^{4k}X[k]$，求 $y[n]$。\n② 求 $x[n]$ 与自身的线性卷积。\n③ 求二者的 $4$ 点循环卷积。",
+  "steps": [
+   "写成六个样本是 $(4,3,2,1,0,0)$。因 $W_6=e^{-j2\\pi/6}$，乘 $W_6^{4k}$ 表示右移 $4$ 位。依次读原下标 $2,3,4,5,0,1$。",
+   "线性卷积为 $s[n]=4x[n]+3x[n-1]+2x[n-2]+x[n-3]$。例如 $s[2]=4\\cdot2+3\\cdot3+2\\cdot4=25$，共 $4+4-1=7$ 项。",
+   "四点循环卷积把下标相差 $4$ 的项相加。前三格为 $16+10,24+4,25+1$，第四格保留 $20$。"
+  ],
+  "a": "① $(2,1,0,0,4,3)$。② $(16,24,25,20,10,4,1)$。③ $(26,28,26,20)$。"
+ },
+ {
+  "id": "4-13",
+  "q": "设 $x=(1,3,2,1)$，$h=(1,2,1,2)$，下标均为 $0,1,2,3$。求二者的线性卷积与 $6$ 点循环卷积，并说明循环卷积能代替线性卷积的条件。",
+  "steps": [
+   "按第二个序列的系数写 $s[n]=x[n]+2x[n-1]+x[n-2]+2x[n-3]$，越界取零。例如 $s[2]=2+6+1=9$。",
+   "线性卷积共 $4+4-1=7$ 项。若只用 $6$ 格，最后一项 $s[6]=2$ 绕回第 $0$ 格，与 $1$ 相加得 $3$。"
+  ],
+  "a": "线性卷积 $(1,5,9,10,10,5,2)$。六点循环卷积 $(3,5,9,10,10,5)$。两序列补零至相同的 $N\\ge7$ 点即可避免折叠。"
+ },
+ {
+  "id": "4-14",
+  "q": "已知 $x_1[n]=n+1$（$0\\le n\\le5$），$x_2[n]=n^2$（$0\\le n\\le4$），区间外皆为零。求两序列的线性卷积、$6$ 点和 $11$ 点循环卷积，说明两种卷积结果相同需要满足的条件。",
+  "steps": [
+   "列出 $x_1=(1,2,3,4,5,6)$，$x_2=(0,1,4,9,16)$。线性卷积为 $s[n]=x_1[n-1]+4x_1[n-2]+9x_1[n-3]+16x_1[n-4]$。",
+   "例如 $s[6]=6+4\\cdot5+9\\cdot4+16\\cdot3=110$。到 $n=7$ 时，第一项 $x_1[6]=0$，故 $s[7]=0+4\\cdot6+9\\cdot5+16\\cdot4=133$。",
+   "六点时将 $s[6],\\ldots,s[9]$ 加回 $s[0],\\ldots,s[3]$。十一点时末尾补一个零。线性卷积本身有 $6+5-1=10$ 格，原解多写的尾零只用于补齐。"
+  ],
+  "a": "线性卷积 $(0,1,6,20,50,80,110,133,134,96)$。六点为 $(110,134,140,116,50,80)$。十一点为 $(0,1,6,20,50,80,110,133,134,96,0)$。取 $N\\ge10$ 避免折叠。"
+ },
+ {
+  "id": "4-15",
+  "q": "已知 $x=(4,3,2,1)$，$h=(1,1,1,1)$，下标从 $0$ 开始。分别求线性卷积、$6$ 点和 $8$ 点循环卷积。",
+  "steps": [
+   "$h$ 有四个连续的 $1$，所以每格把当前 $x[n]$ 和前三个样本相加。前四格依次得到 $4,7,9,10$。再往后，较早的样本逐个移出，余下 $6,3,1$。",
+   "共有 $7$ 格。六点时末项 $1$ 加回首项 $4$。八点时多出一格，填零。"
+  ],
+  "a": "线性卷积 $(4,7,9,10,6,3,1)$。六点 $(5,7,9,10,6,3)$。八点 $(4,7,9,10,6,3,1,0)$。"
+ },
+ {
+  "id": "4-16",
+  "q": "有限序列 $x=(5,2,4,-1,2)$，$h=(-3,2,-1)$，下标从 $0$ 开始。分别计算线性卷积、$6$ 点和 $8$ 点循环卷积，比较并给出结论。",
+  "steps": [
+   "以题面最后一项 $-1$ 为准，原解竖式把它抄成了 $+1$。令 $s[n]=-3x[n]+2x[n-1]-x[n-2]$，越界取零。",
+   "例如 $s[2]=-12+4-5=-13$，$s[6]=-x[4]=-2$。共 $5+3-1=7$ 个样本，检查总和应为 $(5+2+4-1+2)(-3+2-1)=-24$。",
+   "六点时只把 $s[6]$ 加回第 $0$ 格。若点数至少为 $7$，所有项都能单独保留。"
+  ],
+  "a": "线性卷积 $(-15,4,-13,9,-12,5,-2)$。六点 $(-17,4,-13,9,-12,5)$。八点 $(-15,4,-13,9,-12,5,-2,0)$。"
+ },
+ {
+  "id": "4-17",
+  "q": "两个 $8$ 点序列依次为 $x_1=(1,2,3,4,3,2,1,0)$，$x_2=(3,2,1,0,1,2,3,4)$。它们的 $8$ 点 DFT 分别为 $X_1[k],X_2[k]$。已知 $X_1[k]$，用它表示 $X_2[k]$。",
+  "steps": [
+   "把 $x_1$ 的后四项搬到最前面，恰好得到 $x_2$。这是右移 $4$ 格，故 $x_2[n]=x_1[(n-4)\\bmod8]$。",
+   "右移后第 $k$ 个频点乘 $e^{-j2\\pi k\\cdot4/8}=e^{-j\\pi k}=(-1)^k$。原解最后一行漏掉了 $k$ 对正负号的影响。"
+  ],
+  "a": "$X_2[k]=(-1)^kX_1[k]$。偶数格不变，奇数格变号。"
+ },
+ {
+  "id": "4-18",
+  "q": "已知 $h[n]=\\delta[n]+2\\delta[n-1]+3\\delta[n-2]$，$x[n]=\\delta[n]+\\delta[n-1]$。若线性卷积为 $y[n]$，$3$ 点循环卷积为 $y_1[n]$，求 $y[2]$、$y_1[0]$ 和 $y_1[2]$。",
+  "steps": [
+   "$h=(1,2,3)$，$x=(1,1)$。由于 $x$ 的两项都是 $1$，有 $y[n]=h[n]+h[n-1]$，得到 $(1,3,5,3)$。",
+   "三点循环卷积把第 $3$ 格的 $3$ 加回第 $0$ 格，得到 $(4,3,5)$。第 $2$ 格后面没有可折回的项。"
+  ],
+  "a": "$y[2]=5$，$y_1[0]=4$，$y_1[2]=5$。"
+ },
+ {
+  "id": "4-19",
+  "q": "单选。两个有限长序列长度分别为 $M,N$。用圆周卷积计算它们的线性卷积，圆周卷积长度至少应取多少？\nA. $M+N$　B. $M+N-1$　C. $M+N+1$　D. $2(M+N)$",
+  "steps": [
+   "两序列都从下标 $0$ 开始。最后一对样本相乘，落在 $(M-1)+(N-1)=M+N-2$ 处。",
+   "从 $0$ 数到这个下标，一共 $M+N-1$ 格。再少一格，最后一项就会叠回到开头。"
+  ],
+  "a": "选 B。最小长度 $M+N-1$。"
+ },
+ {
+  "id": "4-20",
+  "q": "序列 $x=(1,-2,0,3)$，下标 $n=0,1,2,3$。写出圆周左移 $2$ 位后的序列。",
+  "steps": [
+   "左移两位表示新序列的第 $0$ 格去读原来的第 $2$ 格。一般式为 $y[n]=x[(n+2)\\bmod4]$。",
+   "四格依次读取原下标 $2,3,0,1$。排在前面的两个数移到末尾。"
+  ],
+  "a": "$y=(0,3,1,-2)$。"
+ },
+ {
+  "id": "4-21",
+  "q": "长度为 $N$ 的序列 $x[n]$ 圆周移位 $m$ 位得到 $x_m[n]$。按右移约定，写出数学表达式。",
+  "steps": [
+   "右移使原来第 $0$ 项出现在第 $m$ 格，所以求第 $n$ 格时回头读 $n-m$。",
+   "读到负下标要按 $N$ 取模。例如 $m=1$，第 $0$ 格读 $x[N-1]$。最后只保留一个周期。"
+  ],
+  "a": "$x_m[n]=x[(n-m)\\bmod N]$，$0\\le n<N$，区间外置零。也可把右侧乘矩形窗 $R_N[n]$。"
+ },
+ {
+  "id": "4-22",
+  "q": "已知 $10$ 点序列 $x=(2,3,1,4,-3,-1,1,1,0,6)$，首项下标为 $0$，其 DFT 为 $X[k]$。不逐点计算整组 DFT，分别求\n① $X[0]$　② $X[5]$\n③ $\\sum_{k=0}^{9}X[k]$　④ $\\sum_{k=0}^{9}e^{-j2\\pi k/5}X[k]$。",
+  "steps": [
+   "$X[0]$ 表示 DFT 第 $0$ 格，权重全为 $1$。所有项相加得 $14$。第 $5$ 格的权重是 $(-1)^n$，偶下标之和为 $1$，奇下标之和为 $13$，差为 $-12$。",
+   "把逆变换的 $1/10$ 移到左边，得到 $10x[n]=\\sum_{k=0}^{9}X[k]e^{j2\\pi kn/10}$。令 $n=0$，右边就是第三问，值为 $10x[0]=20$。",
+   "第四问的指数写成 $j2\\pi k(-2)/10$。逆变换取 $n=-2$，按十点循环读第 $8$ 项，故得 $10x[8]=0$。"
+  ],
+  "a": "依次为 $14,-12,20,0$。"
+ },
+ {
+  "id": "4-23",
+  "q": "下列序列的下标都是 $0\\le n\\le7$。判断哪些序列的 $8$ 点 DFT 是纯实数，哪些是纯虚数，说明理由。\n① $(-1,-1,-1,0,0,0,-1,-1)$\n② $(-1,-1,0,0,0,0,1,1)$\n③ $(0,-1,-1,0,0,0,1,1)$\n④ $(0,-1,-1,0,0,0,-1,-1)$",
+  "steps": [
+   "把下标按 $(1,7),(2,6),(3,5)$ 配对。每对相等，复指数的虚部就抵消。每对互为相反数，且第 $0,4$ 项都为零，实部就抵消。",
+   "① 和 ④ 每对都相等。例如 ④ 的第 $1,7$ 项都是 $-1$。两者只在第 $0$ 项相差 $1$，所以它们的频谱也只相差实常数 $1$。",
+   "③ 各对相反，两个独立位置都为零。② 在第 $0$ 项为 $-1$，不满足循环奇对称，第 $1,7$ 项又不同，也不满足循环偶对称。"
+  ],
+  "a": "①④ 纯实，③ 纯虚，② 两者都不满足。按题面给出的数值，④ 也应列入纯实组。"
+ },
+ {
+  "id": "4-24",
+  "q": "计算下列序列的 $N$ 点 DFT，设 $0<m<N$ 为整数，$0\\le n<N$。\n① $x[n]=\\delta[n-m]$。\n② $x[n]=e^{j2\\pi mn/N}$。",
+  "steps": [
+   "对①，冲激只在 $n=m$ 为 $1$。把它代入 $\\sum_{n=0}^{N-1}x[n]e^{-j2\\pi kn/N}$，仅第 $m$ 项保留。",
+   "对②，合并指数，求和项为 $e^{j2\\pi(m-k)n/N}$。若 $k=m$，每一项都是 $1$，总计 $N$。",
+   "其余频点得到公比 $r=e^{j2\\pi(m-k)/N}\\ne1$，但 $r^N=1$。等比和 $(1-r^N)/(1-r)$ 为零。"
+  ],
+  "a": "① $X[k]=W_N^{km}=e^{-j2\\pi km/N}$。② 在 $0\\le k<N$ 内，$X[k]=N\\delta[k-m]$。"
+ },
+ {
+  "id": "4-25",
+  "q": "已知 $x[n]=e^{j(2\\pi/N)mn}$，其中 $m$ 为整数且 $0<m<N$。求它的 $N$ 点 DFT。",
+  "steps": [
+   "第 $k$ 格用 $e^{-j2\\pi kn/N}$ 乘每个样本后求和。原来的指数与它相乘，得到 $X[k]=\\sum_{n=0}^{N-1}e^{j2\\pi(m-k)n/N}$。",
+   "$k=m$ 时两个指数抵消，累加 $N$ 个 $1$。其他格是公比不为 $1$ 的等比和，分子 $1-e^{j2\\pi(m-k)}=0$。"
+  ],
+  "a": "在一个周期内，只有第 $m$ 格的值是 $N$，其余全为 $0$。即 $X[k]=N\\delta[k-m]$。"
+ },
+ {
+  "id": "4-26",
+  "q": "单选。下标按 $N$ 取模，$W_N=e^{-j2\\pi/N}$。\n① $x[n]=\\delta[n-n_0]$，$0<n_0<N$。其 $N$ 点 DFT 等于哪一项？\nA. $N$　B. $W_N^{kn}$　C. $W_N^{kn_0}$　D. $n$\n② 若 $X[k]=\\mathrm{DFT}\\{x[n]\\}$，再求 $\\mathrm{DFT}\\{X[n]\\}$ 得哪一项？\nA. $Nx[N-k]$　B. $Nx[N+k]$　C. $N(N-k)$　D. $x[N-k]$",
+  "steps": [
+   "第一问的冲激只留下 $n_0$ 这一项，求和后指数中的 $n$ 已固定为 $n_0$。",
+   "第二问令原样本下标为 $m$。展开两次变换，得到 $\\sum_{m=0}^{N-1}x[m]\\sum_{n=0}^{N-1}W_N^{n(m+k)}$。",
+   "内层只有 $m+k$ 是 $N$ 的整数倍时等于 $N$，否则等比和为零。留下的下标为 $m=(-k)\\bmod N$。"
+  ],
+  "a": "① C。② A，即 $N x[(-k)\\bmod N]$。$k=0$ 时要读 $Nx[0]$。"
+ },
+ {
+  "id": "4-27",
+  "q": "单选。$f[n]=x[n]+jy[n]$，实部和虚部都是长 $N$ 的实序列。其 $N$ 点 DFT 满足 $F[k]=1+3j$，$0\\le k<N$。求 $y[n]$。\nA. $N\\delta[n]$　B. $3\\delta[n]$　C. $3N$　D. $1$",
+  "steps": [
+   "对常数谱做逆变换，得到 $f[n]=\\frac{1+3j}{N}\\sum_{k=0}^{N-1}e^{j2\\pi kn/N}$。",
+   "$n=0$ 时求和为 $N$，刚好抵消前面的 $1/N$。$1\\le n<N$ 时求和为 $0$。因此只有 $f[0]=1+3j$ 非零。"
+  ],
+  "a": "选 B。取虚部后 $y[n]=3\\delta[n]$。"
+ },
+ {
+  "id": "4-28",
+  "q": "原卷填空。有限长序列 $x(n)$ 的 $8$ 点 DFT 为 $X(K)$，则 $X(K)=$ ____。",
+  "steps": [
+   "扫描页在等号前仍印为 $X(K)$，没有其他可辨的运算符或参数。按可见题面写八点 DFT 的定义式。",
+   "把 $N=8$ 代入 $e^{-j2\\pi Kn/N}$，得到 $e^{-j\\pi Kn/4}$。时域下标从 $0$ 加到 $7$。"
+  ],
+  "a": "按定义可填 $X(K)=\\sum_{n=0}^{7}x(n)e^{-j\\pi Kn/4}$，$K=0,\\ldots,7$。原卷未给样值，不能确定数值答案。"
+ },
+ {
+  "id": "4-29",
+  "q": "简答。用 DFT 对连续信号进行频谱分析时，会出现哪些误差问题？",
+  "steps": [
+   "时间采样使模拟频谱重复。若采样率太低，相邻副本重叠，产生混叠。可在采样前限带并提高采样率。",
+   "只观察一段记录相当于乘窗。单一频率的能量可能扩散到邻近频率，形成泄漏。可选低旁瓣窗减轻远处的干扰。",
+   "DFT 只在固定格点读数。峰顶落在两格之间时，读到的最大值可能偏低。补零可增加格点密度。"
+  ],
+  "a": "混叠失真、截断效应（频谱泄漏）与栅栏效应。"
+ },
+ {
+  "id": "4-30",
+  "q": "填空。用 DFT 近似分析连续信号频谱时，____效应指 DFT 只能计算一些离散点上的频谱。",
+  "steps": [
+   "$N$ 点 DFT 每隔 $2\\pi/N$ 读取一次频谱。如果峰恰在两个格点中间，两边读到的都低于真实峰值。",
+   "末尾补零后格点更密，能够读到更接近峰顶的值。原来的观察时长没有增加。"
+  ],
+  "a": "栅栏效应。"
+ },
+ {
+  "id": "4-31",
+  "q": "无限长信号 $x[n]$ 乘长度为 $L$ 的矩形窗 $w[n]$ 得到 $v[n]=x[n]w[n]$，计算其 $N$ 点 FFT 得 $V[k]$。分别说明提高频率分辨率、减少频谱泄漏的方法。",
+  "steps": [
+   "要分开两个靠近的峰，先让每个峰变窄。矩形窗的主瓣宽约为 $4\\pi/L$，所以需要增大实际记录长度 $L$。",
+   "要减轻强频率对远处弱频率的干扰，可以换成旁瓣更低的窗，如汉宁窗。代价是相同长度下主瓣较宽。",
+   "只增加补零点数会减小格距 $2\\pi/N$，无法缩窄原有的主瓣。"
+  ],
+  "a": "提高实际分辨率用更长的记录。减少泄漏选旁瓣较低的窗。"
+ },
+ {
+  "id": "4-32",
+  "q": "填空。用 DFT 近似分析模拟信号的频谱时，可能出现的问题有混叠失真、____、____和频率分辨率问题。",
+  "steps": [
+   "实际只取有限长的一段信号，乘窗会使谱线展宽，分散到周围。",
+   "频域又只读有限个固定格点，夹在两格之间的峰值会被漏读。"
+  ],
+  "a": "频谱泄漏、栅栏效应。"
+ },
+ {
+  "id": "5-01",
+  "q": "① 画出按时域抽取的 $4$ 点基 $2$ FFT 信号流图。\n② 用流图计算 $x=(2,1,3,4)$ 的 DFT，首项下标为 $0$。\n③ 写出利用 FFT 计算 IFFT 的步骤。",
+  "steps": [
+   "按时域抽取，先算偶数下标，再算奇数下标。按 $0,2,1,3$ 排样本，得到 $(2,3,1,4)$。每只蝶形上、下输入为 $A,B$，输出为 $A+WB,A-WB$。",
+   "第一级 $W=1$，偶数组给出 $2+3=5$ 和 $2-3=-1$，奇数组给出 $1+4=5$ 和 $1-4=-3$。四行依次为 $(5,-1,5,-3)$。",
+   "第二级第 $0,2$ 行用 $W=1$，得 $5+5=10,5-5=0$。第 $1,3$ 行用 $W=-j$，得 $-1+3j,-1-3j$。按从上到下的顺序读出。",
+   "逆变换的指数符号与正变换相反。先给输入频谱取共轭，做一次 FFT，再对输出取共轭并除以点数 $N$。"
+  ],
+  "a": "$X=(10,-1+3j,0,-1-3j)$。$\\mathrm{IFFT}(X)=\\frac1N\\bigl[\\mathrm{FFT}(X^*)\\bigr]^*$。"
+ },
+ {
+  "id": "5-02",
+  "q": "画出 $8$ 点按时间抽取的基 $2$ FFT 流图，标明输入顺序、各级蝶形和旋转因子。",
+  "steps": [
+   "将 $0$ 到 $7$ 写成三位二进制后逐个反读。例如 $001$ 倒过来为 $100$，即第 $1$ 行应放 $x[4]$。从上到下依次放下标 $0,4,2,6,1,5,3,7$。",
+   "从第 $0$ 行起，第一级将相邻两行配对，因子全为 $1$。第二级每四行一组，先配 $(0,2),(1,3)$，再配 $(4,6),(5,7)$。每组因子依次为 $1,-j$。",
+   "第三级前四行依次与后四行配对，因子为 $W_8^0,W_8^1,W_8^2,W_8^3$。每只蝶形的下路先乘因子 $W$，再与上路做和、差。"
+  ],
+  "a": "共 $3$ 级，每级 $4$ 只蝶形。输入位倒序，输出按 $X[0]$ 至 $X[7]$ 顺序排列。"
+ },
+ {
+  "id": "5-03",
+  "q": "用倒序输入、顺序输出的基 $2$ DIT-FFT 分析长度为 $N$ 的复序列。\n① $N$ 需满足什么条件？不满足时如何处理？\n② $N=8$ 时共有几级蝶形，每级几个？写出第二级的蝶距和权系数 $W_N^r$。",
+  "steps": [
+   "每次将一组对半分，直到一组只剩一个数，所以 $N=2^m$。若允许改变频率网格，可在末尾补零至最近的更大二次幂。若必须求原来那组频点，需换用适合原长度的算法。",
+   "$8=2^3$，所以有三级。每只蝶形处理两行，每级 $8/2=4$ 只。",
+   "第二级每四行一组，组内第 $0$ 行和第 $2$ 行配对，第 $1$ 行和第 $3$ 行配对，蝶距为 $2$。权系数为 $W_4^0,W_4^1$。"
+  ],
+  "a": "$N$ 为 $2$ 的整数次幂。八点时共 $3$ 级，每级 $4$ 只。第二级蝶距 $2$，权系数 $W_8^0=1$ 和 $W_8^2=-j$。原解文字中的 $W_8^3$ 与流图不符。"
+ },
+ {
+  "id": "5-04",
+  "q": "计算机平均每次复数乘法耗时 $4\\,\\mu\\mathrm{s}$，每次复数加法耗时 $1\\,\\mu\\mathrm{s}$。按原卷印刷的「$210$ 点」，计算基 $2$ FFT 需要几级蝶形，总运算时间是多少？",
+  "steps": [
+   "按原卷答案口径，$128<210\\le256$，先补 $46$ 个零，做 $256=2^8$ 点 FFT。所得频率格距是 $2\\pi/256$，与原长 $210$ 的 DFT 有差别。",
+   "每级有 $128$ 只蝶形。每只计一次复乘、两次复加，包括权重为 $1$ 的情形。总时间 $8(128\\cdot4+256\\cdot1)=6144\\,\\mu\\mathrm{s}$。",
+   "若原题想写的是 $2^{10}$ 点，就用 $1024$ 点计算。总时间改为 $10(512\\cdot4+1024)=30720\\,\\mu\\mathrm{s}$。"
+  ],
+  "a": "按 $210$ 点补零的原解口径填 $8$ 级、$6144\\,\\mu\\mathrm{s}$。若明确为 $2^{10}$ 点则是 $10$ 级、$30720\\,\\mu\\mathrm{s}$。"
+ },
+ {
+  "id": "5-05",
+  "q": "① 怎样由按时间抽取的基 $2$ FFT 流图得到按频率抽取的基 $2$ FFT 流图？\n② 平均每次复乘需 $5\\,\\mu\\mathrm{s}$，每次复加需 $1\\,\\mu\\mathrm{s}$。计算 $2^{10}$ 点基 $2$ FFT 的级数和总运算时间。",
+  "steps": [
+   "按时间抽取的蝶形先给下路乘权，再做加减。将流图转置，反转支路方向并对调输入与输出，得到先做和差、再给差支路乘权的按频率抽取流图。",
+   "$2^{10}=1024$，共 $10$ 级。每级有 $512$ 只蝶形，每只计一次复乘、两次复加。",
+   "共 $5120$ 次复乘、$10240$ 次复加，时间为 $5120\\cdot5+10240\\cdot1=35840\\,\\mu\\mathrm{s}$。"
+  ],
+  "a": "① 流图转置，输入输出互换。② $10$ 级、$35840\\,\\mu\\mathrm{s}$。"
+ },
+ {
+  "id": "5-06",
+  "q": "单选。直接计算 $N$ 点 DFT 所需的复数乘法次数与哪项成正比？\nA. $N$　B. $N^2$　C. $N^3$　D. $N\\log_2N$",
+  "steps": [
+   "写出一个频点 $X[k]=\\sum_{n=0}^{N-1}x[n]W_N^{kn}$。直接照式计算，每个频点需要 $N$ 个样本各乘一次权重。",
+   "从 $k=0$ 到 $N-1$ 一共 $N$ 个频点，故乘法规模为 $N\\cdot N$。省去部分简单权重也不改变数量级。"
+  ],
+  "a": "选 B，$N^2$。题目限定按定义直接计算。"
+ },
+ {
+  "id": "5-07",
+  "q": "两个实序列 $x[n]$、$h[n]$ 在 $0\\le n\\le58$ 取值，区间外为零。用 $y=\\mathrm{IDFT}\\{X[k]H[k]\\}$ 来计算线性卷积。\n① $X[k]$、$H[k]$ 最少需多少点？\n② 若有复数基 $2$ FFT 程序，如何构造 $z[n]$，只调用一次该程序就得到两组谱？写出步骤。",
+  "steps": [
+   "下标 $0$ 和 $58$ 都要计入，每组长 $59$。线性卷积需 $59+59-1=117$ 格。限定基 $2$ 后，选 $128$ 点，两组各补 $69$ 个零。",
+   "令 $z[n]=x[n]+jh[n]$，做一次 $128$ 点 FFT 得 $Z[k]=X[k]+jH[k]$。",
+   "取镜像格再共轭，令 $U[k]=Z^*[(-k)\\bmod128]$。因为 $x,h$ 为实序列，两组谱各自共轭对称，所以 $U[k]=X[k]-jH[k]$。",
+   "两式相加得到 $2X[k]$，相减得到 $2jH[k]$。原解有两处笔误，长度应取 $117$，分离第二路应除以 $2j$。"
+  ],
+  "a": "① DFT 最少 $117$ 点，基 $2$ FFT 最少 $128$ 点。② $X[k]=\\frac{Z[k]+U[k]}2$，$H[k]=\\frac{Z[k]-U[k]}{2j}$。"
+ },
+ {
+  "id": "5-08",
+  "q": "两个有限长复序列 $x[n]$、$h[n]$ 长度分别为 $N,M$，线性卷积为 $y[n]$。\n① $y[n]$ 有效长度是多少？\n② 直接卷积计算全部有效输出需多少次复乘？\n③ 说明用 FFT 实现线性卷积的原理和条件，画方框图并计算复乘次数。",
+  "steps": [
+   "最末下标是 $(N-1)+(M-1)$，从 $0$ 起共 $N+M-1$ 项。每个输入样本都要与另一组的每个样本相乘一次，直接法共 $NM$ 次复乘。",
+   "频域逐点相乘后做逆变换得到循环卷积。两路各补零到同一长度 $L\\ge N+M-1$，循环时就不会折回相加。基 $2$ 实现还要选 $L=2^m$。",
+   "每次变换有 $\\log_2L$ 级，每级按 $L/2$ 次复乘计。两次 FFT 加一次 IFFT 一共 $\\frac{3L}{2}\\log_2L$ 次。频谱逐格相乘另需 $L$ 次。逆变换除以 $L$ 的实数缩放另计。"
+  ],
+  "a": "① $N+M-1$。② $NM$。③ 标准基 $2$ 蝶形计数下共 $\\frac{3L}{2}\\log_2L+L$ 次复乘。逆变换后取前 $N+M-1$ 项。"
+ },
+ {
+  "id": "5-09",
+  "q": "两个长 $N$ 的实序列 $y_1[n],y_2[n]$，能否只用一次 $N$ 点复数基 $2$ FFT 同时算出它们的 DFT？若能，写出原理、步骤和复乘次数。",
+  "steps": [
+   "令 $y[n]=y_1[n]+jy_2[n]$。一次 FFT 给出 $Y[k]=Y_1[k]+jY_2[k]$。不能直接取实部和虚部，因为 $Y_1,Y_2$ 自身一般都是复数。",
+   "实序列的谱满足 $Y_i^*[(-k)\\bmod N]=Y_i[k]$。因此 $V[k]=Y^*[(-k)\\bmod N]=Y_1[k]-jY_2[k]$。",
+   "相加除以 $2$ 可取回第一路，相减除以 $2j$ 取回第二路。除以 $j$ 可以用交换实虚部并改变符号实现，除以 $2$ 是实数缩放。"
+  ],
+  "a": "可以。$Y_1[k]=\\frac{Y[k]+V[k]}2$，$Y_2[k]=\\frac{Y[k]-V[k]}{2j}$。按常规蝶形计 $\\frac N2\\log_2N$ 次复乘，分离两路无需额外的一般复乘。"
+ },
+ {
+  "id": "5-10",
+  "q": "$x[n]$ 为 $64$ 点序列，$0\\le n\\le63$。$h[n]$ 为 $128$ 点序列，$0\\le n\\le127$。求线性卷积 $y[n]=x[n]*h[n]$ 的有效长度和单次整段基 $2$ 快速卷积所需的最小 FFT 点数。",
+  "steps": [
+   "末项落在下标 $63+127=190$，包含下标 $0$，故共 $191$ 点。",
+   "基 $2$ FFT 要取 $2$ 的幂。$128$ 格放不下，$256$ 格可以。两路都补到 $256$ 点。"
+  ],
+  "a": "有效长度 $191$，最小基 $2$ FFT 点数 $256$。"
+ },
+ {
+  "id": "5-11",
+  "q": "长 $100$ 的有限序列 $x[n]$ 在 $n<0$ 和 $n\\ge100$ 时为零，其 DTFT 为 $X(e^{j\\omega})$。只有 $64$ 点和 $128$ 点 FFT 程序。分别说明如何计算\n① $\\omega_k=2\\pi k/64$，$0\\le k<64$ 的谱值。\n② $\\omega_k=2\\pi k/128$，$0\\le k<128$ 的谱值。",
+  "steps": [
+   "取 $64$ 个频率时，$e^{-j\\omega_k(n+64)}=e^{-j\\omega_k n}e^{-j2\\pi k}=e^{-j\\omega_k n}$。相隔 $64$ 的样本系数相同，可以先把它们相加。",
+   "把 $x[64]$ 至 $x[99]$ 加回 $x[0]$ 至 $x[35]$。即 $v[n]=x[n]+x[n+64]$（$0\\le n\\le35$），$v[n]=x[n]$（$36\\le n\\le63$）。对 $v$ 做 $64$ 点 FFT。",
+   "取 $128$ 个频率时，全部样本都放得下。令第 $100$ 至 $127$ 格为零，做 $128$ 点 FFT。"
+  ],
+  "a": "① 末尾 $36$ 项折回开头后做 $64$ 点 FFT，直接截去会丢失贡献。② 末尾补 $28$ 个零后做 $128$ 点 FFT。"
+ },
+ {
+  "id": "6-01",
+  "q": "数字低通滤波器的通频带中心位于 $2\\pi$ 的整数倍处，数字高通滤波器的通频带中心位于 $\\pi$ 的什么倍数处？",
+  "steps": [
+   "先看 $0$ 到 $\\pi$。角频率 $0$ 对应常值信号，$\\pi$ 对应 $1,-1,1,-1,\\ldots$，是相邻样本变化最快的一端。高通保留这一端。",
+   "数字频响每 $2\\pi$ 重复一次。从 $\\pi$ 左右平移任意整数个 $2\\pi$，得到 $\\ldots,-3\\pi,-\\pi,\\pi,3\\pi,\\ldots$。"
+  ],
+  "a": "奇数倍，即 $\\omega=(2k+1)\\pi$，$k\\in\\mathbb Z$。"
+ },
+ {
+  "id": "6-02",
+  "q": "给定 $H_1(z)=\\frac{0.5-z^{-1}}{1-0.2z^{-1}}$。求与其具有相同幅度响应的最小相位系统 $H_{\\min}(z)$ 的零点和极点。",
+  "steps": [
+   "分子、分母同乘 $z$，得到 $(0.5z-1)/(z-0.2)$。原零点为 $2$，极点为 $0.2$。",
+   "最小相位系统的零点和极点都应在单位圆内。把圆外零点 $2$ 变为其共轭倒数 $1/2$，极点不动。",
+   "取 $z=e^{j\\omega}$。原分子和新分子的幅度平方都等于 $1.25-\\cos\\omega$，所以这一改写保持幅度不变。"
+  ],
+  "a": "零点 $0.5$，极点 $0.2$。可取 $H_{\\min}(z)=\\frac{1-0.5z^{-1}}{1-0.2z^{-1}}$。"
+ },
+ {
+  "id": "6-03",
+  "q": "某线性时不变系统的单位脉冲响应在 $n=-1,0,1,2,3,4$ 处依次为 $h[n]=(-1,1,2,2,1,-1)$，其余位置为零。判断它是否为线性相位系统，并求群延迟。",
+  "steps": [
+   "将首尾配对，$h[-1]=h[4]$，$h[0]=h[3]$，$h[1]=h[2]$。每对下标之和都是 $3$，故对称中心在 $3/2$。",
+   "各对合并可得 $H(e^{j\\omega})=e^{-j1.5\\omega}A(\\omega)$，其中 $A(\\omega)=-2\\cos(2.5\\omega)+2\\cos(1.5\\omega)+4\\cos(0.5\\omega)$ 是实函数。",
+   "在幅度非零且相位连续的区间，群延迟为相位斜率的相反数，即 $-\\frac{d}{d\\omega}(-1.5\\omega)=1.5$。这里第一个下标为 $-1$，不能默认从 $0$ 开始。"
+  ],
+  "a": "是广义线性相位系统。群延迟为 $1.5$ 个样本。"
+ },
+ {
+  "id": "6-04",
+  "q": "因果线性时不变系统的差分方程为 $y[n]-0.16y[n-2]=0.25x[n-2]+x[n]$。画出系统的幅频特性曲线。",
+  "steps": [
+   "在零初始条件下有 $H(z)=\\frac{1+0.25z^{-2}}{1-0.16z^{-2}}=\\frac{z^2+0.25}{z^2-0.16}$。零点为 $\\pm0.5j$，极点为 $\\pm0.4$，单位圆在收敛域内。",
+   "令 $z=e^{j\\omega}$，分子、分母各自乘以共轭。得到 $|H(e^{j\\omega})|^2=\\frac{1.0625+0.5\\cos(2\\omega)}{1.0256-0.32\\cos(2\\omega)}$。",
+   "当 $\\cos(2\\omega)$ 增大时，分子增大，分母减小。故取 $1$ 时最高，取 $-1$ 时最低。原式取模开方后才是幅频曲线的高度。"
+  ],
+  "a": "峰在 $0,\\pm\\pi$，高 $1.25/0.84\\approx1.488$。谷在 $\\pm\\pi/2$，高 $0.75/1.16\\approx0.647$。曲线左右对称，每 $\\pi$ 重复。"
+ },
+ {
+  "id": "6-05",
+  "q": "因果线性时不变系统满足 $y[n]=0.9y[n-1]+x[n]+0.9x[n-1]$。写出频率响应 $H(e^{j\\omega})$，说明它是低通还是高通滤波器。",
+  "steps": [
+   "将反馈项移到左边再作 Z 变换，得 $(1-0.9z^{-1})Y(z)=(1+0.9z^{-1})X(z)$。因果系统极点 $0.9$ 在单位圆内，故可令 $z=e^{j\\omega}$。",
+   "在零频令 $e^{-j\\omega}=1$，有 $|H(e^{j0})|=1.9/0.1=19$。在 $\\pi$ 处令 $e^{-j\\omega}=-1$，有 $|H(e^{j\\pi})|=0.1/1.9=1/19$。",
+   "从 $0$ 到 $\\pi$，$\\cos\\omega$ 递减，幅度平方 $(1.81+1.8\\cos\\omega)/(1.81-1.8\\cos\\omega)$ 随之递减。"
+  ],
+  "a": "$H(e^{j\\omega})=\\frac{1+0.9e^{-j\\omega}}{1-0.9e^{-j\\omega}}$。低频增益大，高频增益小，属于低通。"
+ },
+ {
+  "id": "6-06",
+  "q": "填空。① 稳定和____相位特性是 FIR 滤波器最突出的优点。② 线性相位 FIR 滤波器的频域约束条件，是指满足线性相位时对____特性的约束。",
+  "steps": [
+   "实系数 FIR 可让冲激响应满足 $h[n]=\\pm h[N-1-n]$。每对项共用一个线性相位因子，因而能实现线性相位。",
+   "这种对称性也会限制某些频点的幅度。例如长度为偶数的对称 FIR 在 $\\omega=\\pi$ 处，各对系数相同而符号相反，所以幅度只能是零。"
+  ],
+  "a": "① 线性。② 幅度（幅频）。"
+ },
+ {
+  "id": "6-07",
+  "q": "逐项判断。\n① FIR 离散系统的系统函数是 $z$ 的多项式形式。\n② FIR 滤波器比 IIR 滤波器更方便地实现线性相位。\n③ FIR 离散系统都具有严格的线性相位。",
+  "steps": [
+   "按原卷第①项的记法，延时变量也叫多项式变量。严格地写，因果 FIR 的 $H(z)=\\sum_{n=0}^{N-1}h[n]z^{-n}$，是 $z^{-1}$ 的有限多项式。比如 $1+z^{-1}$ 并非仅含 $z$ 非负次幂的普通多项式。",
+   "第②项，实系数 FIR 令系数对称或反对称就可以构成线性相位，设计上容易实现。",
+   "第③项，系数有限只规定了长度。例如 $h=(1,2)$ 既不对称也不反对称，不满足实系数线性相位的条件。"
+  ],
+  "a": "按原卷答案为① 对、② 对、③ 错。第①项若按字面严格区分 $z$ 与 $z^{-1}$，题目应写为延时变量 $z^{-1}$ 的多项式。"
+ },
+ {
+  "id": "6-08",
+  "q": "无限长单位冲激响应（IIR）滤波器的结构上有反馈环路，因此属于哪一型结构？",
+  "steps": [
+   "例如 $y[n]=x[n]+0.5y[n-1]$。算当前输出时，还要用先前算出的输出。",
+   "若只在 $n=0$ 输入一次单位冲激，后续即使输入为零，输出仍依次出现 $1,0.5,0.25,\\ldots$，因为上次结果不断被送回来。"
+  ],
+  "a": "递归型结构。"
+ }
+]);
+
+
+(() => {
+  const ink="#102747",blue="#1646c7",teal="#00786e",grid="#c5d1db",paper="#fff";
+  function fig(w,h,body,alt){
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" style="display:block;width:100%;max-width:'+w+'px;min-width:'+Math.round(w*.84)+'px;height:auto;color:'+ink+';font-size:14px;font-family:system-ui,sans-serif;margin:12px auto" role="img" aria-label="'+alt+'"><rect width="100%" height="100%" fill="'+paper+'"/>'+body+'</svg>'
+  }
+  const path=(d,c=ink,t=1.4)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+t+'"/>';
+  const tx=(x,y,s,c=ink,size=14,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="font-size:'+size+'px;fill:'+c+'">'+s+'</text>';
+  const dot=(x,y,c=ink,r=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+  const tip=(x,y)=>'<path d="M'+(x-7)+' '+(y-4)+'l7 4-7 4z" fill="'+ink+'"/>';
+  function butterfly(N){
+    const D=Math.log2(N),w=156*D+154,h=57+N*43,y=i=>62+43*i,order=N===4?[0,2,1,3]:[0,4,2,6,1,5,3,7];
+    let s=tx(w/2,17,"由左向右读图。下路先乘蓝色因子，上路取和，下路取差。");
+    for(let i=0;i<N;i++){
+      s+=tx(28,y(i)+5,"x["+order[i]+"]")+dot(57,y(i))+path("M57 "+y(i)+"H72");
+      s+=tx(w-27,y(i)+5,"X["+i+"]")+path("M"+(w-82)+" "+y(i)+"H"+(w-54))+tip(w-54,y(i));
+    }
+    for(let j=0;j<D;j++){
+      let gap=1<<j,x=72+j*156,u=x+54,r=x+142;
+      s+=tx(x+80,39,"第 "+(j+1)+" 级",teal);
+      for(let i=0;i<N;i++)if(!(i & gap)){
+        let a=y(i),b=y(i+gap),f=2*gap===8?["1","W₈¹","−j","W₈³"][i%gap]:["1","−j"][i%gap];
+        s+=path("M"+x+" "+a+"H"+(r+14)+"M"+u+" "+a+"L"+r+" "+b);
+        s+=path("M"+x+" "+b+"H"+(r+14)+"M"+u+" "+b+"L"+r+" "+a,blue);
+        s+=tx(x+22,b-6,"×"+f,blue,13)+dot(u,b,blue)+dot(u,a);
+        for(const [v,sign] of [[a,"+"],[b,"−"]])s+=dot(r,v,teal,10)+tx(r,v+5,sign,paper,15);
+      }
+    }
+    return fig(w,h,s,N+" 点按时间抽取 FFT 流图");
+  }
+  function fast(){
+    const block=(x,y,w,label)=>'<rect x="'+x+'" y="'+(y-18)+'" width="'+w+'" height="36" fill="white" stroke="'+blue+'"/>'+tx(x+w/2,y+5,label,blue);
+    let s=tx(311,21,'L ≥ N + M − 1');
+    for(const [y,label,pad,spec] of [[55,"x[n]","补 L − N 个零","X[k]"],[145,"h[n]","补 L − M 个零","H[k]"]]){
+      s+=tx(26,y+5,label)+path('M48 '+y+'H360V'+(y<100?84:116))+tip(68,y)+tip(216,y)+block(68,y,124,pad)+block(216,y,84,"L 点 FFT")+tx(328,y-7,spec);
+      s+=path(y<100?"M356 76l4 8 4-8":"M356 124l4-8 4 8");
+    }
+    s+=dot(360,100,teal,16)+tx(360,106,"×",paper,19)+tx(360,181,"同一频点相乘",teal);
+    s+=path("M376 100H531")+tip(407,100)+tip(531,100)+block(407,100,95,"L 点 IFFT")+tx(582,105,"取有效段")+tx(582,128,"y[n]",teal);
+    return fig(636,198,s,'两路补零后分别做 FFT，逐点相乘后做 IFFT 并截取有效段');
+  }
+  function response(){
+    const y=v=>222-125*v;
+    let s=tx(18,20,'|H(eʲω)|',ink,14,"start"),d="";
+    for(let i=0;i<=4;i++){
+      const x=64+126*i;
+      s+=path("M"+x+" 29V222",grid)+tx(x,246,["−π","−π/2","0","π/2","π"][i]);
+    }
+    for(let v of [1.25/.84,.75/1.16,0])s+=path("M64 "+y(v)+"H568",v?grid:ink)+tx(36,y(v)+5,v?v.toFixed(3):"0");
+    for(let i=0;i<=480;i++){let c=Math.cos(4*Math.PI*i/480);d+=(i?"L":"M")+(64+504*i/480)+" "+y(Math.sqrt((1.0625+.5*c)/(1.0256-.32*c)))}
+    s+=path(d,blue,2.5)+tx(590,227,"ω");
+    for(let i=0;i<=4;i++)s+=dot(64+126*i,y(i%2?.75/1.16:1.25/.84),teal,4);
+    return fig(608,258,s,"幅频曲线，零和正负 π 为峰，正负 π/2 为谷");
+  }
+  window.pastPlot456=id=>id==="5-01"?butterfly(4):id==="5-02"||id==="5-03"?butterfly(8):id==="5-08"?fast():id==="6-04"?response():"";
+})();
+
+</script>
+<script>
+window.past.push(...[
+ {
+  "id": "7-01",
+  "q": "用矩形窗设计线性相位低通 FIR，过渡带宽度不超过 $\\pi/8$。理想频率响应在 $|\\omega|\\le\\omega_c$ 时为 $e^{-j\\alpha\\omega}$，在 $\\omega_c<|\\omega|\\le\\pi$ 时为 $0$。\n① 求理想单位脉冲响应 $h_d[n]$。\n② 写出加窗后的 $h[n]$，确定 $\\alpha$ 与窗长 $N$ 的关系。过渡带宽度按 $4\\pi/N$ 估计。\n③ 简述 $N$ 取奇数或偶数对滤波特性的影响。",
+  "steps": [
+   "只在通带内积分。令 $m=n-\\alpha$，逆变换为 $h_d[n]=\\frac{1}{2\\pi}\\int_{-\\omega_c}^{\\omega_c}e^{j\\omega m}\\,d\\omega$。",
+   "当 $m\\ne0$ 时，上下限代入后得到 $\\frac{e^{j\\omega_c m}-e^{-j\\omega_c m}}{2\\pi jm}=\\frac{\\sin(\\omega_c m)}{\\pi m}$。当 $m=0$ 时，被积函数为 $1$，结果是 $\\omega_c/\\pi$。",
+   "矩形窗只保留下标 $0$ 到 $N-1$。为了让两端关于同一点对称，取 $\\alpha=(N-1)/2$。由 $4\\pi/N\\le\\pi/8$ 得 $N\\ge32$。",
+   "奇长对称为 I 型，两个端点都没有强制零点，可设计常规低通、高通、带通、带阻。偶长对称为 II 型，在 $\\omega=\\pi$ 处配对相消，只适合其中的低通、带通。"
+  ],
+  "a": "最短 $32$ 点，延迟 $15.5$ 拍。$h[n]=h_d[n]R_N[n]$，其中 $R_N[n]$ 在 $0\\le n<N$ 上为 $1$，其余为 $0$。"
+ },
+ {
+  "id": "7-02",
+  "q": "采用 Kaiser 窗设计广义线性相位数字低通。给定 $\\omega_p=0.4\\pi$、$\\omega_s=0.6\\pi$、通带纹波 $\\delta_1=0.005$、阻带纹波 $\\delta_2=0.001$。求 $\\beta$、最小阶次及延迟。\n经验式为 $A=-20\\log_{10}\\delta$，$M=(A-8)/(2.285\\Delta\\omega)$。\n$A>50$ 时 $\\beta=0.1102(A-8.7)$。\n$21\\le A\\le50$ 时 $\\beta=0.5842(A-21)^{0.4}+0.07886(A-21)$。\n$A<21$ 时 $\\beta=0$。",
+  "steps": [
+   "同一个窗要同时满足两侧纹波，取较小的 $\\delta=0.001$，所以 $A=60\\,\\mathrm{dB}$。",
+   "代入第一段得到 $\\beta=0.1102(60-8.7)=5.65326$。过渡带宽 $\\Delta\\omega=0.6\\pi-0.4\\pi=0.2\\pi$。",
+   "$M\\approx52/(2.285\\times0.2\\pi)=36.22$，向上取整为 $37$。群延迟是首尾下标的中点。",
+   "原卷参考解按长度计算延迟，写成 $(M-1)/2=18$ 拍。按题目“阶次”的通常定义，$37$ 阶有 $38$ 个系数，延迟应为 $37/2$ 拍。"
+  ],
+  "a": "$\\beta\\approx5.653$，$M=37$。若 $M$ 指阶数，延迟 $18.5$ 拍。若按参考解把 $M$ 当长度，延迟 $18$ 拍。"
+ },
+ {
+  "id": "7-03",
+  "q": "窗函数法设计广义线性相位低通，$\\omega_p=0.5\\pi$，$\\omega_s=0.7\\pi$，通带纹波 $\\delta_1=0.04$，阻带纹波 $\\delta_2=0.05$。选窗并写出 $h[n]$ 和延迟。\n原表每对数依次为衰减量（dB）和等效过渡带宽，$M$ 为阶数。\n矩形 $(21,1.8\\pi/M)$，Bartlett $(25,2.37\\pi/M)$，Hann $(44,5.01\\pi/M)$，Hamming $(51,6.27\\pi/M)$，Blackman $(74,9.19\\pi/M)$。",
+  "steps": [
+   "取 $\\min(0.04,0.05)=0.04$，要求衰减 $-20\\log_{10}0.04\\approx27.96\\,\\mathrm{dB}$。矩形和 Bartlett 都不够，剩下的窗中 Hann 所需阶数最低。",
+   "$\\Delta\\omega=0.2\\pi$，故 $5.01\\pi/M\\le0.2\\pi$，即 $M\\ge25.05$。取 $26$ 阶、$27$ 点，中心在 $n=13$。",
+   "截止频率取过渡带中点 $\\omega_c=(0.5\\pi+0.7\\pi)/2=0.6\\pi$。用 $w[n]=0.5-0.5\\cos(2\\pi n/26)$ 乘理想低通响应。原解末行的 $0.7\\pi$ 是阻带边缘。"
+  ],
+  "a": "选 Hann 窗，延迟 $13$ 拍。$0\\le n\\le26$ 时 $h[n]=w[n]\\frac{\\sin[0.6\\pi(n-13)]}{\\pi(n-13)}$，中心取极限 $h[13]=0.6$，区间外为 $0$。"
+ },
+ {
+  "id": "7-04",
+  "q": "设计 FIR 低通，阻带衰减大于 $35\\,\\mathrm{dB}$，过渡带宽小于 $\\pi/6$。选择窗函数，确定 $h[n]$ 的最小长度 $N$。\n原表各行依次为主瓣宽度、过渡带宽、旁瓣峰值电平（dB）、阻带电平（dB）。\n矩形 $(4\\pi/N,1.8\\pi/N,-13,-21)$。\n汉宁 $(8\\pi/N,6.2\\pi/N,-31,-44)$。\n汉明 $(8\\pi/N,6.6\\pi/N,-41,-53)$。\n布莱克曼 $(12\\pi/N,11\\pi/N,-57,-74)$。",
+  "steps": [
+   "最后一列的负号表示电平低于通带。矩形窗只衰减 $21\\,\\mathrm{dB}$，排除。其余三种都达标，汉宁的过渡带系数最小。",
+   "用表中“过渡带宽”一列，$6.2\\pi/N<\\pi/6$，即 $N>37.2$。取 $38$ 时 $6.2/38\\approx0.163<1/6$。",
+   "原卷参考解改用主瓣宽度 $8\\pi/N$，并把小于放宽为不大于，得到 $48$。如果仍用主瓣宽度且保留严格小于，则要 $49$。"
+  ],
+  "a": "选汉宁窗。按题给过渡带宽计算，最短 $38$ 点。"
+ },
+ {
+  "id": "7-05",
+  "q": "简述用窗函数法设计 FIR 时，理想低通加矩形窗后频率响应的变化。要改善滤波性能，窗谱应尽量满足哪两个条件？",
+  "steps": [
+   "理想低通的单位脉冲响应延伸到无穷远。乘矩形窗相当于只留一段，频域里对应理想频响与窗谱做周期卷积。",
+   "窗谱中间的主瓣把原来竖直的边缘摊开，形成过渡带。两边的旁瓣使截止频率附近出现起伏，通带和阻带都有纹波。",
+   "增大窗长能把过渡带压窄。矩形窗的相对旁瓣高度变化很小，边缘的峰值起伏仍然存在。"
+  ],
+  "a": "主瓣尽量窄，过渡带才窄。旁瓣相对幅度尽量小，通带才平、阻带衰减才大。"
+ },
+ {
+  "id": "7-06",
+  "q": "判断对错。阻带最小衰减取决于窗谱主瓣幅度峰值与第一旁瓣幅度峰值之比。",
+  "steps": [
+   "主瓣与第一旁瓣的峰值之比描述的是窗函数本身的频谱。",
+   "加窗后的滤波器频响由理想频响和整个窗谱卷积得到。例如，汉宁窗的相对旁瓣峰值约为 $-31\\,\\mathrm{dB}$，设计出的滤波器阻带衰减常估为 $44\\,\\mathrm{dB}$。"
+  ],
+  "a": "错。旁瓣会影响阻带衰减，仅凭两个峰值的比不能确定它。"
+ },
+ {
+  "id": "7-07",
+  "q": "选择窗函数类型时，在保证阻带衰减满足要求的情况下，应尽量选择哪种窗函数？\nA　旁瓣宽　　B　主瓣宽　　C　主瓣窄　　D　旁瓣窄",
+  "steps": [
+   "阻带衰减已经满足，下一步比较从通带到阻带的过渡宽度。",
+   "同样长度下，窗谱主瓣越窄，卷积摊开的边缘越窄。"
+  ],
+  "a": "选 C，主瓣窄。"
+ },
+ {
+  "id": "7-08",
+  "q": "FIR 滤波器的窗函数设计法中，阻带衰减主要取决于什么？加特定形状的窗时，过渡带宽度主要取决于什么？",
+  "steps": [
+   "窗的种类决定旁瓣有多高。旁瓣越低，通常漏入阻带的信号越弱。",
+   "窗形固定后，主瓣宽度近似正比于 $1/N$。加长窗口能缩窄过渡带。"
+  ],
+  "a": "依次填窗的种类、窗口长度（采样点数）。"
+ },
+ {
+  "id": "7-09",
+  "q": "关于窗函数设计法，选择错误的一项。\nA　截取长度增加，主瓣宽度减小。\nB　旁瓣相对幅度取决于窗的形状，与截取长度无关。\nC　为减小旁瓣相对幅度而改变窗形，通常会增大主瓣宽度。\nD　窗函数法不能用于设计高通滤波器。",
+  "steps": [
+   "把理想高通的单位脉冲响应乘窗，也能得到高通 FIR。例如对奇长对称低通，用中心单位脉冲减去低通系数，就能形成互补高通。",
+   "A、B 按常用窗的近似规律判断，C 描述等长窗口间的常见取舍。设计高通时要选允许 $\\omega=\\pi$ 处非零的结构。"
+  ],
+  "a": "选 D。窗函数法可以设计高通。"
+ },
+ {
+  "id": "7-10",
+  "q": "用窗函数设计 FIR 滤波器时，滤波器频谱的波动由什么决定，频谱的过渡带由什么决定？",
+  "steps": [
+   "频谱波动来自主瓣之外的起伏，主要看旁瓣相对高度。",
+   "过渡带是理想突变边沿展宽的结果，主要看主瓣两侧第一零点之间的距离。"
+  ],
+  "a": "依次填窗谱旁瓣的波动大小、窗谱主瓣宽度。"
+ },
+ {
+  "id": "7-11",
+  "q": "① 同长度时，矩形窗与三角窗相比，设计出的 FIR 过渡带怎样，阻带衰减怎样？\n② 用窗函数法设计 FIR，过渡带宽度与窗的哪两个因素有关？",
+  "steps": [
+   "矩形窗的主瓣更窄，所以通带到阻带的过渡更快。它的旁瓣更高，所以阻带残留更强，衰减量更小。",
+   "换窗形会改变主瓣宽度的系数。固定形状后，加长窗也能减小主瓣宽度。"
+  ],
+  "a": "① 过渡带更窄，阻带衰减更小。② 与窗的类型和采样点数有关。"
+ },
+ {
+  "id": "7-12",
+  "q": "某 FIR 的单位脉冲响应在 $n=0,1,2,3,4$ 时依次为 $2,1,0,-1,-2$，其余为零。\n① 求 $H(e^{j\\omega})$。\n② 写成 $H(e^{j\\omega})=H(\\omega)e^{j\\varphi(\\omega)}$，允许 $H(\\omega)$ 取负值，求幅度函数和相位函数。\n③ 在低通、高通、带通和带阻中判型并说明依据。\n④ 画出线性相位型网络结构流图。",
+  "steps": [
+   "每个样本乘以对应的延时因子，得 $H(e^{j\\omega})=2+e^{-j\\omega}-e^{-j3\\omega}-2e^{-j4\\omega}$。",
+   "将首尾两项配对，次首与次尾配对，提取 $e^{-j2\\omega}$。利用 $e^{jt}-e^{-jt}=2j\\sin t$，得 $H(e^{j\\omega})=je^{-j2\\omega}(4\\sin2\\omega+2\\sin\\omega)$。",
+   "由 $j=e^{j\\pi/2}$ 读出线性相位。首尾反对称且长度为奇数，属 III 型。$\\omega=0,\\pi$ 两处都是零，$\\omega=\\pi/2$ 处幅度为 $2$。按原题四选一归入带通型。",
+   "画四个单位延时。取 $x_i=x[n-i]$，把 $x_0-x_4$ 和 $x_1-x_3$ 各自接到一个乘法器，再相加。中间系数为零，可以省掉。"
+  ],
+  "a": "$H(\\omega)=4\\sin2\\omega+2\\sin\\omega$，$\\varphi(\\omega)=\\pi/2-2\\omega$。折叠式为 $y[n]=2(x_0-x_4)+(x_1-x_3)$。"
+ },
+ {
+  "id": "7-13",
+  "q": "长度为 $N$ 的线性相位 FIR 满足偶对称条件。写出单位脉冲响应 $h[n]$ 的对称关系，并在 $H(e^{j\\omega})=H(\\omega)e^{j\\varphi(\\omega)}$ 中写出相位函数，$H(\\omega)$ 允许取负。",
+  "steps": [
+   "下标从 $0$ 到 $N-1$，首尾的中点是 $\\alpha=(N-1)/2$。每对系数的下标之和都是 $N-1$。",
+   "将相等的两项合并得 $2h[n]\\cos[(\\alpha-n)\\omega]e^{-j\\alpha\\omega}$。每一对都带有同一相位因子。"
+  ],
+  "a": "$h[n]=h[N-1-n]$，$\\varphi(\\omega)=-(N-1)\\omega/2$。若改用非负幅度，实幅度变号时还要补 $\\pi$。"
+ },
+ {
+  "id": "7-14",
+  "q": "① 第一类线性相位特性下，$h[n]$ 应当怎样对称？\nA　关于 $N/2$ 偶对称。B　关于 $(N-1)/2$ 奇对称。\nC　关于 $(N-1)/2$ 偶对称。D　关于 $N/2$ 奇对称。\n② 第二类线性相位特性，$N$ 为奇数时，可以实现哪类滤波器设计？\nA　各种。B　低通、带通。C　带通。D　带通、高通。",
+  "steps": [
+   "① 系数下标为 $0$ 至 $N-1$，对称中心为 $(N-1)/2$。原卷此处按偶对称和奇对称两大类区分。",
+   "② 按原卷“第二类”指反对称来读，奇数长度的中间系数为零，成对项相减后只剩整数倍正弦项。它们在 $0$ 和 $\\pi$ 都为零。",
+   "这对应四型分类中的 III 型。四型分类中的 II 型是偶长度、偶对称，不能直接套到这里。"
+  ],
+  "a": "原卷两题均选 C。① 关于 $(N-1)/2$ 偶对称。② 带通。"
+ },
+ {
+  "id": "7-15",
+  "q": "① 第二种类型线性相位 FIR 的有符号幅度函数关于 $0,\\pi,2\\pi$ 有何对称性？\nA　三处均偶。B　三处均奇。\nC　关于 $0,2\\pi$ 偶，关于 $\\pi$ 奇。D　关于 $0,2\\pi$ 奇，关于 $\\pi$ 偶。\n② 哪一组适合做标准带阻滤波器？$N$ 表示长度，对称指 $h[n]=h[N-1-n]$，反对称指两者互为相反数。\nA　偶长反对称。B　奇长反对称。C　偶长对称。D　奇长对称。",
+  "steps": [
+   "① 本题按四型制。II 型偶长对称，配对后是 $\\cos[(m+1/2)\\omega]$ 的线性组合，$m$ 为整数。",
+   "把 $\\omega$ 依次写成 $0\\pm t$、$\\pi\\pm t$、$2\\pi\\pm t$，每项在第一、三处左右相等，在第二处左右相反。",
+   "② 标准带阻要让 $0$ 和 $\\pi$ 都通过。反对称必定阻断直流，偶长对称必定阻断 $\\pi$，剩下奇长对称。"
+  ],
+  "a": "① 选 C。② 选 D，即 I 型 FIR。"
+ },
+ {
+  "id": "7-16",
+  "q": "① 已知 $H(z)=1+2z^{-1}+5z^{-2}+az^{-3}+z^{-4}$ 具有线性相位，求 $a$、$h[2]$ 和相位函数 $\\theta(\\omega)$。\n② 用频率采样法设计第二类型（II 型）线性相位 FIR 时，频率样本 $H[k]=A[k]e^{j\\theta[k]}$ 的有符号幅度和相位应满足什么约束？",
+  "steps": [
+   "① 按延时次数读出系数 $(1,2,5,a,1)$。首尾相等且非零，只能偶对称。所以 $h[3]=h[1]=2$，中间系数为 $5$。",
+   "长度为 $5$，中心为 $(5-1)/2=2$，相位为 $-2\\omega$。",
+   "② II 型长度 $N$ 为偶数，实际延迟 $(N-1)/2$。把 $\\omega_k=2\\pi k/N$ 代入线性相位，得到 $\\theta[k]=-\\pi k(1-1/N)$。",
+   "实系数要求 $H[N-k]=H^*[k]$。由于 $e^{-j\\pi(N-1)}=-1$，配对的有符号幅度需相反，特别是 $A[N/2]=0$。"
+  ],
+  "a": "① $a=2$，$h[2]=5$，$\\theta=-2\\omega$。② $A[N-k]=-A[k]$（$1\\le k<N$），$\\theta[k]=-\\pi k(1-1/N)$。"
+ },
+ {
+  "id": "7-17",
+  "q": "已知因果广义线性相位实系数 FIR 的一个零点为 $2-2j$，列出必定存在的另外三个零点。",
+  "steps": [
+   "实系数多项式的复根成共轭对，先补 $2+2j$。",
+   "对称或反对称使非零根还需成倒数对。先算 $1/(2-2j)=(2+2j)/8$，再把它取共轭。"
+  ],
+  "a": "另外三个零点为 $2+2j$、$(1+j)/4$ 和 $(1-j)/4$。"
+ },
+ {
+  "id": "7-18",
+  "q": "若数字滤波器的单位脉冲响应 $h[n]$ 为奇对称序列，长度为 $N$，求它的对称中心。",
+  "steps": [
+   "假定有效下标为 $0$ 到 $N-1$。反对称关系是 $h[n]=-h[N-1-n]$。",
+   "取任意一对下标，中心都等于 $[n+(N-1-n)]/2$。正负号只改变高度。"
+  ],
+  "a": "对称中心为 $n=(N-1)/2$。"
+ },
+ {
+  "id": "7-19",
+  "q": "某 LTI 系统的横截型结构中，输入依次通过五个单位延时，六个抽头的权值依次为 $1,2,4,8,16,32$，加权求和后输出。求单位脉冲响应、系统函数，判断该系统是否是线性相位系统。",
+  "steps": [
+   "输入单位脉冲时，第 $k$ 个延时抽头在 $n=k$ 时输出 $1$。由此直接读得 $h[n]=2^n(u[n]-u[n-6])$。",
+   "每个延时对应一个 $z^{-1}$。令 $q=z^{-1}$，则 $H(z)=1+2q+4q^2+8q^3+16q^4+32q^5$。",
+   "检查首尾，$1\\ne32$ 且 $1\\ne-32$，两种对称性都不成立。"
+  ],
+  "a": "$h[0]$ 至 $h[5]$ 为 $(1,2,4,8,16,32)$，其余为零。$H(z)=\\frac{1-64z^{-6}}{1-2z^{-1}}$（可消点按多项式取值），不具有广义线性相位。"
+ },
+ {
+  "id": "7-20",
+  "q": "已知 FIR 数字滤波器的系统函数为 $H(z)=3-2z^{-1}+0.5z^{-2}-0.5z^{-4}+2z^{-5}-3z^{-6}$。分别画出直接型、线性相位型结构的量化误差模型，比较两种结构所需的乘法器数。",
+  "steps": [
+   "先补齐 $z^{-3}$ 的零系数。记 $x_i=x[n-i]$，直接型的抽头依次为 $(3,-2,0.5,0,-0.5,2,-3)$，共有六条非零乘积支路。",
+   "按原图的乘积量化模型，在每个非零乘法器后分别加误差 $e_i[n]$，输出误差就是六项之和。",
+   "首尾系数互为相反数。先把对应样本相减，得到 $3(x_0-x_6)-2(x_1-x_5)+0.5(x_2-x_4)$。每个差只乘一次，误差支路也减至三条。"
+  ],
+  "a": "直接型用 $6$ 个乘法器，折叠型用 $3$ 个。若各支路误差独立且方差均为 $\\sigma_e^2$，输出误差方差依次为 $6\\sigma_e^2$、$3\\sigma_e^2$。"
+ },
+ {
+  "id": "7-21",
+  "q": "按本课的设计方法分类，哪一种数字滤波器通常不采用模拟原型的间接法，常用窗函数法、频率采样法等来设计？",
+  "steps": [
+   "窗函数法直接得到有限个系数。频率采样法先给出频率响应样本，再做 IDFT 得有限长的 $h[n]$。",
+   "这两种方法都直接设计有限长单位脉冲响应。借用模拟原型再变换到数字域是课上设计 IIR 的常见方法。"
+  ],
+  "a": "填 FIR，即有限单位脉冲响应滤波器。"
+ },
+ {
+  "id": "7-22",
+  "q": "下列哪种结构不列入本题所用分类中的 FIR 基本结构？\nA　直接型。B　级联型。C　并联型。D　频率抽样型。",
+  "steps": [
+   "直接型逐个抽头加权，级联型把多项式分解成若干因子，频率抽样型利用频响样本实现。",
+   "课上并联型通常由有理系统函数的部分分式展开引出，列在 IIR 基本结构中。FIR 也可以人为拆成并行支路。"
+  ],
+  "a": "选 C，并联型。"
+ },
+ {
+  "id": "8-01",
+  "q": "已知模拟滤波器 $H_a(s)=\\frac{2}{(s+1)(s+3)}$，抽样周期 $T=1\\,\\mathrm{s}$。分别用冲激响应不变法与双线性变换法求数字滤波器的系统函数。",
+  "steps": [
+   "冲激响应不变法先拆分 $H_a(s)=\\frac{1}{s+1}-\\frac{1}{s+3}$，对应 $h_a(t)=(e^{-t}-e^{-3t})u(t)$。",
+   "每秒取一个样本。令 $q=z^{-1}$，分别对两个指数序列求 Z 变换，得 $H_1(z)=\\frac1{1-e^{-1}q}-\\frac1{1-e^{-3}q}$。",
+   "双线性变换直接代入 $s=2(1-q)/(1+q)$。此时 $s+1=(3-q)/(1+q)$，$s+3=(5+q)/(1+q)$。"
+  ],
+  "a": "冲激响应不变法给出 $H_1(z)\\approx\\frac{0.3181q}{1-0.4177q+0.0183q^2}$。双线性变换给出 $H_2(z)=\\frac{2(1+q)^2}{15-2q-q^2}$。"
+ },
+ {
+  "id": "8-02",
+  "q": "用冲激响应不变法、双线性变换法分别将模拟滤波器映射为数字滤波器。写出两种方法下模拟角频率 $\\Omega$ 与数字角频率 $\\omega$ 的对应关系，采样周期为 $T$。",
+  "steps": [
+   "冲激响应不变法直接采样。$e^{j\\Omega t}$ 在 $t=nT$ 时变为 $e^{j\\Omega Tn}$，每一拍的相位增量就是 $\\Omega T$。",
+   "双线性变换将整条模拟频率轴压进数字频率的一个主区间，关系中带有反正切。"
+  ],
+  "a": "冲激响应不变法为 $\\omega\\equiv\\Omega T\\pmod{2\\pi}$。双线性变换为 $\\omega=2\\arctan(\\Omega T/2)$。"
+ },
+ {
+  "id": "8-03",
+  "q": "IIR 滤波器设计的冲击响应不变法和双线性变换法中，模拟角频率和数字角频率之间的关系分别是什么？用 $\\omega$ 和采样周期 $T$ 表示 $\\Omega$。",
+  "steps": [
+   "冲激响应不变法有 $e^{j\\omega}=e^{j\\Omega T}$，相角可差整数圈，故 $\\Omega=(\\omega+2\\pi k)/T$。",
+   "双线性变换中代入 $z=e^{j\\omega}$，得 $j\\Omega=\\frac2T\\frac{1-e^{-j\\omega}}{1+e^{-j\\omega}}$。分子分母同乘 $e^{j\\omega/2}$，分式化成 $j\\tan(\\omega/2)$。"
+  ],
+  "a": "主频带内依次填 $\\Omega=\\omega/T$ 和 $\\Omega=(2/T)\\tan(\\omega/2)$。"
+ },
+ {
+  "id": "8-04",
+  "q": "判断对错。用双线性变换法设计 IIR 数字滤波器时，预畸变并不能消除变换中产生的所有频率点的非线性畸变。",
+  "steps": [
+   "预畸变是先把指定的数字边缘 $\\omega_i$ 反算成模拟边缘 $\\Omega_i=(2/T)\\tan(\\omega_i/2)$。",
+   "这样可以让指定的边缘准确落位。其余频率仍按正切关系映射，等间距的数字频率一般对应不等间距的模拟频率。"
+  ],
+  "a": "对。预畸变能校准指定的频率点，整条频率轴仍是非线性映射。"
+ },
+ {
+  "id": "8-05",
+  "q": "判断对错。用双线性变换法设计 IIR 滤波器，模拟角频率转换为数字角频率是线性转换。",
+  "steps": [
+   "由双线性变换得到 $\\omega=2\\arctan(\\Omega T/2)$。只有 $\\Omega T$ 很小时，才近似为 $\\omega\\approx\\Omega T$。",
+   "当 $\\Omega$ 趋向正无穷时，$\\omega$ 趋近于 $\\pi$，不会按固定比例一直增大。"
+  ],
+  "a": "错。双线性变换的频率关系是非线性的。"
+ },
+ {
+  "id": "8-06",
+  "q": "① 以下对双线性变换的描述中，选择不正确的一项。\nA　双线性变换是一种非线性变换。\nB　可以进行数字频率与模拟频率间的变换。\nC　把 $s$ 平面的左半平面单值映射到 $z$ 平面的单位圆内。\nD　以上说法都不对。\n② 写出单位脉冲响应不变法的优点、缺点和适合设计的滤波器类型。",
+  "steps": [
+   "① 由 $\\omega=2\\arctan(\\Omega T/2)$ 可知两种频率可以互相换算，且关系非线性。A、B 都正确。",
+   "映射式为 $z=(1+sT/2)/(1-sT/2)$。当 $\\operatorname{Re}s<0$ 时分子的模小于分母的模，因此 $|z|<1$，C 也正确。",
+   "② 冲激响应不变法直接采样模拟脉冲响应，频率映射按 $\\omega=\\Omega T$ 线性缩放，但频谱副本会相加。高频端越弱，混叠越小。"
+  ],
+  "a": "① 选 D。② 保持脉冲响应样值，频率对应关系线性，可能发生频谱混叠，适合高频端衰减充分的低通和带通。"
+ },
+ {
+  "id": "8-07",
+  "q": "以下关于脉冲响应不变法的叙述，选择错误的一项。\nA　频率变换关系是线性的。\nB　适合用于高通、带阻滤波器的设计。\nC　会产生不同程度的频率混叠失真。\nD　时域特性逼近好。",
+  "steps": [
+   "脉冲响应不变法在时域直接采样，频域按 $\\omega=\\Omega T$ 映射并周期重复，副本发生重叠会产生混叠。",
+   "高通和带阻在很高频率处仍然允许信号通过，折回的分量往往很强。"
+  ],
+  "a": "选 B。高通、带阻通常改用双线性变换。"
+ },
+ {
+  "id": "8-08",
+  "q": "用脉冲响应不变法设计 IIR 数字滤波器的主要缺点是什么？",
+  "steps": [
+   "对模拟单位脉冲响应进行采样，会使其频谱每隔 $2\\pi/T$ 复制一次。",
+   "模拟滤波器的频响通常延伸到很高的频率，平移后的副本会落进目标频段并彼此叠加。"
+  ],
+  "a": "频谱交叠造成混叠失真。"
+ },
+ {
+  "id": "8-09",
+  "q": "已知二阶巴特沃思模拟低通原型 $H_a(s)=1/(s^2+1.414s+1)$。用双线性变换设计数字低通，$3\\,\\mathrm{dB}$ 截止频率为 $\\omega_c=0.5\\pi$，取 $T=1$。要求预畸变、写出系统函数并用正准型结构实现。",
+  "steps": [
+   "由数字频率反推模拟频率，用正切。$\\Omega_c=(2/T)\\tan(\\omega_c/2)=2\\tan(\\pi/4)=2$。原型的截止为 $1$，需将自变量换成 $s/\\Omega_c$。",
+   "记 $q=z^{-1}$，把 $s=2(1-q)/(1+q)$ 代入，得 $r=s/\\Omega_c=(1-q)/(1+q)$。",
+   "在 $1/(r^2+1.414r+1)$ 的分子和分母同乘 $(1+q)^2$，分母变成 $3.414+0.586q^2$，再除以常数项。",
+   "正准型共用两级延时。先算 $w[n]=x[n]-0.1716w[n-2]$，再算 $y[n]=0.2929(w[n]+2w[n-1]+w[n-2])$。"
+  ],
+  "a": "$\\Omega_c=2$，$H(z)\\approx\\frac{0.2929(1+2z^{-1}+z^{-2})}{1+0.1716z^{-2}}$。反馈支路取负号。"
+ },
+ {
+  "id": "8-10",
+  "q": "用双线性变换法设计三阶巴特沃思数字低通。采样频率 $f_s=4\\,\\mathrm{kHz}$，即 $T=250\\,\\mu\\mathrm{s}$，$3\\,\\mathrm{dB}$ 截止频率 $f_c=1\\,\\mathrm{kHz}$。给定模拟低通 $H_a(s)=1/[1+2(s/\\Omega_c)+2(s/\\Omega_c)^2+(s/\\Omega_c)^3]$。求预畸变后的 $\\Omega_c$ 和 $H(z)$。",
+  "steps": [
+   "先把赫兹换成每拍弧度，$\\omega_c=2\\pi f_c/f_s=\\pi/2$，再预畸变，$\\Omega_c=2f_s\\tan(\\pi/4)=8000\\,\\mathrm{rad/s}$。",
+   "令 $q=z^{-1}$，则 $r=s/\\Omega_c=\\frac{2}{T\\Omega_c}\\frac{1-q}{1+q}=\\frac{1-q}{1+q}$。",
+   "将 $1+2r+2r^2+r^3$ 分解为 $(1+r)(1+r+r^2)$。代入得 $1+r=2/(1+q)$，$1+r+r^2=(3+q^2)/(1+q)^2$。"
+  ],
+  "a": "$\\Omega_c=8000\\,\\mathrm{rad/s}$，$H(z)=\\frac{(1+z^{-1})^3}{6+2z^{-2}}$。代入 $z=1$ 得直流增益 $1$。"
+ },
+ {
+  "id": "8-11",
+  "q": "设计巴特沃思模拟低通。通带截止频率 $f_p=12\\,\\mathrm{kHz}$，阻带截止频率 $f_s=24\\,\\mathrm{kHz}$，通带最大衰减 $3\\,\\mathrm{dB}$，阻带最小衰减 $15\\,\\mathrm{dB}$。求 $H_a(s)$，说明如何用脉冲响应不变法转换为数字系统函数。",
+  "steps": [
+   "本题的 $f_s$ 是阻带边缘。$\\Omega_p=2\\pi\\times12000$，$\\Omega_s=2\\Omega_p$。巴特沃思衰减为 $10\\log_{10}[1+(\\Omega/\\Omega_c)^{2N}]$。",
+   "用两边缘消去 $\\Omega_c$，得 $N\\ge\\frac{\\log[(10^{1.5}-1)/(10^{0.3}-1)]}{2\\log2}\\approx2.47$。取 $3$ 阶。",
+   "通带边缘取等号，$\\Omega_c=\\Omega_p/(10^{0.3}-1)^{1/6}$。原解把 $3\\,\\mathrm{dB}$ 近似为半功率，得到 $\\Omega_c\\approx24000\\pi\\,\\mathrm{rad/s}$。",
+   "三阶归一化分母为 $(p+1)(p^2+p+1)$，代入 $p=s/\\Omega_c$。再将 $H_a(s)$ 拆成 $\\sum_i A_i/(s-p_i)$，单位脉冲响应就是若干指数的加权和。"
+  ],
+  "a": "$H_a(s)=\\frac{\\Omega_c^3}{(s+\\Omega_c)(s^2+\\Omega_c s+\\Omega_c^2)}$。按 $h[n]=h_a(nT)$ 取样有 $H(z)=\\sum_i\\frac{A_i}{1-e^{p_iT}z^{-1}}$。若定义为 $Th_a(nT)$，结果整体乘 $T$。未给采样周期，保留 $T$。"
+ },
+ {
+  "id": "8-12",
+  "q": "写出双线性变换法设计 IIR 数字高通滤波器的主要步骤。",
+  "steps": [
+   "先明确通带下边缘 $\\omega_p$、阻带上边缘 $\\omega_s$ 和衰减指标。高通有 $\\omega_p>\\omega_s$。分别用 $\\Omega_i=(2/T)\\tan(\\omega_i/2)$ 预畸变。",
+   "设低通原型的通带边缘归一化为 $1$。按频率倒数关系，高通的两条边缘对应低通的 $1$ 和 $\\Omega_p/\\Omega_s$，衰减指标不变。由此确定原型阶数和系数。",
+   "模拟域路线中，将低通原型的自变量换为 $\\Omega_p/s$ 得模拟高通，再代入 $s=(2/T)(1-z^{-1})/(1+z^{-1})$。",
+   "原卷解答采用数字域路线，先把低通原型用双线性变换变为数字低通，再做数字低通到高通的频带变换。两条路线都要检查最终通、阻带边缘。"
+  ],
+  "a": "数字高通指标 → 预畸变 → 模拟高通指标 → 低通原型 → 频带变换和双线性变换 → 核验数字高通。"
+ },
+ {
+  "id": "8-13",
+  "q": "简述用双线性变换法设计 IIR 数字低通滤波器的步骤。",
+  "steps": [
+   "列出数字通、阻带边缘 $\\omega_p,\\omega_s$ 和对应的衰减指标。用 $\\Omega_i=(2/T)\\tan(\\omega_i/2)$ 将两个边缘分别预畸变。",
+   "根据 $\\Omega_s/\\Omega_p$ 及衰减选择低通原型，确定阶数和截止频率，再将原型缩放为所需模拟低通 $H_a(s)$。",
+   "把 $s=\\frac2T\\frac{1-z^{-1}}{1+z^{-1}}$ 代入 $H_a(s)$，化成关于 $z^{-1}$ 的有理式，最后在两条数字边缘检查衰减。"
+  ],
+  "a": "数字指标 → 预畸变 → 设计模拟低通 → 双线性变换 → 核验指标。"
+ },
+ {
+  "id": "8-14",
+  "q": "设计模拟滤波器时，通常先设计哪类滤波器，再通过频率变换将其转换为希望的类型？\nA　低通。B　高通。C　带通。D　带阻。",
+  "steps": [
+   "归一化后，低通的通带从零频开始，只需描述一个过渡带，便于建立标准原型。",
+   "通过频率缩放、频率倒置或二次代换，可以将该原型变成目标低通、高通、带通或带阻。"
+  ],
+  "a": "选 A，归一化模拟低通。"
+ },
+ {
+  "id": "8-15",
+  "q": "请写出三种常用的低通原型模拟滤波器。",
+  "steps": [
+   "按幅频曲线记忆。巴特沃思的通带在零频附近最大平坦。切比雪夫 I 型在通带等波纹，II 型在阻带等波纹。",
+   "椭圆滤波器允许通、阻带同时出现等波纹，可换取陡峭的过渡。"
+  ],
+  "a": "巴特沃思、切比雪夫、椭圆滤波器。"
+ },
+ {
+  "id": "8-16",
+  "q": "已知 $Y(z)(1-\\frac34z^{-1}+\\frac18z^{-2})=X(z)(1+z^{-1})$。写出系统函数，画出直接 I 型、直接 II 型、级联型和并联型结构。",
+  "steps": [
+   "令 $q=z^{-1}$。两边除以 $X(z)$ 和左侧括号，得 $H(z)=\\frac{1+q}{1-3q/4+q^2/8}$。",
+   "直接 I 型把反馈项移到右边。$y[n]=x[n]+x[n-1]+\\frac34y[n-1]-\\frac18y[n-2]$。输入和输出各有一条延时链。",
+   "直接 II 型共用两级延时。令 $w[n]=x[n]+\\frac34w[n-1]-\\frac18w[n-2]$，则 $y[n]=w[n]+w[n-1]$。",
+   "级联型先分解分母为 $(1-q/2)(1-q/4)$，两节依次取 $\\frac{1+q}{1-q/2}$ 和 $\\frac1{1-q/4}$。",
+   "并联型设 $H=A/(1-q/2)+B/(1-q/4)$。通分比较系数，得 $A+B=1$，$-A/4-B/2=1$，解得 $A=6$、$B=-5$。"
+  ],
+  "a": "$H(z)=\\frac{1+q}{(1-q/2)(1-q/4)}=\\frac6{1-q/2}-\\frac5{1-q/4}$。前式对应串联，后式对应两路相加。"
+ },
+ {
+  "id": "8-17",
+  "q": "系统由 A、B 两部分级联组成。A 的输入为 $x[n]$，输出为 $w[n]$，输入的当前值与延时一拍值的权重为 $1,-1/2$，输出延时一拍、两拍的反馈系数为 $3/8,-7/8$。B 把 $w[n]$ 及其连续三个延时抽头按 $1,2,2,1$ 加权求和，输出 $y[n]$。\n① 求 A 的差分方程。② 画 B 的线性相位直接型结构。③ 如何修改信号流图，使延迟单元最少？④ 判断 B 的线性相位类型，说明是否适合设计低通、高通。",
+  "steps": [
+   "① 把所有流向输出的支路相加，得 $w[n]=x[n]-\\frac12x[n-1]+\\frac38w[n-1]-\\frac78w[n-2]$。",
+   "② 记 $w_i=w[n-i]$。首尾等权，可把 B 折叠成 $y[n]=(w_0+w_3)+2(w_1+w_2)$。",
+   "③ 令 $q=z^{-1}$，两段系统函数相乘。分子为 $(1-q/2)(1+2q+2q^2+q^3)=1+\\frac32q+q^2-\\frac12q^4$，分母为 $1-\\frac38q+\\frac78q^2$。",
+   "分子、分母没有公因子。用全系统的直接 II 型，共用一条长度为 $\\max(4,2)=4$ 的延时链。若分别实现 A、B，仍需 $2+3=5$ 级。",
+   "④ B 偶长对称。$H_B(1)=6$，$H_B(-1)=1-2+2-1=0$，即直流能通过而最高数字频率被阻断。"
+  ],
+  "a": "A 的反馈权重为 $3/8,-7/8$，B 折叠后只用两组系数。全系统最少 $4$ 个延时单元。B 为 II 型，适合低通，不适合常规高通。"
+ },
+ {
+  "id": "8-18",
+  "q": "写出差分方程 $y[n]-\\frac34y[n-1]+\\frac18y[n-2]=x[n]+\\frac13x[n-1]$ 所表示系统的直接型和级联型结构。",
+  "steps": [
+   "把过去的输出移到右边。直接型前馈权重为 $1,1/3$，反馈权重为 $3/4,-1/8$。",
+   "令 $q=z^{-1}$。有 $H(z)=\\frac{1+q/3}{1-3q/4+q^2/8}$。寻找两数使和为 $3/4$，积为 $1/8$，得到 $1/2,1/4$。",
+   "将分子放入第一节。中间量 $v[n]=x[n]+\\frac13x[n-1]+\\frac12v[n-1]$，第二节为 $y[n]=v[n]+\\frac14y[n-1]$。"
+  ],
+  "a": "直接型分开画输入、输出的延时抽头。级联型为 $\\frac{1+q/3}{1-q/2}$ 串接 $\\frac1{1-q/4}$。"
+ },
+ {
+  "id": "8-19",
+  "q": "因果线性时不变离散系统满足 $y[n]-0.16y[n-2]=0.25x[n-2]+x[n]$。求 $H(z)$，判断系统稳定性，画直接 II 型信号流图。",
+  "steps": [
+   "零初始状态下，延时两拍对应乘 $z^{-2}$，所以 $(1-0.16z^{-2})Y(z)=(1+0.25z^{-2})X(z)$。",
+   "令分母为零得 $z^2=0.16$，即极点 $z=\\pm0.4$。因果系统的收敛域为 $|z|>0.4$，含单位圆，因此稳定。",
+   "令 $w[n]$ 为延时链的输入。由分母得到 $w[n]=x[n]+0.16w[n-2]$，由分子得到 $y[n]=w[n]+0.25w[n-2]$。"
+  ],
+  "a": "$H(z)=\\frac{1+0.25z^{-2}}{1-0.16z^{-2}}$，系统稳定。两级延时共用，第二级向输入反馈 $0.16$，向输出前馈 $0.25$。"
+ },
+ {
+  "id": "8-20",
+  "q": "已知 $H(z)=\\frac{-\\frac32 z^{-1}}{(1-\\frac12z^{-1})(1-2z^{-1})}$，原题给出 $\\frac12<|z|<2$，另列有同一代数式的因果系统。画出直接型结构，说明因果实现与给定收敛域的区别。",
+  "steps": [
+   "展开分母为 $1-\\frac52z^{-1}+z^{-2}$。两边乘上分母后对照每个延时，得 $y[n]=\\frac52y[n-1]-y[n-2]-\\frac32x[n-1]$。",
+   "常规直接型使用过去的输入与输出递推。因果实现要求极点外侧收敛，即 $|z|>2$，不含单位圆，故不稳定。",
+   "若保留原题的环形收敛域，拆成 $\\frac1{1-0.5z^{-1}}-\\frac1{1-2z^{-1}}$。第一支向右，第二支向左，得到 $h[n]=(1/2)^nu[n]+2^nu[-n-1]$。这时含单位圆，系统稳定但非因果。"
+  ],
+  "a": "直接型反馈取 $5/2,-1$，输入延时一拍乘 $-3/2$。它按因果方式递推时对应 $|z|>2$。原题的环域需双边实现。"
+ },
+ {
+  "id": "8-21",
+  "q": "已知信号流图中有两个串接的单位延时，输入、第一次延时、第二次延时处分别以 $a,b,c$ 为权重接到输出求和点。写出系统函数。",
+  "steps": [
+   "输入直接到达第一条支路，另外两条分别晚一拍和两拍，因此 $y[n]=ax[n]+bx[n-1]+cx[n-2]$。",
+   "取 Z 变换，$Y(z)=(a+bz^{-1}+cz^{-2})X(z)$。除以输入变换即可。"
+  ],
+  "a": "$H(z)=a+bz^{-1}+cz^{-2}$。"
+ },
+ {
+  "id": "8-22",
+  "q": "列出无限长单位脉冲响应（IIR）滤波器的四种基本结构。",
+  "steps": [
+   "直接按差分方程画输入与输出两条延时链，得到直接 I 型。合并共用的延时链，得到直接 II 型。",
+   "将系统函数因式分解成若干节相乘，对应级联型。把系统函数拆成部分分式相加，对应并联型。"
+  ],
+  "a": "直接 I 型、直接 II 型（正准型）、级联型（串联型）、并联型。"
+ }
+]);
+
+(() => {
+const ink='#1c3753',blue='#234eca',rust='#ac481c';
+function diagram(label,w,h,fn){
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+label+'" style="display:block;min-width:'+Math.round(w*.79)+'px;width:100%;max-width:'+w+'px;margin:10px auto;font:15px sans-serif">';
+ function t(x,y,v,c=ink){svg+='<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle">'+v+'</text>'}
+ function dot(x,y,r=3,c=ink){svg+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+ function line(x,y,u,v,name='',c=ink,dx=0,dy=-7){
+  let a=Math.atan2(v-y,u-x),cx=(x+u)/2,cy=(y+v)/2;
+  svg+='<path d="M'+x+' '+y+'L'+u+' '+v+'" fill="none" stroke="'+c+'" stroke-width="1.65"/><path d="M-4 -4L5 0L-4 4Z" fill="'+c+'" transform="translate('+cx+' '+cy+') rotate('+a*180/Math.PI+')"/>';
+  if(name!=='')t(cx+dx,cy+dy,name,c)
+ }
+ function sum(x,y){dot(x,y,11,ink);dot(x,y,9.5,'#fff');t(x,y+5,'+')}
+ t(w/2,21,label,blue);
+ fn({t,dot,line,sum});
+ return svg+'</svg>'
+}
+function fir(coeff,label,inlet='x',noise=false){
+ let n=coeff.length,w=160+(n-1)*70;
+ return diagram(label,w,noise?197:158,({t,dot,line})=>{
+ t(28,59,inlet+'[n]');line(49,54,80,54);
+ for(let i=0,e=0;i<n;i++){
+  let x=80+i*70;
+  if(i){line(x-70,54,x,54,'z⁻¹');line(x-70,132,x,132)}
+  if(coeff[i]!==0){
+   line(x,54,x,132,coeff[i],blue,20,5);dot(x,54);dot(x,132);
+   if(noise){line(x,168,x,132,'',rust);t(x,185,'e'+('₁₂₃₄₅₆')[e++]+'[n]',rust)}
+  }
+ }
+ line(w-80,132,w-49,132);t(w-27,137,'y[n]')
+ })
+}
+function df(label,b,a,shared=false,out='y'){
+ let n=Math.max(b.length-1,a.length),h=88+64*n;
+ return diagram(label,460,h,({t,line,dot,sum})=>{
+ const l=shared?230:88,r=shared?230:372,m=shared?88:230;
+ t(29,58,'x[n]');t(431,58,out+'[n]');line(50,53,88,53);line(372,53,410,53);
+ for(let i=0;i<=n;i++){
+  let y=53+i*64;
+  if(i){
+   if(shared||i<b.length)line(l,y-64,l,y,'z⁻¹',ink,-19,5);
+   if(!shared&&i<=a.length)line(r,y-64,r,y,'z⁻¹',ink,20,5);
+   if(i<=a.length){if(a[i-1]!==0){line(r,y,m,y,a[i-1],rust);dot(m,y);dot(r,y)}line(m,y,m,y-64,'',rust)}
+   if(shared&&i<b.length)line(372,y,372,y-64,'',blue)
+  }else if(shared)line(m,y,l,y);
+  if(i<b.length&&b[i]!==0){line(l,y,shared?372:m,y,b[i],blue);dot(l,y);dot(shared?372:m,y)}
+  if(!shared&&i>a.length&&i<b.length)line(m,y,m,y-64);
+ }
+ if(!shared)line(m,53,r,53);
+ sum(m,53);if(shared)sum(372,53)
+ })
+}
+function fold(label,b,x='x',plus=false,noise=false){
+ let w=490;
+ return diagram(label,w,89+b.length*61,({t,line,dot,sum})=>{
+ t(245,44,'相距中心相同的两项先'+(plus?'相加':'相减'));
+ let n=b.length;
+ for(let i=0;i<n;i++){
+  let y=76+i*61;
+  function sample(j){return x+'[n'+(j?'−'+j:'')+']'}
+  t(88,y+5,sample(i)+(plus?' + ':' − ')+sample(2*n-i-(plus?1:0)));
+  line(170,y,344,y,b[i],blue);if(i)line(344,y-61,344,y);
+  if(noise){t(220,y+27,'e'+('₁₂₃')[i]+'[n]',rust);line(248,y+22,292,y,'',rust);dot(292,y)}
+  if(i)sum(344,y);else dot(344,y)
+ }
+ let y=76+(n-1)*61;line(355,y,419,y);t(443,y+5,'y[n]')
+ })
+}
+window.pastPrompt78=id=>{
+ if(id==='7-12')return diagram('单位脉冲响应 h[n]',360,194,({line,t,dot})=>{
+ line(26,106,337,106);t(345,111,'n');
+ [2,1,0,-1,-2].forEach((v,i)=>{
+  let x=60+i*58,y=106-v*30;
+  if(v)line(x,106,x,y,'',blue);
+  dot(x,y,4,blue);if(v)t(x,y+(v>0?-8:18),v,blue);t(x,106+(v<0?-10:20),i)
+ })
+ });
+ if(id==='7-19')return fir([1,2,4,8,16,32],'六抽头结构');
+ if(id==='8-17')return df('子系统 A　蓝色前馈，棕色反馈',[1,'−1/2'],['3/8','−7/8'],false,'w')+fir([1,2,2,1],'子系统 B　输入取自 A 的输出','w');
+ if(id==='8-21')return fir(['a','b','c'],'三抽头结构');
+ return ''
+};
+window.pastPlot78=id=>{
+ switch(id){
+ case '7-12':return fold('线性相位型　每个下标表示延时的拍数',[2,1]);
+ case '7-20':return fir([3,-2,0.5,0,-0.5,2,-3],'直接型　每个乘积引入一项误差','x',true)+fold('折叠型　先配对再乘系数',[3,-2,0.5],'x',false,true);
+ case '8-09':return df('直接 II 型',[0.2929,0.5858,0.2929],[0,'−0.1716'],true);
+ case '8-16':return df('直接 I 型',[1,1],['3/4','−1/8'])+df('直接 II 型',[1,1],['3/4','−1/8'],true)+diagram('级联型和并联型　q 表示一个单位延时',480,201,({t,line,dot,sum})=>{
+ t(26,64,'x[n]');line(48,59,84,59);t(146,64,'(1+q)/(1−q/2)',blue);line(209,59,259,59);t(312,64,'1/(1−q/4)',blue);line(368,59,423,59);t(449,64,'y[n]');
+ t(26,150,'x[n]');line(48,145,86,145);dot(86,145);for(let y of [110,180]){line(86,145,86,y);line(86,y,150,y);t(220,y+5,(y===110?'6/(1−q/2)':'−5/(1−q/4)'),blue);line(285,y,362,y);line(362,y,362,145)}line(362,145,423,145);sum(362,145);t(449,150,'y[n]')
+ });
+ case '8-17':return fold('子系统 B 的折叠结构',[1,2],'w',true)+df('全系统直接 II 型　共用四个单位延时',[1,'3/2',1,0,'−1/2'],['3/8','−7/8'],true);
+ case '8-18':return df('直接 I 型',[1,'1/3'],['3/4','−1/8'])+df('级联第一节',[1,'1/3'],['1/2'],true,'v')+df('级联第二节',[1],['1/4'],true).replace('>x[n]<','>v[n]<');
+ case '8-19':return df('直接 II 型',[1,0,'1/4'],[0,0.16],true);
+ case '8-20':return df('按因果方式递推的直接 I 型',[0,'−3/2'],['5/2','−1']);
+ default:return ''
+ }
+};
+})();
+
+</script>
+<script>
+"use strict";
+const originals=[
+ ["简答题",20,"lti"],["Z 变换与 DFT 计算",15,"inverse"],["实偶序列的 DFT",10,"symmetry"],
+ ["四点基 2 蝶形图",15,"fft"],["双线性变换设计低通",15,"butter"],["对称 FIR 的频响和结构",15,"linear"],["白噪声通过网络",10,"noise"]
+];
+{
+ const t=String.raw;
+ function item(group,lesson,q,a,...steps){
+   const number=Object.values(sources).filter(v=>v[0]===23+group).length+1;
+   const id='T'+group+'-'+number;
+   sources[id]=[23+group,"class","第"+"一二三四五六七"[group-1]+"题",number,lesson];
+   past.push({id,q,steps,a});
+ }
+ item(1,'lti','离散线性移不变系统的因果性是如何定义的？其充要条件是什么？',
+ t`当前输出只由过去与当前输入决定。充要条件是对所有 $n<0$，都有 $h[n]=0$。`,
+ t`$h[n]$ 是初始静止时，系统接到单位脉冲后的输出。脉冲在零时刻才到来，因果系统不可能提前响应。`,
+ t`反过来，若负下标的 $h$ 都为零，卷积只剩 $y[n]=\sum_{k=0}^\infty h[k]x[n-k]$。每一项的输入下标都不超过 $n$，因此充分性也成立。`);
+ item(1,'dtft','试说明有限长序列的 Z 变换与其序列傅里叶变换及离散傅里叶变换存在什么关系？',
+ t`在单位圆上读 Z 变换得到 DTFT。在单位圆上等间隔读 $N$ 个点得到相应的 DFT。`,
+ t`写出 $X(z)=\sum_n x[n]z^{-n}$。令 $z=e^{j\omega}$，就有 $X(e^{j\omega})=\sum_n x[n]e^{-j\omega n}$。有限长序列的单位圆在收敛域中。`,
+ t`设样本在 $0$ 到 $N-1$ 内，缺的位置补零。把角度限定为 $\omega_k=2\pi k/N$，便得到 $X_N[k]=X(e^{j\omega_k})$。若超出这段范围，按模 $N$ 把同余项相加后再做 DFT。`);
+ item(1,'linear','试比较 IIR 滤波器与 FIR 滤波器的异同。',
+ '两者都能进行数字滤波。FIR 的冲激响应有限长，IIR 的冲激响应无限长。',
+ '两者都能用频响描述各频率的增益和相移。通常 FIR 采用前馈结构，IIR 通过反馈重复使用过去的输出。',
+ '有限系数的 FIR 一定稳定，实系数对称或反对称时可以获得严格线性相位。因果有理 IIR 要检查约分后所有极点是否在单位圆内。同样的幅频指标下，IIR 往往阶数更低。');
+ item(1,'quant','试说明极限环振荡产生的原因。','有限字长的舍入、截断或溢出使反馈系统变成非线性系统。即使撤去输入，状态也可能一直重复。',t`理想递推 $y[n]=0.5y[n-1]$ 会逐渐衰减。若仅保留三位二进制小数，最小间距为 $1/8$。`,t`从 $1/8$ 出发，乘以 $0.5$ 得 $1/16$。若中点向远离零的方向舍入，结果又是 $1/8$。这个非零不动点就是周期为一的极限环。`);
+ item(2,'zroc',t`求序列 $x[n]=na^nu[n]$ 的 Z 变换及其收敛域。`,
+ t`$X(z)=\dfrac{az}{(z-a)^2}$，收敛域为 $|z|>|a|$（$a\ne0$）。`,
+ t`令 $r=a/z$。单位阶跃使和式从 $n=0$ 开始，得到 $\sum_{n=0}^\infty nr^n$。`,
+ t`对 $\sum_{n=0}^\infty r^n=1/(1-r)$ 两边求导，再乘 $r$，得到 $r/(1-r)^2$。代回 $r$ 并要求 $|r|<1$。若 $a=0$，按零时刻取零的约定，序列恒为零。`);
+ item(2,'inverse',t`已知 $X(z)=\dfrac{z^3+2z^2+1}{z^3-1.5z^2+0.5z}$，$|z|>1$，求其对应的时间序列。`,
+ t`$x[n]=\delta[n]+2\delta[n-1]+\big[8-\frac{13}{2}(\frac12)^{n-1}\big]u[n-1]$。`,
+ t`分母为 $z(z-1)(z-1/2)$。分子分母同阶，先提出常数 $1$，余下分子为 $3.5z^2-0.5z+1$。`,
+ t`分别乘 $z$、$z-1$、$z-1/2$ 再代入对应极点，得到系数 $2,8,-6.5$。因此 $X(z)=1+2/z+8/(z-1)-6.5/(z-1/2)$。`,
+ t`收敛域在最外层极点外侧，选右边序列。$1/(z-a)$ 对应 $a^{n-1}u[n-1]$。前两项分别对应 $\delta[n]$ 和 $2\delta[n-1]$。可检查 $x[0]=1,\ x[1]=3.5$。`,
+ t`投影照片的分子首项较模糊。若课上记作 $-z^3$，对应的展开式是 $-1+2/z+4/(z-1)-5.5/(z-1/2)$，结果改为 $-\delta[n]+2\delta[n-1]+[4-5.5(1/2)^{n-1}]u[n-1]$。`);
+ item(2,'dft',t`已知 $x[n]=2^n R_N[n]$，求其 $N$ 点 DFT。$R_N[n]$ 在 $0\le n<N$ 为 1，其余为 0。`,
+ t`$X_N[k]=\dfrac{1-2^N}{1-2e^{-j2\pi k/N}}$，$0\le k<N$。`,
+ t`代定义，$X_N[k]=\sum_{n=0}^{N-1}(2e^{-j2\pi k/N})^n$，这是首项为 1 的等比和。`,
+ t`公比 $r=2e^{-j2\pi k/N}$ 的模为 2，所以 $r\ne1$。由整数 $k$ 得 $r^N=2^Ne^{-j2\pi k}=2^N$，代入 $(1-r^N)/(1-r)$。`);
+ item(3,'symmetry',t`证明若有限长序列 $x[n]$ 实偶对称，则其 DFT $X[k]$ 也为实偶对称。`,
+ t`$X[k]=X[(-k)_N]=X^*[k]$，故频谱为实数且循环偶对称。`,
+ t`按模 $N$ 读下标。实偶条件给出 $x[n]=x^*[n]=x[(-n)_N]$。`,
+ t`先用实性，对变换式取共轭，得到 $X^*[k]=\sum_{n=0}^{N-1}x[n]e^{j2\pi kn/N}=X[(-k)_N]$。`,
+ t`再用偶性，把上式中的 $n$ 换成 $(-m)_N$，求和仍遍历一整圈。指数变负，$x[(-m)_N]=x[m]$。所以 $X[(-k)_N]=X[k]$。`);
+ item(4,'fft',t`画出 4 点基 2 按时间抽取 FFT 流图，并按照此流图计算 $x_1[n]=\{1,1,1,1\}$ 和 $x_2[n]=\{1,0,1,0,1,0,1,0\}$ 的 DFT。`,
+ t`$X_1=[4,0,0,0]$。按第二组给出的八项，$X_2=[4,0,0,0,4,0,0,0]$。`,
+ t`四点输入按 $0,2,1,3$ 排列。把偶数位和奇数位分别求和、求差，得到 $E=(2,0),O=(2,0)$。`,
+ t`对 $k=0,1$ 用 $X[k]=E[k]+W_4^kO[k]$ 和 $X[k+2]=E[k]-W_4^kO[k]$。第一个蝶形给出 4 和 0，第二个给出两个 0。`,
+ t`第二组有 8 项。取偶数位恰好又是 $x_1$，奇数位全零。复用上面的四点图，再合并一级。由于 $O[k]=0$，上下两半都等于 $E=[4,0,0,0]$。`);
+ item(5,'butter',t`用双线性变换法设计数字低通滤波器。通带和阻带均随频率单调下降且无起伏。在 $0.5\pi$ 处衰减 $3.01\,\mathrm{dB}$，在 $0.75\pi$ 处衰减至少 $15\,\mathrm{dB}$。要求画出正准型结构流图。`,
+ t`$H(z)=\dfrac{0.292893(1+2z^{-1}+z^{-2})}{1+0.171573z^{-2}}$，取二阶。`,
+ t`双边单调无波纹，选巴特沃思。按通常精度把 3.01 dB 当半功率点。取 $T=2$ 简化计算，预畸变 $\Omega=\tan(\omega/2)$，得到 $\Omega_c=1$，$\Omega_s=1+\sqrt2$。`,
+ t`代入 $10\log_{10}(1+(\Omega_s/\Omega_c)^{2N})\ge15$。解得 $N\ge\ln(10^{1.5}-1)/(2\ln(1+\sqrt2))\approx1.94$，向上取整。`,
+ t`二阶原型 $H_a(s)=1/(s^2+\sqrt2s+1)$。令 $q=z^{-1}$，代 $s=(1-q)/(1+q)$，分子分母同乘 $(1+q)^2$。分母变为 $(2+\sqrt2)+(2-\sqrt2)q^2$。`,
+ t`正准型共用两级延时。递推 $w[n]=x[n]-0.171573w[n-2]$，输出 $y[n]=0.292893(w[n]+2w[n-1]+w[n-2])$。核算阻带边缘衰减约 15.44 dB。`);
+ const h=t`设 FIR 滤波器的单位脉冲响应为 $h[0]=h[7]=1$，$h[1]=h[6]=3$，$h[2]=h[5]=5$，$h[3]=h[4]=6$，其余为零。`;
+ item(6,'linear',h+t`求 $H(e^{j\omega})$ 的幅频响应和相频响应表达式。`,
+ t`幅度为 $|A(\omega)|$。$A>0$ 时相位为 $-7\omega/2$，$A<0$ 时加 $\pi$，相位按 $2\pi$ 取模。零点处相位无定义。`,
+ t`长度为 8，关于 $7/2$ 对称。以首尾为例，$1+e^{-j7\omega}=2e^{-j7\omega/2}\cos(7\omega/2)$。其余三对按同样方式合并。`,
+ t`取出公共延时 $H(e^{j\omega})=e^{-j7\omega/2}A(\omega)$。实幅度函数 $A(\omega)=2[\cos(7\omega/2)+3\cos(5\omega/2)+5\cos(3\omega/2)+6\cos(\omega/2)]$。`,
+ t`指数的模为 1。实因子是负数时，相当于再乘 $e^{j\pi}$。自查 $H(1)=30$，$H(e^{j\pi})=0$。`);
+ item(6,'linear',h+'画出该滤波器的直接结构和线性相位结构形式流图。','两种结构均需 7 个延时。按每个系数计一个乘法支路，折叠后从 8 路减为 4 路。',t`令 $d_k=x[n-k]$。直接型从 $d_0$ 到 $d_7$ 依次乘 $1,3,5,6,6,5,3,1$ 后相加。`,t`折叠型先把系数相同的两项加起来。$y[n]=(d_0+d_7)+3(d_1+d_6)+5(d_2+d_5)+6(d_3+d_4)$。系数为 1 的乘法可用导线代替。`);
+ item(7,'noise',t`设实平稳白噪声 $x[n]$ 的方差为 $\sigma_x^2$，均值为零。它通过差分方程 $y[n]=x[n]+ax[n-1]$ 所描述的网络，$a$ 是实数。求输出功率谱和自相关函数。`,
+ t`$S_y(e^{j\omega})=\sigma_x^2(1+a^2+2a\cos\omega)$。$R_y[m]=\sigma_x^2[(1+a^2)\delta[m]+a\delta[m-1]+a\delta[m+1]]$。`,
+ t`白噪声的 $R_x[m]=\sigma_x^2\delta[m]$，所以 $S_x(e^{j\omega})=\sigma_x^2$。该系统的频响为 $H(e^{j\omega})=1+ae^{-j\omega}$。`,
+ t`由 $S_y=|H|^2 S_x$，展开 $(1+ae^{-j\omega})(1+ae^{j\omega})$。两项交叉项合成 $2a\cos\omega$。`,
+ t`把余弦拆成正负两个指数再逆变换。常数对应零延迟，两个指数对应延迟 $\pm1$。可验证输出功率 $R_y[0]=(1+a^2)\sigma_x^2$。`);
+}
+
+</script>
+<script>
+"use strict";
+const studyIntro={
+ wave:"同一段声音可以画两张图。时域图沿着时间，看波形怎样起伏。频域图沿着频率，看每种波占多少。傅里叶分析把混合波拆开，保留每个分量的幅度和相位，就能把波形拼回来。",
+ lti:"给系统一个单位脉冲，记下它的输出 h[n]。现在输入一串样本 x[n]，每个样本都会产生一份移位、放大的响应。同一时刻的响应相加，就得到输出 y[n]。",
+ dtft:"第一课把一个声音拆成几条波。现在只给你一串样本，DTFT 用它们测出各个频率的幅度和相位。DFT 在同一条频谱上等间隔取点。"
+};
+function mixDraw(g,s){
+ const gain=s.gain, a=t=>sin(t*tau),b=t=>gain*sin(3*t*tau),sum=t=>a(t)+b(t);
+ const c=g.c;
+ function row(label,fn,y,col,scale,level){
+   g.txt(label,13,y-9,col,19,"left",650);
+   g.txt(level,13,y+14,muted,15);
+   g.line([[117,y],[594,y]],grid,1);
+   g.line(list(401,i=>[117+477*i/400,y-scale*fn(i/400)]),col,2.8);
+ }
+ if(s.mode===4){
+  row("220 Hz",a,46,blue,29,"基波 A₁ = 1");
+  row("660 Hz",b,123,green,29, "A₃ = "+num(gain));
+  row("相加 x(t)",sum,204,ink,25,"时间 →");
+  g.line([[17,257],[602,257]],grid,1.2);
+  g.txt("幅度 Aₖ",13,282,ink,18,"left",650);g.txt("频率 →",13,307,muted,15);
+  [[220,1,blue],[440,0,muted],[660,gain,green]].forEach(([freq,v,col],i)=>{
+   const x=168+158*i;
+   g.line([[x-28,302],[x+28,302]],grid,1.3);
+   g.line([[x,302],[x,302-34*v]],col,5);g.dot(x,302-34*v,4,col);
+   g.txt(num(v),x+13,298-26*v,col,17,"left",600);g.txt(freq+" Hz",x,321,ink,16,"center");
+  });
+  return '同一段时间内，蓝波走 1 圈，绿波走 3 圈。'+(gain?'谱上两条线的高度分别为 <b>1 和 '+num(gain)+'</b>。':'绿波消失，合成波和蓝波完全重合。');
+ }
+ const k=s.k,ref=t=>sin(k*tau*t),prod=t=>ref(t)*sum(t);
+ row("混合波 x(t)",sum,45,ink,22,"待分析");
+ row(k*220+' Hz',ref,128,blue,30,"对照波");
+ row("逐点乘积",prod,222,ink,29,"两条波相乘");
+ for(let j=0;j<400;j++){
+   const v=prod((j+.5)/400);
+   c.fillStyle=v>=0?'rgba(0,128,101,.32)':'rgba(239,91,32,.32)';
+   c.fillRect(117+477*j/400,222,1.3,-29*v);
+ }
+ g.txt("绿面积为正，橙面积为负",15,283,muted,17);
+ const v=k===1?1:k===3?gain:0;
+ g.txt("乘积的平均值 × 2  =  "+num(v),15,313,ink,20,"left",650);
+ g.txt(v?"检出 "+k*220+" Hz":"正负抵消",594,302,v?green:orange,19,"right",650);
+ return '本例两条波都从零向上起步。用 '+220*k+' Hz 的正弦去匹配，得到 <b>'+num(v)+'</b>。'+(v?'与拆分图上这一项的幅度相同。':'换到 220 Hz 试一下。');
+}
+function mixControls(host,st){
+ const w=st.mode===4,m=st.mode===5;
+ host.classList.toggle('listeningMode',w||m);
+ const k=host.querySelector('[data-param=k]'),label=k.parentElement;
+ label.hidden=w;label.style.display=w?'none':'';
+ label.querySelector("span").firstChild.nodeValue=m?'对照频率 kf₀ ':'最高次数 K ';
+ if(m)label.querySelector("output").textContent=220*st.k+' Hz';
+ const gain=host.querySelector('[data-param=gain]').parentElement;
+ gain.style.display=w||m?'':'none';
+ host.querySelectorAll('[data-sound]').forEach((b,i)=>{
+  b.style.display=i===0||w||m?'':'none';
+  if(i===0)b.innerHTML=icon('sound')+(w||m?'听混合音':'试听合成音');
+  if(i===2)b.disabled=st.gain===0;
+ });
+ if(!host.querySelector('.watch')?.textContent.match(/暂停|继续/)){
+  host.querySelector('.instruction').textContent=w?'先分开听两条波，再听混合音。把 660 Hz 的幅度降到零。':m?'把对照波调到 220、440、660 Hz。观察下图的面积怎样抵消。':'在上图画一笔，再增加最高次数 K，听合成音的变化。';
+ }
+}
+Object.assign(experiments.wave,{
+ hint:"先分开听两条波，再听混合音。把 660 Hz 的幅度降到零。",
+ controls:{mode:choose("实验",["方波合成","锯齿波合成","正弦波","自己画波形","拆开两种声音","找出隐藏的频率"],4),k:slider("谐波上限",1,15,1,1),gain:slider("660 Hz 的幅度",0,1,.05,.5)},
+ sound:["听混合音","只听 220 Hz","只听 660 Hz"],
+ draw:(g,s)=>s.mode>=4?mixDraw(g,s):oscLab(g,s)
+});
+demos.wave=[
+ [{mode:4,gain:0},"这里只有 220 Hz，底下的频谱只有一条非零谱线。"],
+ [{gain:.5},"加入 660 Hz。混合波出现小波峰，谱上多出一条绿线。"],
+ [{mode:5,k:1},"拿 220 Hz 做对照，逐点相乘后求平均，再乘 2，读到幅度 1。"],
+ [{k:2},"改用 440 Hz，正负面积正好抵消。原信号里没有这一项。"],
+ [{k:3},"换成 660 Hz，算出的幅度为 0.5。两种声音都找回来了。"],
+ [{mode:4,gain:.5},"把两条波相加，又得到原来的混合波。"]
+];
+function slideConvolution(g,s){
+ const n=s.n,x=[1,2,3],h=[1,-1,.5],cols=bins(7,-2);
+ const at=(a,i)=>a[i]??0;
+ const out=j=>x.reduce((v,xk,k)=>v+xk*at(h,j-k),0);
+ const total=out(n),cx=k=>162+(k+2)*69;
+ const labels=["下标 k","输入 x[k]","原始 h[k]","读取下标","h["+n+"−k]","逐列相乘"];
+ const ys=[24,64,105,146,186,228];
+ const color=i=>[blue,green,orange][i]||muted;
+ for(const k of cols){
+  if(k>=0&&k<=2){g.c.fillStyle="#e5edff";g.c.fillRect(cx(k)-33,43,66,206)}
+  const a=at(x,k),b=at(h,n-k);
+  const vals=[k,a,at(h,k),"h["+num(n-k)+"]",b,a*b];
+  vals.forEach((v,j)=>{
+   const active=j===0||j===1&&(k>=0&&k<=2)||j===2&&k>=0&&k<=2||j>=3&&n-k>=0&&n-k<=2&&(j!==5||k>=0&&k<=2);
+   g.txt(typeof v==='number'?num(v):v,cx(k),ys[j],!active?"#8795aa":j===2?color(k):j===3||j===4?color(n-k):ink,j===3?16:20,"center",active?650:400);
+  });
+ }
+ labels.forEach((v,j)=>{g.txt(v,12,ys[j],j===2?green:ink,17,"left",600);g.line([[11,ys[j]+20],[606,ys[j]+20]],grid,1)});
+ const show=v=>v<0?'('+num(v)+')':num(v);
+ g.txt("y["+n+"] = "+x.map((v,k)=>v+" × "+show(at(h,n-k))).join(' + ')+' = '+num(total),310,275,ink,20,"center",650);
+ g.txt("输出 y[n]",12,314,muted,17);
+ bins(5).forEach(i=>{g.txt(num(out(i)),166+i*92,314,i===n?orange:muted,19,"center",i===n?750:450)});
+ return '蓝底是输入所在的三列。依次取 <b>h['+n+']、h['+num(n-1)+']、h['+num(n-2)+']</b>。下标超出 0 到 2 的项填 0。';
+}
+Object.assign(experiments.lti,{hint:"原始 h[n] = [1, −1, 0.5]，从 0 开始。拖动 n，看同色的数移到哪一列。",draw:slideConvolution});
+demos.lti=[
+ [{n:0},"先把 h 左右翻转。h[0] 对齐 x[0]，只有这一列有贡献。"],
+ [{n:1},"右移一格。h[0] 对准 x[1]，h[1] 对准 x[0]。"],
+ [{n:2},"右移两格。按 h[2]、h[1]、h[0] 读取，也就是 0.5、−1、1。"],
+ [{n:3},"再移一格。h[3] 超出范围，第一列乘积变成 0。"],
+ [{n:4},"现在只剩 x[2] 和 h[2] 相遇。最后一个输出是 3 × 0.5。"]
+];
+const sixSamples=[0,-1,2,0,-2,1];
+const sixLocations=["0","π/3","2π/3","π","4π/3","5π/3"];
+function sixGraph(g,s){
+ const ang=s.w*pi, [a,b]=ft(sixSamples,ang),f=x=>amplitude(sixSamples,x*pi);
+ const p=plot(g,[43,44,532,116],[0,2],[0,6.3],"横轴 ω  ·  幅度 |X(eʲω)| 与六个频点 |X₆[k]|",bins(6).map(k=>[k/3,sixLocations[k]]),[0,3,6]);
+ p.curve(f);bins(6).forEach(k=>p.stem(k/3,f(k/3),blue,4));
+ p.mark(s.w,f(s.w));
+ const k=Math.round(s.w*3),exact=Math.abs(s.w*3-k)<.0001;
+ ["下标 n","x[n]","第 n 项"].forEach((v,i)=>g.txt(v,15,210+34*i,muted,17));
+ sixSamples.forEach((v,i)=>{
+  const x=137+83*i;
+  g.txt(i,x,210,muted,17,'center');g.txt(num(v),x,244,ink,20,"center",600);
+  g.txt(complex(v*cos(i*ang),-v*sin(i*ang)),x,278,blue,Math.abs(v*sin(i*ang))<.001?19:12,'center',600);
+ });
+ g.txt("六项相加   X(eʲω) = "+complex(a,b),310,316,ink,21,"center",700);
+ return (exact?'第 '+(k%6)+' 个 DFT 频点。':'橙点位于两个 DFT 频点之间。')+'频谱值为 <b>'+complex(a,b)+'</b>，图中标出的高度是它的模 <b>'+num(f(s.w),3)+'</b>。';
+}
+experiments.dtft.controls.n=choose("样本与 DFT 点数",["4 样本 · 4 点","补零至 8 点","补零至 16 点","例题 · 6 点"]);
+experiments.dtft.draw=(g,s)=>s.n===3?sixGraph(g,s):drawSpectrum(g,{n:4*2**s.n,w:s.w});
+
+</script>
+<script>
+"use strict";
+{
+ const t=String.raw,find=id=>course.find(l=>l.id===id);
+ const first=find("wave"),ltiLesson=find("lti"),spec=find("dtft");
+ first.steps.unshift(
+  ["先听一段混合音","蓝波每秒振动 220 次，绿波每秒振动 660 次。绿波频率是蓝波的三倍，称为三次谐波。",t`x(t)=\sin(2\pi\cdot220t)+0.5\sin(2\pi\cdot660t)`,"把同一时刻的高度相加，就是混合音。频谱换了一种记录方式。在 220 Hz 标 1，在 660 Hz 标 0.5。这里画的是单边正弦幅度谱。"],
+  ["用已知频率去找成分","在实验里选「找出隐藏的频率」。将混合波和一条对照正弦逐点相乘，正的面积减去负的面积。两条波越同步，累积出的结果越大。",t`b_k=\frac{2}{T_0}\int_0^{T_0}x(t)\sin(2\pi k f_0t)\,dt`,t`本例 $f_0=220$ Hz，观察一整周期 $T_0=1/f_0$。同频同相的正弦相乘，平均值是 $1/2$，所以要乘 2。不同整数次谐波相乘，平均值为 0。选 $k=1,2,3$，分别得到 $1,0,0.5$。`],
+  ["频率相同，起点也会不同","把正弦提前四分之一周期就变成了余弦。它和原正弦相乘一整周期，正负刚好抵消。单用正弦会漏掉这个成分。",t`e^{-j\theta}=\cos\theta-j\sin\theta`,t`$j^2=-1$。把信号乘以左边这个数，就能同时和余弦、正弦对照。实部存余弦的结果，虚部存正弦结果的相反数。两者合在一起，既能求幅度，又能求相位。`]
+ );
+ first.steps[3][1]="在实验中切到「方波合成」。先把上限调到 1，只保留一个正弦，再调到 3，加入三次谐波。";
+ first.checkpoints=["时域与频域","正弦分解","傅里叶级数","欧拉公式","连续傅里叶变换","卷积与相关","时移与尺度"];
+ ltiLesson.terms.unshift(
+ ["输入、系统和输出",t`输入记作 $x[n]$，输出记作 $y[n]$。若输入只在 $n=0$ 时为 1，其余为 0，就称为单位脉冲 $\delta[n]$。此时的零状态输出叫冲激响应 $h[n]$。`],
+ ["求和下标",t`$n$ 指要算的输出时刻，$k$ 逐个遍历输入样本。$h[k]$ 和 $h[n]$ 是同一份数据，把括号里的数算出来再查值。`]
+ );
+ ltiLesson.steps.unshift(
+ ["一次输入留下三个数",t`假设系统最初静止。给它一个单位脉冲，测得 $h[0]=1,\ h[1]=-1,\ h[2]=0.5$，其余为零。这个实验的 $h$ 是已知条件。`,t`h[n]=\delta[n]-\delta[n-1]+0.5\delta[n-2]`,t`输入改成 2 倍的脉冲，输出也放大 2 倍。若这个输入晚一拍到，输出也晚一拍。这两条分别来自线性和时不变。`],
+ ["把三次输入分开算",t`把 $x=[1,2,3]$ 看成在 $0,1,2$ 时刻依次到来的三个脉冲。每个脉冲都会留下自己的三项响应。`,t`y[n]=1h[n]+2h[n-1]+3h[n-2]`,t`计算 $y[2]$。第一份响应已经走到 $h[2]$，第二份走到 $h[1]$，第三份才到 $h[0]$。合计 $1\times0.5+2\times(-1)+3\times1=1.5$。`],
+ ["解释图里的翻转",t`固定 $n$，从左向右依次把 $k=0,1,2$ 代入 $h[n-k]$。每往右移一列，读取的下标就减 1。`,t`\begin{array}{c|ccc}k&0&1&2\\\hline n=0&h[0]&h[-1]&h[-2]\\n=1&h[1]&h[0]&h[-1]\\n=2&h[2]&h[1]&h[0]\end{array}`,t`先看 $n=0$ 这一行，读的是 $h[-k]$。换到下一行，$h[0]$ 向右走了一个位置。这就是先翻转再移动。`]
+ );
+ spec.terms=[
+ ["样本与频率",t`$x[n]$ 是第 $n$ 个时刻的值。$\omega$ 是相邻两个样本之间走过的角度。$\omega=\pi$ 时，每走一个样本就转半圈。`],
+ ["一条曲线和几个点",t`$X(e^{j\omega})$ 是 DTFT，角度可以连续选。$X_N[k]$ 是 $N$ 点 DFT 的第 $k$ 格。图上画的是这些复数的模，所以高度永远不为负。`],
+ ["同一个字母的两种写法",t`题目若写 $X(k)$ 且在问 DFT，就把 $X(0)$ 读成第 0 格。若作者先声明 $X(\omega)=X(e^{j\omega})$，此时 $X(0)$ 是把 $\omega=0$ 代入。这里把 DFT 写为 $X_N[k]$，避免混用。`],
+ ["系统用的另一对符号",t`$h[n]$ 是系统对单位脉冲的响应，它的 DTFT 写作 $H(e^{j\omega})$，叫频率响应。变换方法与 $x[n]$ 到 $X(e^{j\omega})$ 完全相同。`],
+ ["复数与长度",t`$a+jb$ 对应横坐标 $a$、纵坐标 $b$。从原点到这个点的距离是幅度 $\sqrt{a^2+b^2}$，方向是相位。`],
+ spec.terms[2],spec.terms[3]];
+ spec.steps.unshift(
+ ["测量一个频率的成分",t`第一课用正弦和余弦找出声音成分。现在只在样本所在的位置做乘法，最后把乘积加起来。`,t`\begin{aligned}X(e^{j\omega})&=\sum_n x[n]\cos(\omega n)\\&\quad-j\sum_n x[n]\sin(\omega n)\end{aligned}`,t`上面两行分别在和余弦、正弦作比较。由欧拉公式，把两个对照波写在一起就是 $e^{-j\omega n}$。DTFT 的结果是复数，它的长度才是图上的高度。`],
+ ["用两个非零样本算出一点",t`图中 $x[0]=1,\ x[1]=2$，其余为 0。第一项乘 $e^{-j\omega\cdot0}=1$，第二项乘 $e^{-j\omega}$。`,t`X(e^{j\omega})=1+2e^{-j\omega}`,t`取 $\omega=\pi/2$，第二项变成 $-2j$，合起来是 $1-2j$。图上的高度为 $\sqrt{1^2+2^2}=\sqrt5$。蓝箭头向右 1 格，绿箭头向下 2 格。`],
+ ["从任意角度变成固定的格子",t`这四个样本不动，可以选 $\pi/4$，也可以选 $\pi/4+0.01$。频率稍微动一点，有限个正弦和余弦的和也连续地变。这就画出了 DTFT 曲线。`,t`\omega_k=\frac{2\pi k}{N},\qquad X_N[k]=X(e^{j\omega_k})`,t`DFT 只取一圈中等间隔的 $N$ 个角。4 点时每格 $\pi/2$，第 1 格取 $\pi/2$，刚才算出的 $1-2j$ 就是 $X_4[1]$。补零到 8 点后，同一个角落在第 2 格。`]
+ );
+ const i=spec.steps.findIndex(v=>v[0].includes("逆变换积分"));
+ spec.steps.splice(i+1,0,["把信号换成系统的响应",t`系统接到一个单位脉冲，测出的输出叫 $h[n]$。对这串数做 DTFT 得到 $H(e^{j\omega})$。题目给出 $H$ 要你求 $h$，就用同一个逆变换。`,t`h[0]=\frac1{2\pi}\int_{-\pi}^{\pi} H(e^{j\omega})\,d\omega`,t`把 $n=0$ 代入时，逆变换中的 $e^{j\omega n}$ 恒等于 1。若 $H$ 是高 1、左右边界为 $\pm\pi/4$ 的矩形，面积为 $\pi/2$，再除以 $2\pi$ 就得到 $h[0]=1/4$。`]);
+ spec.example={
+ q:t`已知 $x[0]$ 到 $x[5]$ 依次为 $(0,-1,2,0,-2,1)$，其余为零。完成下面三问。`,
+ work:[
+ t`先认下标。小写 $x[0]$ 是第一个时域样本。大写 $X_6[0]$ 是六点频谱的第 0 格，要用全部样本来算。`,
+ t`写出 $X(e^{j\omega})=\sum_{n=0}^5 x[n]e^{-j\omega n}$。代 $\omega=0$，每个乘数都是 1，所以 $X(e^{j0})=0-1+2+0-2+1=0$。`,
+ t`代 $\omega=\pi$，乘数 $e^{-j\pi n}=(-1)^n$ 依次为 $1,-1,1,-1,1,-1$。逐列乘后得到 $(0,1,2,0,-2,-1)$，相加得到 $X(e^{j\pi})=0$。`,
+ t`六点 DFT 按定义是 $X_6[k]=\sum_{n=0}^5 x[n]e^{-j(2\pi k/6)n}$。和第一行比较，只把 $\omega$ 换成了 $2\pi k/6$。`,
+ t`第 0 格代 $k=0$，得到 $2\pi\times0/6=0$。所以 $X_6[0]=X(e^{j0})=0$。`,
+ t`第 3 格代 $k=3$，得到 $2\pi\times3/6=\pi$。所以 $X_6[3]=X(e^{j\pi})=0$。两次都是求和式逐项相同，才可以沿用上面的数。`,
+ t`最后一问是整条谱的能量。帕塞瓦尔等式给出 $\int_{-\pi}^{\pi}|X(e^{j\omega})|^2\,d\omega=2\pi\sum_n|x[n]|^2$。`,
+ t`把样本分别平方再相加，得到 $0+1+4+0+4+1=10$。乘以 $2\pi$ 得到 $20\pi$。`],
+ answer:t`两个 DTFT 值都为 $0$，$X_6[0]=X_6[3]=0$，积分为 $20\pi$。`,
+ trap:t`两个频率的值碰巧相等。换成 $[1,2,0,0]$，第 0 格为 $1+2=3$，半圈处为 $1-2=-1$。图上的高度为 1，频谱值却是 $-1$。`
+ };
+ spec.quiz[1].q=t`给理想低通输入单位脉冲，输出记为 $h[n]$。它的 DTFT 是 $H(e^{j\omega})$。当 $|\omega|<\pi/3$ 时 $H=1$，其余为 0。求零时刻的响应 $h[0]$。`;
+ spec.quiz[1].why=t`把 $n=0$ 代入逆变换，指数变成 1。矩形宽为 $\pi/3-(-\pi/3)=2\pi/3$，高为 1。面积除以 $2\pi$，所以 $h[0]=(2\pi/3)/(2\pi)=1/3$。`;
+ spec.quiz[2].choices=[t`$X^*(e^{j\omega})$`,t`$X(e^{-j\omega})$`,t`$X^*(e^{-j\omega})$`];
+ spec.quiz[2].why=t`先反转角度，$X(e^{-j\omega})=\sum_nx[n]e^{j\omega n}$。再取共轭，得到 $\sum_nx^*[n]e^{-j\omega n}$，正好是对 $x^*[n]$ 做 DTFT。`;
+}
+function sixBridge(){
+ const t=String.raw;
+ return '<div class="bridge"><p>'+rich(t`① 求 DTFT 在 $\omega=0$ 和 $\pi$ 的值。<br>② 求六点 DFT 的第 0 格和第 3 格，原卷写作 $X(0),X(3)$，这里记作 $X_6[0],X_6[3]$。<br>③ 求 $\int_{-\pi}^{\pi}|X(e^{j\omega})|^2\,d\omega$。`).replaceAll("&lt;br&gt;","<br>")+'</p><div class="subhead">一圈分成 6 格 · 点格子看对应角度</div><div class="quickFreq">'+sixLocations.map((v,k)=>'<button data-k="'+k+'">'+k+' → '+v+'</button>').join('')+'</div><div id="sixread"></div></div>';
+}
+function lowpassBridge(){
+ return '<div class="bridge"><svg viewBox="0 0 400 136" role="img" aria-label="频响在负π除以3到π除以3之间为1，其余为零"><path d="M140 94V33H260V94Z" fill="#dce8ff"/><path d="M20 94H380 M200 11V102" stroke="#495974" fill="none"/><path d="M20 94H140V33H260V94H380" stroke="#154bd7" stroke-width="3" fill="none"/><g font-size="15" text-anchor="middle" fill="#16365a"><text x="46" y="23">H(eʲω)</text><text x="127" y="38">1</text><text x="20" y="118">−π</text><text x="140" y="118">−π/3</text><text x="200" y="118">0</text><text x="260" y="118">π/3</text><text x="380" y="118">π</text><text x="379" y="83">ω</text></g></svg><details><summary>看提示</summary><p>'+rich(String.raw`$h[n]=\frac1{2\pi}\int_{-\pi}^\pi H(e^{j\omega})e^{j\omega n}d\omega$。代入 $n=0$ 后只需求蓝色矩形的面积，再除以 $2\pi$。`)+'</p></details></div>';
+}
+
+</script>
+<script>
+"use strict";
+Object.assign(studyIntro,{
+ samples:"把每一拍的数记作 x[n]。图中三拍依次是 1、3、−2。看清哪一拍先出现，下一步算卷积时就能准确对齐两排数。",
+ alias:"一秒内波形重复的次数叫信号频率，一秒内记录的次数叫采样率。图中的橙点就是最后能拿到的数据。两条不同的波一旦穿过同一批点，单凭样本就分不出原来是哪一条。",
+ zroc:"DTFT 只在单位圆上看频谱。Z 变换还允许改变半径，但求和要能收敛。使求和绝对收敛的那片区域叫收敛域，缩写为 ROC。这里研究 $H(z)=z/(z-a)$。",
+ inverse:"正变换把每个样本放在一个不同的幂次上。读回样本时，找出它对应的系数即可。例如 $3z^{-1}$ 对应第 1 拍的 3。围线积分能在更复杂的式子里挑出同样的系数。",
+ dft:"沿用第一天的 $[1,2,0,0]$。DTFT 画出整条频谱，DFT 沿着它均匀取值。$k$ 是从 0 数起的格号，$N$ 是一圈里的总格数，每格间隔 $2\\pi/N$。",
+ symmetry:"把 $[1,2,0,0]$ 补零到 8 点。时域样本都是实数，所以频谱中两侧的值成对出现。图上两行分别画实部和虚部。",
+ circular:"把两个 $[1,1,1]$ 做线性卷积会得到 5 个数。用 DFT 相乘再反变换，输出只有 $N$ 个位置。装不下的部分会折回开头，与同一格原有的数相加。",
+ bins:"输入是 8 Hz 与 10 Hz 两个音的和，每秒采样 64 次。多记一段声音能获得新信息。给旧记录补零只能加密频谱上的取样点。",
+ fft:"FFT 是快速计算 DFT 的算法。对 $[1,2,0,0]$，先分别处理偶数位和奇数位，再一对一对合并。同一对输入算出一个和、一个差，图上交叉的连线就叫蝶形。",
+ response:"系统对单位脉冲的响应是 $h[n]$，它的频谱 $H(e^{j\\omega})$ 记录每个频率经过系统后会放大多少、相位改变多少。这里每一级都把当前值与前一拍取平均。",
+ linear:"输入里不同频率如果都延迟同样长的时间，它们之间的相对时间关系就能保留。把有限长响应的首尾系数配对，可以从对称性判断延迟和必为零的频率。",
+ fir:"FIR 滤波器把有限个样本分别乘以系数，再相加。每条乘法支路常叫一个抽头。窗函数决定从理想的无限长响应中保留哪些项，以及如何给它们加权。",
+ iir:"IIR 常借助过去的输出形成反馈，响应可以一直延续。设计时先选一个已知的模拟滤波器，再把它变成数字滤波器。图里比较两种方法怎样对应频率。",
+ butter:"巴特沃思低通的幅度随频率单调下降。题目给出必须保留的频率和必须压低的频率。两者越接近，曲线就要降得越快，通常需要更高的阶数。",
+ mapping:"低通保留低频，高通保留高频。带通只让中间一段通过，带阻则压低这一段。图里从同一个模拟低通出发，只改变频率的对应关系。",
+ noise:"给系统输入均值为零的白噪声。每一拍的输出是 $y[n]=x[n]+ax[n-1]$。相邻两次输出都含有 $x[n-1]$，因此原本互不相关的样本经过系统后会产生相关。",
+ quant:"从 $7/8$ 出发，每一步都把上一步的结果乘以系数。计算机能保存的小数位数有限，每一步的取整结果还会带入下一步。图中两条线分别保留和忽略这个误差。"
+});
+const bandExercise=()=>{
+ const body=document.createElement("div");
+ body.className="bandDemo";
+ body.innerHTML='<div class="tag"><i></i>自测 02　从 H 回到 h</div><h2>选择要还原的那一拍</h2><p>这道题给的是系统的频率响应。选一个下标，看看逆变换中哪一项随它变化。</p>'+lowpassBridge().split('<details>')[0]+'</div>'+
+ '<div class="quickFreq">'+[0,1,2].map(n=>'<button data-hn="'+n+'">n = '+n+'</button>').join("")+'</div><div class="whatH"></div>';
+ const show=n=>{
+  body.querySelectorAll("[data-hn]").forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.hn===n)));
+  const exp=['1','e^{j\\omega}','e^{j2\\omega}'][n];
+  body.querySelector(".whatH").innerHTML=eq('h['+n+']=\\frac{1}{2\\pi}\\int_{-\\pi/3}^{\\pi/3}'+exp+'\\,d\\omega')+'<p>'+rich(n===0?'取 $n=0$，指数因子变为 $e^0=1$。此时只需用蓝色矩形的面积除以 $2\\pi$。':'取 $n='+n+'$，指数因子会随频率改变，要先积分再代入上下限。回到第 0 拍，看公式怎样简化。')+'</p>';
+ };
+ body.querySelectorAll("[data-hn]").forEach(b=>b.onclick=()=>show(+b.dataset.hn));
+ show(0);return body;
+};
+function quizDiagram(enabled){
+ const host=$(".studio");
+ if(!host||host.dataset.lab!=="dtft")return;
+ if(enabled){
+   if(!host.querySelector(".bandDemo")){
+    host.switchSpectrum(null);
+    host.append(bandExercise());host.classList.add("hasBand");
+   }
+ }else{
+   host.querySelector(".bandDemo")?.remove();host.classList.remove("hasBand");
+ }
+}
+
+</script>
+<script>
+"use strict";
+const focusColor=(s)=>"\\textcolor{#1748df}{"+s+"}";
+const resultColor=(s)=>"\\textcolor{#007669}{"+s+"}";
+function formula1(id,s){
+ const t=String.raw;
+ const N=(x,d=3)=>String(+x.toFixed(d));
+ const two=(a,b)=>"\\begin{aligned}"+a+"\\\\"+b+"\\end{aligned}";
+ const blue=focusColor,green=resultColor;
+ if(id==="wave"){
+  if(s.mode===4)return [two(t`x(t)&=\sin(2\pi\cdot220t)+A\sin(2\pi\cdot660t)`,"A&="+blue(s.gain)+t`,\quad (A_1,A_3)=(1,`+green(s.gain)+")"),"时间 $t$ 相同的两项相加，得到混合波 $x(t)$。频谱上 220 Hz 和 660 Hz 的高度分别是 $1$ 和 $A$。"];
+  if(s.mode===5){
+   const freq=220*s.k;
+   return [two(t`b_k&=\frac{2}{T_0}\int_0^{T_0} x(t)\sin(2\pi k f_0 t)\,dt`,t`k&=`+blue(s.k)+t`,\quad kf_0=`+freq+t`\,\mathrm{Hz},\quad b_k=`+green(s.k===1?1:s.k===3?s.gain:0)),
+   "上排是 $x(t)$，中排是对照正弦。下排乘积在一个周期 $T_0=1/220$ 秒内的平均值乘 2，就是这个正弦的系数 $b_k$。"];
+  }
+  const parts=harmonicParts(s);
+  return [two(t`x_K(t)&=c_0+\sum_{k=1}^K A_k\cos(2\pi k f_0t+\varphi_k)`,"K&="+blue(s.k)+t`,\quad A_{`+s.k+"}"+t`\approx`+green(N(parts[s.k][0]))),
+  "下图第 $k$ 根谱线的高度是 $A_k$（第 0 根为平均值的绝对值）。上图用前 $K$ 次谐波加上平均值，近似还原原波形。"];
+ }
+ if(id==="samples"){
+  const pos=(s.flip?-1:1)+s.shift,op=s.flip?"-n":"n",b=s.flip?s.shift:-s.shift;
+  return [two(t`y[n]&=x[`+op+(b>0?'+'+b:b===0?'':String(b))+']', 'y['+blue(pos)+']&=x[1]='+green(3)),
+    "第一行的横坐标是原样本的下标，第二行是新下标 $n$。让方括号里的式子等于 1，就能找到原来高度为 3 的那一项。"];
+ }
+ if(id==="alias"){
+  const w=2*s.tone/s.fs,f=Math.abs(s.tone-Math.round(s.tone/s.fs)*s.fs);
+  return [two(t`\omega&=2\pi\frac{f}{f_s}=2\pi\frac{`+s.tone+"}{"+blue(s.fs)+"}"+t`\approx`+green(N(w)+t`\pi`),t`x[n]&=\cos(\omega n),\quad f_{\rm alias}=`+green(f)+t`\,\mathrm{Hz}`),
+    "每秒采 $f_s$ 次，第 $n$ 个点位于 $t=n/f_s$。横轴每走一个采样间隔，相位增加 $\\omega$。下图比较输入频率 $f$ 与折回后的频率。"];
+ }
+ if(id==="lti"){
+  const n=s.n,h=[1,-1,.5],x=[1,2,3],v=x.map((_,k)=>h[n-k]??0);
+  return [two(t`y[n]&=\sum_{k=0}^2 x[k]\,h[n-k]`, "y["+blue(n)+"]&="+v.map((a,i)=>String(i+1)+t`\cdot `+(a<0?"("+a+")":a)).join("+")+"="+green(v.reduce((r,a,j)=>r+a*x[j],0))),
+   "固定输出时刻 $n="+n+"$，依次令 $k=0,1,2$。每列查 $h["+n+"-k]$，再乘上对应的 $x[k]$。最后一行是各时刻的输出 $y[n]$。"];
+ }
+ if(id==="dtft"){
+  const six=s.n===3,n=six?6:4*2**s.n;
+  const [a,b]=ft(six?sixSamples:seq4,s.w*pi);
+  const k=s.w*n/2,m=Math.round(k),on=Math.abs(m-k)<.00001;
+  const w=s.w===0?'0':s.w===1?'\\pi':s.w===2?'2\\pi':six&&on?['0','\\pi/3','2\\pi/3','\\pi','4\\pi/3','5\\pi/3'][m]:N(s.w,4)+'\\pi';
+  const val=complex(a,b).replaceAll('−','-');
+  const first=six?t`X(e^{j\omega})&=\sum_{n=0}^5 x[n]e^{-j\omega n}`:t`X(e^{j\omega})&=1+2e^{-j\omega}`;
+  return [two(first,t`\omega&=`+blue(w)+t`,\quad `+(on?'X_{'+n+'}['+(m%n)+']':'X(e^{j\\omega})')+(Number.isInteger(2*s.w)?'=':'\\approx')+green(val)),
+    (on?"$k="+(m%n)+"$ 对应 $\\omega_k=2\\pi k/"+n+"$。":"$\\omega$ 落在两个 DFT 频点之间，DTFT 仍有值。")+(six?"下表末行是每一项 $x[n]e^{-j\\omega n}$。":"下图两支箭头分别表示 $1$ 和 $2e^{-j\\omega}$。")+"频谱纵坐标为 $|X|"+(Number.isInteger(Math.hypot(a,b))?'=':'\\approx')+""+N(Math.hypot(a,b))+"$。"];
+ }
+ if(id==="zroc"){
+  const ok=s.side?s.a>1:s.a<1;
+  return [two(t`H(z)&=\frac{z}{z-a}=\frac{z}{z-`+blue(s.a)+"}",t`\mathrm{ROC}&:\ |z|`+(s.side?'<':'>')+s.a+t`,\quad \{|z|=1\}`+(ok?'\\ \\subset ':'\\ \\not\\subset ')+t`\mathrm{ROC}`),
+   "横纵轴是 $z$ 的实部和虚部。叉号在极点 $a$，虚线是单位圆。"+(ok?"整个单位圆落在收敛域内，系统稳定。":"单位圆不在收敛域内，系统不稳定。")];
+ }
+ if(id==="inverse"){
+  const k=s.k,coef=[2,1,3,-1][k+1];
+  return [two(t`x[k]&=\frac1{2\pi j}\oint X(z)z^{k-1}\,dz`,"x["+blue(k)+t`]&=\operatorname{coef}_{z^{-1}}\!\left[X(z)z^{`+(k-1)+"}"+t`\right]=`+green(coef)),
+   "取第 $k$ 拍，先把各项乘 $z^{k-1}$。图中每列都更新指数。围线积分只保留 $z^{-1}$ 的系数，这个数就是 $x[k]$。"];
+ }
+}
+Object.assign(experiments.samples,{hint:"把原序列 x[1] = 3 移到新序列 y[n]，观察下标 n 如何变化。"});
+experiments.samples.controls.shift.label="向右移 d 格";
+experiments.alias.hint="固定 f = 20 Hz，调低采样率 fₛ。比较 f 和折回后的频率。";
+experiments.alias.controls.fs.label="采样率 fₛ";
+experiments.alias.controls.tone.label="输入频率 f";
+experiments.wave.controls.gain.label="660 Hz 的幅度 A";
+experiments.dtft.hint="沿横轴改变 ω，看 X 的实部、虚部和幅度怎样变化。再增加 DFT 点数 N。";
+experiments.dtft.controls.n.label="DFT 点数 N";
+experiments.dtft.controls.w.label="数字角频率 ω";
+experiments.zroc.hint="保持极点 a 不变，切换收敛域 ROC。检查单位圆 |z| = 1 是否在域内。";
+experiments.zroc.controls.side.label="收敛域 ROC";
+experiments.lti.hint="已知 x[n] = [1, 2, 3]，h[n] = [1, −1, 0.5]。两串数都从 n = 0 开始。";
+experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 z 的 k−1 次方后还剩几次幂。";
+
+</script>
+<script>
+"use strict";
+(() => {
+  const t=String.raw;
+  const settings={
+    dft:[{n:"变换点数 N",k:"频点下标 k"},"先选 N = 4、k = 1，再把 N 改为 8。看同一角频率对应的 k 变成几。"],
+    symmetry:[{k:"频点下标 k"},"拖动 k，比较第 k 格与配对的第 q 格。再试试 k = 4。"],
+    circular:[{n:"循环长度 N"},"把 N 从 5 减到 4，再减到 3。看上图的尾项加到下图哪一格。"],
+    bins:[{l:"实采点数 L",pad:"变换点数 N"},"先固定 L 增大 N，再多采样。比较频点间距和谱峰宽度。"],
+    fft:[{stage:"计算阶段 s"},"从 s = 0 逐级往右读。先把偶、奇两组各自做加减，再合并。"],
+    response:[{m:"串联级数 m",w:"角频率 ω"},"固定 ω = 0.75π，逐级增加 m。再拖动 ω，比较低频和高频的增益。"]
+  };
+  for(const [id,[labels,hint]] of Object.entries(settings)){
+    experiments[id].hint=hint;
+    for(const [key,label] of Object.entries(labels))experiments[id].controls[key].label=label;
+  }
+  const pair=(a,b)=>t`\begin{aligned}${a}\\ ${b}\end{aligned}`;
+  const at=w=>w===0?"0":w===1?t`\pi`:w+t`\pi`;
+  const z=(k,N)=>complex(...ft(seq4,k*tau/N)).replaceAll("−","-");
+  window.formula2=function(id,s){
+    const k=s.k;
+    if(id==="dft"){
+      const N=4*2**s.n,w=2*k/N,v=amplitude(seq4,w*pi);
+      return [pair(t`\omega_k&=\frac{2\pi k}{N}=\frac{2\pi\cdot ${k}}{${N}}=${at(w)}`,
+        t`X[${k}]&=1+2e^{-j\omega_k}${(4*k)%N?t`\approx`:"="}${z(k,N)}`),
+        t`$x=[1,2,0,0]$ 补零至 $${N}$ 点。横轴读 $\omega_k$，第 $${k}$ 格的高度是 $|X[${k}]|${Number.isInteger(+v.toFixed(9))?"=":t`\approx`}${num(v,3)}$。`];
+    }
+    if(id==="symmetry"){
+      const q=(8-k)%8;
+      return [pair(t`q&=(-k)\bmod 8=${q}`,
+        t`X[${q}]&=X^*[${k}]${k%2?t`\approx`:"="}${z(q,8)}`),
+        t`$[1,2]$ 补零到 $8$ 点，$X[${k}]${k%2?t`\approx`:"="}${z(k,8)}$。`+
+          (q===k?t`第 $${k}$ 格与自己配对，下图的虚部只能为 $0$。`:t`星号表示取共轭。两格在上图的实部相等，下图的虚部互为相反数。`)];
+    }
+    if(id==="circular"){
+      const N=s.n,a=[1,2,3,2,1];
+      return [pair(t`y_N[n]&=\sum_r y_{\rm lin}[n+rN]`,
+        t`y_{${N}}[0]&=y_{\rm lin}[0]+y_{\rm lin}[${N}]=1+${a[N]||0}=${1+(a[N]||0)}`),
+        t`上图是 $[1,1,1]$ 与自身的线性卷积 $y_{\rm lin}$。下图第 $n$ 格加上每隔 $N$ 格的值，$r$ 表示跨过的圈数。`+
+        (N===3?t`第 $4$ 格还会回到第 $1$ 格，得到 $2+1=3$。`:N===4?t`只有第 $4$ 格折回第 $0$ 格。`:t`上图只到第 $4$ 格，后面都按 $0$ 算。`)];
+    }
+    if(id==="bins"){
+      const L=16*2**s.l,N=L*[1,2,8][s.pad];
+      return [pair(t`\Delta f_{\rm grid}&=\frac{f_s}{N}=\frac{64}{${N}}=${64/N}\,\mathrm{Hz}`,
+        t`\Delta f_{\rm record}&=\frac{f_s}{L}=\frac{64}{${L}}=${64/L}\,\mathrm{Hz}`),
+        t`$f_s$ 是采样率。横轴相邻两点相距 $${64/N}\,\mathrm{Hz}$。矩形窗从峰心到第一零点相距 $${64/L}\,\mathrm{Hz}$，两侧零点相距 $${128/L}\,\mathrm{Hz}$。`];
+    }
+    if(id==="fft"){
+      if(s.stage===0)return [pair(t`(x[0],x[2])&=(1,0)`,t`(x[1],x[3])&=(2,0)`),
+        t`原始 $x=[1,2,0,0]$。左列上两行取偶下标，下两行取奇下标。这里只调整顺序。`];
+      if(s.stage===1)return [pair(t`E&=(1+0,1-0)=(1,1)`,t`O&=(2+0,2-0)=(2,2)`),
+        t`中列的 $E$ 是偶数组的两点 DFT，$O$ 是奇数组的两点 DFT。每组上行求和，下行求差。`];
+      return [pair(t`X[1]&=E[1]+W_4O[1]=1-2j`,t`X[3]&=E[1]-W_4O[1]=1+2j`),
+        t`$W_4=-j$，奇数组的 $2$ 先变成 $-2j$。另两行用 $W_4^0=1$，得 $X[0]=1+2=3$、$X[2]=1-2=-1$。`];
+    }
+    if(id==="response"){
+      const m=s.m,w=+s.w.toFixed(3),gain=filterValues(id,s)(w);
+      return [pair(t`|H(e^{j\omega})|&=\left|\cos\frac{\omega}{2}\right|^m`,
+        t`&=\left|\cos\frac{${at(w)}}2\right|^{${m}}${w===0||w===1?"=":t`\approx`}${num(gain*100,w===1||gain>=.0001?2:6)}\%`),
+        t`每级取相邻两点的平均，$H_1=(1+e^{-j\omega})/2$。横轴选 $\omega$，曲线高度是串联 $${m}$ 级后保留的振幅比例。`];
+    }
+  };
+})();
+
+</script>
+<script>
+"use strict";
+(() => {
+ const r=String.raw,fmt=(x,d=3)=>String(+x.toFixed(d));
+ const set=(id,hint,labels)=>{
+   const ex=experiments[id];ex.hint=hint;
+   Object.entries(labels).forEach(([k,label])=>ex.controls[k].label=label);
+ };
+ set("linear","切换 N 和对称性，看下图 0、π 两端的幅度哪一个变成零。",{even:"长度 N",odd:"h[n] 对称性"});
+ set("fir","拖动 ωc 移动截止点。增加 N，比较过渡带和下图的系数。",{m:"长度 N",fc:"截止频率 ωc",win:"窗函数 w[n]"});
+ set("iir","固定 ΩT，切换计算方法。对比同一个输入频率对应的 ω。",{method:"频率映射",om:"相位增量 ΩT"});
+ set("butter","把 ωs 拉近 0.5π，再提高衰减要求 As，观察阶数 N。",{stop:"阻带边缘 ωs",as:"最低衰减 As"});
+ set("mapping","拖动第一条边界，切换滤波器类型。看哪些频率被保留。",{kind:"滤波器类型",c:"边界 Ωc 或 Ω₁"});
+ set("noise","把 a 从正数调到负数，比较功率谱峰值的位置和相邻两拍的相关值。",{a:"延迟系数 a",v:"输入方差 σₓ²"});
+ set("quant","切换量化方式 Q，再增加小数位 b，看最后三拍能否归零。",{a:"反馈系数 a",bits:"小数位 b",round:"量化方式 Q"});
+ window.formula3=function(id,s){
+  if(id==="linear"){
+   const N=s.even?8:7,sign=s.odd?-1:1;
+   const h=[1,3,5,...(s.even?[6,6*sign]:[s.odd?0:6]),5*sign,3*sign,sign];
+   const dc=h.reduce((a,b)=>a+b,0),ny=h.reduce((a,b,i)=>a+(-1)**i*b,0);
+   return [r`\begin{aligned} H(1)&=\sum_{n=0}^{${N-1}}h[n]=${dc}\\H(-1)&=\sum_{n=0}^{${N-1}}(-1)^nh[n]=${ny}\end{aligned}`,
+    r`上图 $N=${N}$ 个系数满足 $h[n]=${s.odd?"-":""}h[${N-1}-n]$。下图左端 $\omega=0$ 直接相加，右端 $\omega=\pi$ 交替加减，再取绝对值。`];
+  }
+  if(id==="fir"){
+   const m=(s.m-1)/2,h=firValues(s),f=filterValues("fir",s);
+   return [r`\begin{aligned} h[n]&=\frac{w[n]h_d[n]}{\sum_k w[k]h_d[k]},\quad h[${m}]\approx ${fmt(h[m],4)}\\
+   20\log_{10}|H(e^{j${fmt(s.fc)}\pi})|&\approx ${fmt(db(f(s.fc)),2)}\,\mathrm{dB}\end{aligned}`,
+   r`下图是理想低通 $h_d[n]$ 乘${s.win?"矩形窗":"汉明窗"}后归一化的 $N=${s.m}$ 个系数。中心 $\alpha=${m}$。上图标出 $\omega_c=${fmt(s.fc)}\pi$ 处的增益。`];
+  }
+  if(id==="iir"){
+   const x=s.om,k=Math.floor((x+Math.PI)/(2*Math.PI)),w=s.method?x-2*Math.PI*k:2*Math.atan(x/2);
+   return [s.method?r`\begin{aligned}\omega&=\Omega T-2k\pi\\&=${fmt(x)}-2\times ${k}\pi\approx ${fmt(w/Math.PI)}\pi\end{aligned}`:
+    r`\begin{aligned}\omega&=2\arctan(\Omega T/2)\\&=2\arctan(${fmt(x)}/2)\approx ${fmt(w/Math.PI)}\pi\end{aligned}`,
+    r`横轴 $\Omega T$ 是模拟角频率乘采样周期，纵轴是 $\omega/\pi$。`+(s.method?r`减掉 $k=${k}$ 个整圈，让结果落在 $[-\pi,\pi)$。`:r`反正切将正频率压进 $[0,\pi)$。`)];
+  }
+  if(id==="butter"){
+   const t=Math.tan(Math.PI*s.stop/2),x=Math.log(10**(s.as/10)-1)/(2*Math.log(t));
+   return [r`\begin{aligned}r&=\tan(\omega_s/2)\approx ${fmt(t)}\\
+   N&=\left\lceil\frac{\log(10^{A_s/10}-1)}{2\log r}\right\rceil=\lceil ${fmt(x,4)}\rceil=${order(s)}\end{aligned}`,
+   r`截止固定在 $0.5\pi$，$r$ 是预畸变后的频率比。曲线在 $\omega_s=${fmt(s.stop)}\pi$ 处须低于或等于 $-A_s=-${s.as}\,\mathrm{dB}$。`];
+  }
+  if(id==="mapping"){
+   const a=s.c,b=a+3,t=s.kind,center=fmt(Math.sqrt(a*b));
+   if(t<2)return [r`\begin{aligned}p&=${t?r`\frac{\Omega_c}{s}=\frac{${a}}s`:r`\frac{s}{\Omega_c}=\frac{s}{${a}}`}\\|H(j${a})|&=1/\sqrt{2}\approx0.707\end{aligned}`,
+    r`横轴是模拟角频率 $\Omega$。取 $s=j\Omega$，把 $p$ 代进低通原型。$\Omega_c=${a}$ 处为半功率点，保留其${t?"右":"左"}侧。`];
+   return [r`\begin{aligned}p&=${t===2?r`\frac{s^2+\Omega_0^2}{Bs}=\frac{s^2+${a*b}}{3s}`:r`\frac{Bs}{s^2+\Omega_0^2}=\frac{3s}{s^2+${a*b}}`}\\
+   \Omega_0&=\sqrt{\Omega_1\Omega_2}=\sqrt{${a}\times ${b}}\approx ${center}\end{aligned}`,
+   r`带宽 $B=\Omega_2-\Omega_1=3\,\mathrm{rad/s}$。横轴 $\Omega$ 走到中心 $\Omega_0$ 时，${t===2?"带通的增益达到 $1$":"带阻的增益降到 $0$"}。`];
+  }
+  if(id==="noise"){
+   const a=s.a,v=s.v;
+   return [r`\begin{aligned}R_y[0]&=\sigma_x^2(1+a^2)=${fmt(v*(1+a*a),6)}\\
+   R_y[1]&=a\sigma_x^2=${fmt(a*v,6)}\end{aligned}`,
+   r`输入为零均值白噪声。$y[n]=x[n]+ax[n-1]$，下图横轴是错开的拍数。上图功率谱 $S_y(\omega)=R_y[0]+2R_y[1]\cos\omega$。`];
+  }
+  if(id==="quant"){
+   const a=s.a?-.5:.5,m=2**s.bits;
+   let y=7/8;
+   for(let n=1;n<=12;n++)y=Math.sign(a*y)*(s.round?Math.floor:Math.round)(Math.abs(a*y)*m)/m;
+   return [r`\begin{aligned}\Delta&=2^{-b}=2^{-${s.bits}}=\frac{1}{${m}}\\
+   y[n]&=Q(a\,y[n-1]),\quad y[12]=${y?(y<0?"-":"")+r`\frac{1}{${m}}`:"0"}\end{aligned}`,
+   r`横轴 $n$ 是拍数。从 $y[0]=7/8$ 开始，每拍先乘 $a=${a}$，再用 $Q$ ${s.round?"向零截断":"舍入到最近的格点"}。纵轴相邻可取值相差 $\Delta$。`];
+  }
+ };
+})();
+
+</script>
+<script>
+(() => {
+  "use strict";
+  const captions = {
+    dft: [
+      "N = 4，取第 1 格。ω = 2π × 1/4 = π/2，读出 1 − 2j。",
+      "补零到 8 点。第 2 格仍对准 π/2，X[2] 仍是 1 − 2j。",
+      "N = 16，格距缩到 π/8。走 4 格才到原来的 π/2。",
+      "N = 32，取第 8 格。取点更密，同一频率的值保持不变。"
+    ],
+    symmetry: [
+      "k = 0 对应直流。四个样本相加，X[0] = 3，虚部为零。",
+      "选 k = 1，配对下标是 8 − 1 = 7。上图等高，下图反号。",
+      "换到 k = 7。把 X[1] 的虚部变号，就能补出 X[7]。",
+      "k = 4 对应 π，8 − 4 仍为 4。自己和自己共轭，虚部只能为零。"
+    ],
+    circular: [
+      "两串各有 3 点。N = 3 + 3 − 1 = 5，刚好放下完整卷积。",
+      "缩到 N = 4。第 4 格折回第 0 格，得到 1 + 1 = 2。",
+      "缩到 N = 3。第 3、4 格分别加回第 0、1 格，得到 [3, 3, 3]。"
+    ],
+    bins: [
+      "实采 L = 16 点。格距 64/16 = 4 Hz，两个音只差 2 Hz。",
+      "补零到 N = 128，格距变成 0.5 Hz。L 没变，峰宽也没变。",
+      "实采 L 增至 64，主瓣宽 128/64 = 2 Hz。两个峰分开了。"
+    ],
+    fft: [
+      "先按下标分组。偶数组取 x[0]、x[2]，奇数组取 x[1]、x[3]。",
+      "第一级各做一次和与差。1 ± 0 得两个 1，2 ± 0 得两个 2。",
+      "第二级合并。奇组的 2 乘 −j，再加上偶组的 1，得到 X[1]。"
+    ],
+    response: [
+      "固定 ω = 0.75π。只过一级平均器，橙点高度约为 0.383。",
+      "串联 3 级，增益连乘 3 次。这个高音只剩原振幅的 5.6%。",
+      "串联 6 级，增益再平方。高音只剩 0.3%，试听低音还剩多少。"
+    ],
+    linear: [
+      "N = 7，系数对称。中心在第 3 格。π 处碰巧为零，换系数就可能改变。",
+      "改为 N = 8，中心移到 3.5。π 处交替加减，对称项恰好抵消。",
+      "改为 7 点反对称。中心系数为 0，直流和 π 处的配对项都抵消。",
+      "改为 8 点反对称。系数和为 0，π 处交替加减后却能保留信号。"
+    ],
+    fir: [
+      "矩形窗取 9 个系数，中心在第 4 格。看 0.45π 附近的下降段。",
+      "增到 41 个系数，中心移到第 20 格。同样的截止点，过渡带变窄。",
+      "保留 41 点，换汉明窗。两端系数减小，阻带小峰也跟着降低。"
+    ],
+    iir: [
+      "双线性变换取 ΩT = 2。ω = 2 arctan(1) = π/2。",
+      "增到 ΩT = 10，ω 约为 0.874π。曲线变平，高频被压缩。",
+      "改用冲激响应不变法。10 减去两圈 4π，折回到约 −0.817π。"
+    ],
+    butter: [
+      "阻带边缘取 0.75π，要求衰减 15 dB。阶数下限 1.94，取 2 阶。",
+      "移到 0.7π，留给曲线下降的空间变小。下限 2.54，取 3 阶。",
+      "移到 0.65π，衰减要求不变。下限 3.49，向上取 4 阶。",
+      "移到 0.6π。阶数下限 5.36，至少 6 阶才能压到橙点下方。"
+    ],
+    mapping: [
+      "低通用 Ω/2。Ω 从 0 增到 2，增益从 1 降到约 0.707。",
+      "高通改用 2/Ω。边界仍在 2，橙色通带换到右侧。",
+      "带通边界取 2 和 5。中心 Ω = √10，蓝线在这里达到 1。",
+      "换成带阻。中心仍为 √10，这里的增益降到 0，两侧通过。"
+    ],
+    noise: [
+      "取 a = 0，去掉延迟项。白噪声方差为 1，功率谱处处为 1。",
+      "改为 a = 0.5，直流处两项同向，功率谱升到 1.5² = 2.25。",
+      "改为 a = −0.5，π 处两项同向。峰值仍为 2.25，位置换到右端。"
+    ],
+    quant: [
+      "a = 0.5，留 3 位二进制小数。1/8 减半得 1/16，舍入回到 1/8。",
+      "改为 a = −0.5，每步都反号。舍入后在 1/8 和 −1/8 之间跳动。",
+      "改为向零截尾。幅值小于一个量化间隔 1/8 后，输出变成 0。"
+    ]
+  };
+  for (const [id, lines] of Object.entries(captions)) {
+    lines.forEach((line, i) => { demos[id][i][1] = line; });
+  }
+})();
+
+</script>
+<script>
+"use strict";
+const keys={
+ wave:[["t","时间。上图从左到右是一段时长，固定同一个 t 就能把两条波相加。"],["f_0, T_0","基频是 220 Hz。一个周期的时长是 1/220 秒。"],["k, k f_0","第 k 次谐波的频率为基频的 k 倍。取 k = 3 就是 660 Hz。"],["A_k,\\varphi_k","第 k 个余弦分量的幅度和相位。相位决定波形在周期的什么位置起步。"],["b_k","第 k 个正弦分量的系数。单测正弦不足以识别任意相位的波，还要测余弦。"],["c_0","一个周期内的平均值。纯正弦的平均值为零。"]],
+ samples:[["n","输出的样本编号。下图横轴表示 n。"],["x[n],y[n]","x 是原序列，y 是变换后的序列。方括号内是取值位置。"],["d","向右移动的格数。负值表示向左。"]],
+ alias:[["f","每秒振动的次数，单位 Hz。"],["f_s,T","每秒取样次数与两次取样之间的时间，互为倒数。"],["\\Omega,\\omega","前者是每秒增加的角度，后者是每个采样间隔增加的角度。两者相差一个采样周期的乘数。"],["f_{\\rm alias}","采样后，在零到半个采样率之间能产生同一串余弦样本的频率。"]],
+ lti:[["x[k]","第 k 拍的输入，图里第 0、1、2 拍分别是 1、2、3。"],["h[k]","只在第 0 拍输入一个 1，系统留下的原始响应。图里依次是 1、−1、0.5。"],["n,k","n 是想算的输出时刻。算某一拍时把 n 固定住，k 逐个走过输入样本。"],["h[n-k]","第 k 拍的输入到第 n 拍已经过去 n−k 拍，因此要查 h 的第 n−k 项。"],["y[n]","按列相乘，再把所有列加起来。底行列出算完的整串输出。"]],
+ dtft:[["x[n]","小写 x 是第 n 拍的时域样本。"],["\\omega","从一个样本到下一个样本，相位走过的弧度。频谱的横坐标，可连续选择。"],["e^{-j\\omega n}","对照波在第 n 拍的值。实部是余弦，虚部是正弦的相反数。"],["X(e^{j\\omega})","全部样本乘对照波再相加。得到一个复数，其长度就是谱图上的高度。"],["X_N[k]","从整条频谱均匀读取 N 个值中的第 k 个，从 0 编号。原卷的 X(0) 在本题指第 0 格。"],["h[n], H(e^{j\\omega})","h 是系统的冲激响应。把 h 按照同一个公式变换，得到大写 H，也就是系统的频率响应。"]],
+ zroc:[["z","复平面中的一个位置。离原点的距离是模，方向是角度。"],["a","让分母为零的极点。图中位于实轴。"],["\\mathrm{ROC}","让 Z 变换绝对收敛的所有 z。它决定原序列向哪边延伸。"],["|z|=1","单位圆。整圈都在系统函数的收敛域中，系统才稳定。"]],
+ inverse:[["X(z)","把样本作为系数写成的式子。每一列对应其中一项。"],["k","希望取回的样本下标。"],["z^{k-1}","乘上这个因子，原来负 k 次幂的那一项会变成负一次幂。"],["\\oint,\\operatorname{coef}","沿收敛域内的圆逆时针积分，除以 2πj 后，结果就是负一次幂的系数。"]],
+ dft:[["N","一圈均分成多少格。补零后 N 增大，原有四项不变。"],["k,\\omega_k","k 是格子的编号，角度等于格号乘每格宽度。"],["X_N[k]","第 k 格的复数频谱值。图中纵轴画它的模。"]],
+ symmetry:[["N,k","这里一圈有 8 个格子。k 是你选的那个频率下标。"],["q=(-k)_N","反向走 k 格对应的编号，例如第 1 格对应第 7 格。"],["X^*[k]","星号在右上角表示共轭。实部保持不变，虚部变号。"]],
+ circular:[["x[n],h[n]","两段输入都是连续的三个 1，从 0 开始。"],["N","输出一圈能放几个数。"],["y_{\\rm lin}[n],y_N[n]","线性卷积保持原有下标。循环卷积把相隔 N 的数叠加到同一位置。"]],
+ bins:[["f_s","每秒采 64 个样本。"],["L","实际录下来的样本数。它决定观察了多长时间。"],["N","补零后参与 DFT 的总点数。"],["\\Delta f","相邻两个 DFT 频点的间隔，不等于能分开的最小音高差。"]],
+ fft:[["E[k],O[k]","偶数位做一次短 DFT 得到 E，奇数位同理得到 O。"],["W_4^k","合并前给奇数组乘的旋转因子。k 取 0 和 1 时分别为 1、−j。"],["X[k], X[k+2]","同一对中间结果一加一减，同时得到两个输出。"]],
+ response:[["\\omega","输入正弦的数字角频率，图中横轴。"],["m","相邻两点取平均的操作重复多少次。"],["|H(e^{j\\omega})|","输出幅度与输入幅度的比值。纵轴为 0.5 就是该频率的振幅减半。"]],
+ linear:[["h[n],N","上图的每个值都是冲激响应的一个系数，N 是系数总数。"],["H(1),H(-1)","频率响应在零频和半圈处的值。下图两个端点显示它们的绝对值。"],["(N-1)/2","首尾两项的中点，也是非零频段上的群延时。"]],
+ fir:[["N","保留的系数个数。"],["\\omega_c","期望的截止频率，竖虚线对应的横坐标。"],["h_d[n],w[n]","理想响应与窗函数。逐项相乘后，再按系数和归一化得到下图的 h。"],["H(e^{j\\omega})","下图系数的 DTFT。上图把它的模换算成分贝。"]],
+ iir:[["\\Omega,T","模拟角频率与采样间隔。两者相乘是一个采样间隔内的相位变化。"],["\\omega","数字角频率。纵轴用 π 作单位，读到 0.5 就是 π/2。"]],
+ butter:[["\\omega_s,A_s","阻带从哪个角频率开始，以及从这里起至少压低多少分贝。"],["r","预畸变后的阻带与截止角频率之比。"],["N","达到指标的最低阶数。计算得到小数时向上取整。"]],
+ mapping:[["s,p","s 是目标模拟滤波器的复频率，p 是代回低通原型的位置。"],["\\Omega_1,\\Omega_2","频带的两个边界。横轴单位是弧度每秒。"],["B,\\Omega_0","带宽为两边界之差，中心角频率是两边界的几何平均。"]],
+ noise:[["a,\\sigma_x^2","前一拍的权重和输入白噪声的方差。"],["R_y[m]","输出与它错开 m 拍后的相关。零延迟时就是平均功率。"],["S_y(\\omega)","输出功率谱，是自相关序列的 DTFT。"]],
+ quant:[["a","上一次输出乘以这个数，得到量化前的值。"],["b,\\Delta","二进制小数位数和相邻两级的间隔。每多一位，间隔减半。"],["Q","每次乘法后，按所选规则把结果放到可表示的格点。"]]
+};
+function initReading(id,host){
+ const panel=document.createElement('div');
+ panel.className='liveFormula';
+ panel.innerHTML='<div class="liveMath"></div><div class="liveText"></div>';
+ host.querySelector('.labbody').before(panel);
+ const button=document.createElement('button');
+ button.className='seeKey';button.textContent='认符号';button.type='button';
+ button.onclick=()=>info("这张图里的符号",glossary({terms:keys[id].map(([sym,text])=>['$'+sym+'$',text])}));
+ host.querySelector('.labtop .tag').replaceWith(button);
+ let prev="";
+ return s=>{
+   const [formula,text]=[formula1,window.formula2,window.formula3][dayOf(id)](id,s);
+   if(prev===formula+text)return;
+   prev=formula+text;
+   panel.querySelector(".liveMath").innerHTML=math(formula,true);
+   panel.querySelector(".liveText").innerHTML=rich(text);
+ };
+}
+
+</script>
+<script>
 "use strict";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[<>&"']/g,x=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&#39;"}[x]));
@@ -2554,7 +5053,7 @@ const icons={
 function icon(name){return '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true">'+icons[name]+'</svg>'}
 const ids=[["wave","samples","alias","lti","dtft","zroc","inverse"],["dft","symmetry","circular","bins","fft","response"],["linear","fir","iir","butter","mapping","noise","quant"]];
 const titles={
- wave:"用手画出一个声音",samples:"序列的移位与反折",alias:"采样、混叠与重建",lti:"卷积与系统判定",dtft:"从四个样本画出 DTFT",zroc:"极点与收敛域 ROC",inverse:"逆 Z 变换与差分方程",
+ wave:"把混合音拆成两条波",samples:"序列的移位与反折",alias:"采样、混叠与重建",lti:"卷积与系统判定",dtft:"从样本到连续的频谱",zroc:"极点与收敛域 ROC",inverse:"逆 Z 变换与差分方程",
  dft:"在频谱上取点，手算 DFT",symmetry:"从一半频谱补出另一半",circular:"循环卷积与补零",bins:"分辨两个靠近的频率",fft:"看懂 FFT 蝶形图",response:"频率响应与系统结构",
  linear:"线性相位与四类 FIR",fir:"用窗函数设计 FIR",iir:"从模拟滤波器到 IIR",butter:"巴特沃思低通设计",mapping:"低通、高通、带通与带阻",noise:"白噪声、相关与功率谱",quant:"舍入误差与极限环"
 };
@@ -2580,7 +5079,7 @@ const main=$("#main");
 let memory={};let closeView=()=>{},noteTimer;
 const storeKey="zhipin.dsp3.v1";
 try{memory=JSON.parse(localStorage.getItem(storeKey))||{}}catch{}
-const state=Object.assign({done:{},answers:{},notes:{},wrong:{},part:{},day:0,last:"",exam:{}},memory);
+const state=Object.assign({historyQ:{},qdraft:{},done:{},answers:{},notes:{},wrong:{},part:{},day:0,last:"",exam:{}},memory);
 function save(){
   try{localStorage.setItem(storeKey,JSON.stringify(state))}
   catch{notifyUser("浏览器限制了保存。请在关闭页面前记下进度。")}
@@ -2588,7 +5087,7 @@ function save(){
 function notifyUser(s){$("#status").textContent=s;clearTimeout(noteTimer);noteTimer=setTimeout(()=>$("#status").textContent="",3000)}
 const doneCount=arr=>arr.filter(id=>state.done[id]).length;
 function header(route){
-  const current=["lesson","day",""].includes(route)?"home":route;
+  const current=route==="past"?"guide":["lesson","day",""].includes(route)?"home":route;
   const links=[["home","学习路线"],["guide","考点速查"],["exam","模拟卷"],["notes","错题本"]];
   $("#head").innerHTML='<div class="frame nav"><a href="#home" class="brand" aria-label="知频首页"><svg viewBox="0 0 52 36" width="46" aria-hidden="true">'+
     [0,6,12].map(d=>'<path stroke="currentColor" stroke-width="3.2" fill="none" d="M1 '+(d+12)+'C9 '+(d+12)+' 10 '+d+' 17 '+d+' S28 '+(24+d)+' 35 '+(24+d)+' S44 '+(d+12)+' 51 '+(d+12)+'"/>').join("")+
@@ -2668,7 +5167,9 @@ function lesson(id,tab){
   state.last=id;state.day=day;save();
   main.innerHTML='<div class="frame chapter"><div class="crumbs"><a href="#day/'+(day+1)+'">'+icon("back")+'第 '+(day+1)+' 天 · '+days[day]+'</a><span> / </span>第 '+(i+1)+' 课</div>'+
     '<div class="lesson-title"><h1>'+titles[id]+'</h1><div><button id="words">'+icon("book")+'术语</button><button id="write">'+icon("pencil")+'笔记</button></div></div>'+
+    (studyIntro[id]?'<div class="studyIntro">'+rich(studyIntro[id])+'</div>':'')+
     '<div class="desk"><section class="studio"></section><section class="workarea"><div class="tabs">'+["先动手","看推导","做例题","自测"].map((label,k)=>'<button data-tab="'+k+'">'+label+'</button>').join("")+'</div><div id="study"></div></section></div>'+
+    bankLesson(id)+
     '<div class="pager">'+(i?'<a href="'+lessonLink(orderIds[i-1])+'">'+icon("back")+'上一课</a>':'<a href="#home">'+icon("back")+'首页</a>')+
     '<a id="completion" href="'+(i===19?"#exam":lessonLink(orderIds[i+1]))+'">'+(i===19?"进入模拟卷":'下一课　'+titles[orderIds[i+1]])+icon("arrow")+'</a></div></div>';
   closeView=studio(id,$(".studio"));
@@ -2684,9 +5185,13 @@ function lesson(id,tab){
     if(location.hash!==link)history.replaceState(null,"",link);
     document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.tab===n)));
     const next=(label,k)=>'<button class="go" data-next="'+k+'">'+label+icon("arrow")+'</button>';
+    quizDiagram(false);
+    if(id==="dtft")$(".studio").switchSpectrum(n===2?0:null);
     if(n===0){
       const [task,result]=tasks[id];
-      box.innerHTML='<h2>'+task+'</h2><p>'+rich(result)+'</p><div id="trial"></div><div class="subhead">本课用语</div>'+glossary({...l,terms:l.terms.slice(0,2)})+next("看计算过程",1);
+      box.innerHTML='<h2>'+task+'</h2><p>'+rich(result)+'</p>'+(id==="wave"?'<button class="go" id="matchSound">试着检测两个频率 '+icon("play")+'</button>':id==="dtft"?'<div class="quickFreq">'+["0","π/4","π/2","π"].map((f,i)=>'<button data-frequency="'+[0,.25,.5,1][i]+'">'+f+'</button>').join("")+'</div>':"")+'<div id="trial"></div><div class="subhead">本课用语</div>'+glossary({...l,terms:l.terms.slice(0,2)})+next("看计算过程",1);
+      if(id==="wave")$("#matchSound").onclick=()=>{const el=$('[data-param=mode]');el.value=5;el.dispatchEvent(new Event("input",{bubbles:true}));$(".studio").scrollIntoView({block:"start"})};
+      if(id==="dtft")box.querySelectorAll("[data-frequency]").forEach(b=>b.onclick=()=>{const el=$('[data-param=w]');el.value=b.dataset.frequency;el.dispatchEvent(new Event("input",{bubbles:true}))});
       if(["wave","alias","dtft","dft","fir","response","butter"].includes(id))soundPuzzle(id,$("#trial"));
     }else if(n===1){
       const v=l.steps[step];
@@ -2696,9 +5201,16 @@ function lesson(id,tab){
         '<small class="refs">'+esc(l.refs)+'</small>';
     }else if(n===2){
       const e=l.example;
-      box.innerHTML='<div class="subhead">例题</div><p class="prompt">'+rich(e.q)+'</p><div id="unfold"></div><button id="showStep" class="go">提示第一步'+icon("down")+'</button>';
+      box.innerHTML='<div class="subhead">例题</div><p class="prompt">'+rich(e.q)+'</p>'+(id==='dtft'?sixBridge():'')+'<div id="unfold"></div><button id="showStep" class="go">提示第一步'+icon("down")+'</button>';
+      const syncSix=k=>{
+        $(".studio").switchSpectrum(k);
+        box.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));
+        $("#sixread").innerHTML=rich("$k="+k+"$，$\\omega_{"+k+"}=2\\pi\\times "+k+"/6$。本格对应的角度是 "+sixLocations[k]+"。");
+      };
+      if(id==="dtft"){box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>syncSix(+b.dataset.k));syncSix(0)}
       let idx=0;
       $("#showStep").onclick=()=>{
+        if(id==="dtft"&&[1,2,4,5].includes(idx))syncSix([1,4].includes(idx)?0:3);
         if(idx<e.work.length){
           $("#unfold").insertAdjacentHTML("beforeend",'<div class="solution-line"><span>'+fmt(idx+1)+'</span><p>'+rich(e.work[idx])+'</p></div>');
           idx++;
@@ -2726,8 +5238,10 @@ function quiz(id,box){
   let j=qs.findIndex((q,i)=>state.answers[key(i)]!==q.correct);
   if(j<0)j=0;
   function show(){
+    quizDiagram(id==='dtft'&&j===1);
     const q=qs[j],a=state.answers[key(j)],answered=Number.isInteger(a),correct=a===q.correct;
     box.innerHTML='<div class="stepnav">'+qs.map((_,k)=>'<button data-num="'+k+'" aria-pressed="'+(k===j)+'">'+(k+1)+'</button>').join("")+'</div><p class="prompt">'+rich(q.q)+'</p>'+
+      (id==="dtft"&&j===1?lowpassBridge().replace(/<svg[\s\S]*?<\/svg>/,""):"")+
       q.choices.map((c,i)=>'<button class="choice '+(answered?(i===q.correct?"right":i===a?"incorrect":""):"")+'" data-answer="'+i+'" '+(answered?"disabled":"")+'><span>'+String.fromCharCode(65+i)+'</span><div>'+rich(c)+'</div></button>').join("")+
       (answered?'<div class="feedback" role="status"><b>'+(correct?"答对了":"正确选项是 "+String.fromCharCode(65+q.correct))+'</b><p>'+rich(q.why)+'</p></div><div class="stepend"><button id="redo">'+icon("undo")+'再做一次</button><button class="go" id="forward">'+(j===qs.length-1?"查看结果":"下一题")+icon("arrow")+'</button></div>':"");
     box.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{
@@ -2742,6 +5256,7 @@ function quiz(id,box){
       $("#redo").onclick=()=>{delete state.answers[key(j)];state.done[id]=false;save();show()};
       $("#forward").onclick=()=>{
         if(j<qs.length-1){j++;show();return}
+        quizDiagram(false);
         const left=qs.filter((q,i)=>state.answers[key(i)]!==q.correct).length;
         box.innerHTML='<h2>本课答对 '+(qs.length-left)+' / '+qs.length+' 题</h2><p>'+(left?"再算一遍没做对的题。":"本课已完成，进度保存在当前浏览器。")+'</p>'+
           (left?'<button class="go" id="retry">重新练习'+icon("arrow")+'</button>':'<a class="primary" href="'+$("#completion").getAttribute("href")+'">继续'+icon("arrow")+'</a>');
@@ -2753,11 +5268,11 @@ function quiz(id,box){
   show();
 }
 const tasks={
-  wave:["给方波添一点高音","选方波，把上限降到 1，试听一次。再调到 9。高音一层层加回来，圆滑的波峰开始变方，声音也更亮。"],
+  wave:["把 660 Hz 单独拿出来听","两段音分别来自蓝波和绿波。再听混合音，底下两条谱线的高度就是各自的幅度。选「找出隐藏的频率」，把对照波从 220 Hz 调到 440 Hz，再调到 660 Hz。只有中间一次测得零。"],
   samples:["盯住最高的样本","橙点原来在 1。反折后它落在 −1，再右移两格就回到 1。变的是位置，高度仍为 3。"],
   alias:["让两条波穿过同一组点","20 Hz 的余弦，每秒只记 32 次。拿走点之间的线，12 Hz 的余弦也完全符合记录。这就是混叠。"],
-  lti:["算出第三个输出","令 n 等于 2。三列的乘积依次是 0.5、−2、3，加起来得 1.5。卷积把这套乘加重复到每个位置。"],
-  dtft:["从两支箭头读出幅度","第一个样本是 1，先向右走 1 格。第二个是 2，沿绿色箭头走 2 格。选 0.25π 时，绿箭头向下偏 45°。终点离原点约 2.798 格，上图就把橙点画在这个高度。"],
+  lti:["先固定输出时刻，再读三列","输入从第 0 拍开始，依次为 1、2、3。原始响应是 1、−1、0.5。算第 2 拍时，第 0 拍的输入已经过去两拍，所以要乘 $h[2]$。第 1 拍的输入乘 $h[1]$，刚到的输入乘 $h[0]$。"],
+  dtft:["先分清曲线和蓝点","样本为 $[1,2,0,0]$。选 $\\omega=\\pi/2$。第 0 拍贡献 1，第 1 拍贡献 $2e^{-j\\pi/2}=-2j$。两项相加得 $1-2j$，对应高度 $\\sqrt5$。再试 $\\pi/4$，这个角在两格之间，仍然能用同一公式计算。"],
   zroc:["同一个极点，两种结果","保留极点 0.6，只切换圆内和圆外。单位圆落在收敛域内时，冲激响应的绝对值总和有限，系统稳定。"],
   inverse:["从多项式里取出 3","把 k 调到 1。式子里只有 3 乘着 z 的负一次方，沿圆积分后只有这一项留下来。"],
   dft:["在曲线上再取四个点","从 4 点切到 8 点。原来的第 1 点变成第 2 点，数值仍为 1 − 2j。补零只是把取样间距减半。"],
@@ -2778,26 +5293,114 @@ const tasks={
 </script>
 <script>
 "use strict";
-function guide(section){
+const sourceLabel=(id)=>{
+ const [group,year,part,page]=sources[id];
+ return year==='class'?'课堂卷 · '+part+(group===24||group===25||group===29?'（'+page+'）':''):year+'–'+(+year+1)+' · '+part+' · p.'+page;
+};
+const groupLabel=g=>g<24?coverage[g][1]:originals[g-24][0];
+const groupLesson=g=>g<24?coverage[g][0]:originals[g-24][2];
+const isYear=key=>/^y20\d\d$/.test(key);
+const inGroup=(p,g)=>isYear(g)?sources[p.id][1]===g.slice(1):sources[p.id][0]===+g;
+const groupItems=g=>past.filter(q=>inGroup(q,g));
+function paperShelf(box,initial){
+ box.innerHTML='<p class="lede">7 套往年卷 · 152 条分章原题　/　课堂卷 · 7 道大题<br>点击考点开始做题。题目已按原卷重排，部分综合题按小问拆开，参考解答可单独展开。</p>'+
+ '<div class="filterbar">'+["按章节","七套都考过","课堂原题","按出现次数","按学年"].map((v,i)=>'<button data-filter="'+i+'">'+v+'</button>').join("")+'</div><div id="points"></div>';
+ function show(filter){
+  let groups=bins(24);
+  if(filter===1)groups=groups.filter(i=>coverage[i][2]===7);
+  if(filter===2)groups=bins(7,24);
+  if(filter===3)groups.sort((a,b)=>coverage[b][2]-coverage[a][2]);
+  if(filter===4)groups=bins(7,2009).reverse().map(y=>'y'+y);
+  box.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.filter===filter)));
+  $("#points").innerHTML=groups.map(g=>{
+   const items=groupItems(g),y=isYear(g),c=g>=24;
+   const done=items.filter(o=>state.historyQ[o.id]==='ok').length;
+   const count=y?'分章题册':c?originals[g-24][1]+' 分':coverage[g][2]+' / 7 套';
+   const first=y?'学年':c?'第 '+(g-23)+' 题':'第 '+items[0]?.id[0]+' 章';
+   const name=y?g.slice(1)+'–'+(+g.slice(1)+1)+' 学年原题':groupLabel(g);
+   return '<a class="frow bankrow" href="#past/'+g+'//'+filter+'"><span>'+first+'</span><b>'+esc(name)+'</b><small>'+count+'　'+(done?'已会 '+done+'/':'')+items.length+' 题</small>'+icon("arrow")+'</a>'
+  }).join("");
+ }
+ box.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{const f=+b.dataset.filter;history.replaceState(null,"","#guide/0/"+f);show(f)});
+ show(+initial>=0&&+initial<5?+initial:0);
+}
+function bankLesson(id){
+ const groups=bins(24).filter(i=>groupLesson(i)===id);
+ const included=past.filter(p=>sources[p.id][4]===id);
+ const links=groups.map(i=>'<a href="#past/'+i+'">'+esc(groupLabel(i))+' · '+groupItems(i).length+' 题 '+icon("arrow")+'</a>').concat(included.map(p=>'<a href="#past/'+sources[p.id][0]+'/'+p.id+'">'+sourceLabel(p.id)+' '+icon("arrow")+'</a>'));
+ if(!links.length)return "";
+ return '<div class="realLinks"><div class="subhead">做这节课的往年题</div>'+links.join("")+'</div>';
+}
+function answerGraphic(id){
+ const diagram={"T4-1":[3,0],"T5-1":[4,2],"T6-2":[5,1]}[id];
+ if(diagram)return examFigure(...diagram,true);
+ return [window.pastPlot123,window.pastPlot456,window.pastPlot78].map(fn=>fn?.(id)||"").join('');
+}
+function pastPage(key,id,origin){
+ const rows=groupItems(key);
+ if(!rows.length)return guide(0);
+ const year=isYear(key),classroom=+key>=24;
+ const filter=[0,1,2,3,4].includes(+origin)?+origin:year?4:classroom?2:0;
+ const title=year?key.slice(1)+'–'+(+key.slice(1)+1)+' 学年原题':groupLabel(+key);
+ const back='#guide/0/'+filter;
+ const line=v=>String(v).split("$").map((part,i)=>i%2?math(part):esc(part).replace(/\n/g,"<br>")).join("");
+ const root='#past/'+key+'/';
+ main.innerHTML='<div class="frame page pastpage"><div class="returnbar"><a href="'+back+'">'+icon("back")+(classroom?'课堂原题':'考点分布')+'</a><span>'+(year?'按分章题册顺序':classroom?'课堂卷　'+originals[key-24][1]+' 分':'七套往年卷　·　第 '+rows[0].id[0]+' 章')+'</span></div><h1>'+esc(title)+'</h1><nav class="qnav" aria-label="本组题目"></nav><article id="oneq"></article></div>';
+ const draw=(p)=>{
+  const i=rows.indexOf(p), s=sources[p.id],lesson=s[4]||groupLesson(s[0]);
+  const target=root+p.id+'/'+filter;
+  if(location.hash!==target)history.replaceState(null,'',target);
+  const fig=[window.pastPrompt123,window.pastPrompt456,window.pastPrompt78].map(fn=>fn?.(p.id)||'').join('');
+  const article=$("#oneq");
+  const head=()=>{
+   $(".qnav").innerHTML=rows.map((a,j)=>'<button data-goto="'+j+'" aria-pressed="'+(i===j)+'" data-marked="'+(state.historyQ[a.id]||'')+'">'+(classroom?'第 '+(j+1)+' 问':a.id)+(state.historyQ[a.id]==='ok'?icon('check'):state.historyQ[a.id]==='retry'?' · 重做':'')+'</button>').join("");
+   $(".qnav").querySelectorAll('button').forEach(b=>b.onclick=()=>draw(rows[+b.dataset.goto]));
+  };
+  head();
+  const nextGroup=classroom?(+key<30?+key+1:null):!year&&+key<23&&filter===0?+key+1:null;
+  const next=i+1<rows.length?'<button id="nextq" class="go">下一题 '+icon("arrow")+'</button>':'<a class="go" href="'+(nextGroup!==null?'#past/'+nextGroup:back)+'">'+(nextGroup===null?'本组结束，返回目录':classroom?'下一大题':'下一个考点')+icon("arrow")+'</a>';
+  article.innerHTML='<div class="returnbar"><b>'+esc(sourceLabel(p.id))+'</b><a href="'+lessonLink(lesson,p.id==="2-01"?2:1)+'">'+(p.id==="2-01"?"跟着六点图算一遍":titles[lesson])+icon("diag")+'</a></div><div class="questionText">'+line(p.q)+'</div>'+(fig?'<div class="bankfig">'+fig+'</div>':'')+
+   '<details class="scratch" '+(state.qdraft[p.id]?'open':'')+'><summary>写下我的解法</summary><textarea rows="3" maxlength="5000" aria-label="我的草稿" placeholder="草稿自动保存在本机">'+esc(state.qdraft[p.id]||'')+'</textarea></details>'+
+   '<div class="actionbar"><button class="primary" id="reveal" aria-controls="pastanswer" aria-expanded="false">显示答案 '+icon("down")+'</button><span>'+(i+1)+' / '+rows.length+'</span></div><section id="pastanswer" hidden></section>'+
+   '<div class="returnbar qend">'+(i?'<button id="prevq">'+icon("back")+'上一题</button>':'<a href="'+back+'">返回目录</a>')+next+'</div>';
+  article.querySelector('textarea').oninput=e=>{state.qdraft[p.id]=e.target.value;save()};
+  if($("#prevq"))$("#prevq").onclick=()=>draw(rows[i-1]);
+  if($("#nextq"))$("#nextq").onclick=()=>draw(rows[i+1]);
+  const solution=$("#pastanswer"),toggle=$("#reveal");
+  toggle.onclick=()=>{
+   const show=solution.hidden;
+   solution.hidden=!show;toggle.setAttribute('aria-expanded',show);
+   toggle.innerHTML=(show?"收起答案":"显示答案")+icon(show?"undo":"down");
+   if(!show){solution.replaceChildren();return}
+   const graph=answerGraphic(p.id);
+   solution.innerHTML='<h2>解题过程</h2>'+p.steps.map((v,k)=>'<div class="solution-line"><span>'+fmt(k+1)+'</span><p>'+line(v)+'</p></div>').join('')+
+    (graph?'<div class="bankfig">'+graph+'</div>':'')+'<div class="verdict"><b>参考答案</b><p>'+line(p.a)+'</p></div><div class="filterbar"><button data-eval="retry">加入错题本</button><button data-eval="ok">我会了</button></div>';
+   const buttons=solution.querySelectorAll('[data-eval]');
+   const mark=()=>buttons.forEach(b=>b.setAttribute("aria-pressed",String(state.historyQ[p.id]===b.dataset.eval)));
+   buttons.forEach(b=>b.onclick=()=>{const v=b.dataset.eval;state.historyQ[p.id]=state.historyQ[p.id]===v?'':v;save();mark();head()});
+   mark();
+   if(toggle.getBoundingClientRect().bottom>innerHeight*.66)toggle.scrollIntoView({block:'center'});
+  };
+  if(main.getBoundingClientRect().top<0)window.scrollTo(0,0);
+ };
+ draw(rows.find(o=>o.id===id)||rows[0]);
+}
+function pastMistakes(){
+ const missed=past.filter(o=>state.historyQ[o.id]==='retry');
+ if(!missed.length)return '';
+ return '<section class="realLinks"><h2>待重做的往年题 · '+missed.length+'</h2>'+missed.map(o=>'<a href="#past/'+sources[o.id][0]+'/'+o.id+'">'+esc(sourceLabel(o.id))+'　'+groupLabel(sources[o.id][0])+icon("arrow")+'</a>').join("")+'</section>';
+}
+
+</script>
+<script>
+"use strict";
+function guide(section,filter){
   const tabs=["考点分布","变换对照","公式与术语"];
   main.innerHTML='<div class="frame page"><h1>考点速查</h1><div class="subnav">'+tabs.map((t,i)=>'<button data-guide="'+i+'" aria-pressed="'+(i===section)+'">'+t+'</button>').join("")+'</div><div id="guideContent"></div></div>';
   main.querySelectorAll("[data-guide]").forEach(b=>b.onclick=()=>{location.hash="#guide/"+b.dataset.guide});
   const box=$("#guideContent");
   if(section===0){
-    box.innerHTML='<p class="lede">七套往年卷共 152 条题目，归为 24 组考点。右侧数字表示有几套卷出现过这个考点。课堂样卷另列，点击一行可回到对应课程。</p>'+
-      '<div class="filterbar">'+["全部","七套都考过","课堂样卷","按出现次数"].map((v,i)=>'<button data-filter="'+i+'">'+v+'</button>').join("")+'</div><div id="points"></div>';
-    function show(filter){
-      let rows=coverage.slice();
-      if(filter===1)rows=rows.filter(r=>r[2]===7);
-      if(filter===2){
-        rows=paper.map((v,i)=>[v.parts[0].id,"第 "+(i+1)+" 题　"+v.title,0]).map((r,i)=>[...r,i]);
-      }
-      if(filter===3)rows=rows.filter(r=>r[2]).sort((a,b)=>b[2]-a[2]);
-      box.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.filter===filter)));
-      $("#points").innerHTML=rows.map(([id,name,count,question])=>'<a class="frow" href="'+(question===undefined?lessonLink(id,1):"#exam/"+question)+'"><span>第 '+fmt(indexOf(id)+1)+' 课</span><b>'+esc(name)+'</b><small>'+(count?count+' / 7 套':"课堂样卷")+'</small>'+icon("diag")+'</a>').join("");
-    }
-    box.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>show(+b.dataset.filter));
-    show(0);
+    paperShelf(box,filter);
   }else if(section===1){
     box.innerHTML='<p class="lede">连续信号用 CTFT。离散样本用 DTFT 看整条曲线，用 DFT 取有限个点。要判断因果和稳定，再看 Z 变换的收敛域。</p>'+
       '<p>记 '+math("W_N=e^{-j2\\pi/N}")+'，下标 '+math("(k)_N")+' 表示对 N 取余。表中用 X(ω) 简写 DTFT。左右滑动可对照各列。</p>'+
@@ -2817,7 +5420,7 @@ function notes(){
   const mistakes=Object.keys(state.wrong);
   const saved=orderIds.filter(id=>state.notes[id]);
   main.innerHTML='<div class="frame page"><h1>错题本</h1><p class="lede">自测答错的题会留在这里，重做答对后移出。本页记录保存在这台设备的浏览器中。</p>'+
-    '<h2>再做一次 · '+mistakes.length+'</h2>'+
+    pastMistakes()+'<h2>再做一次 · '+mistakes.length+'</h2>'+
     (mistakes.length?mistakes.map(key=>{
       const [id,num]=key.split("-"),q=data[id].quiz[num];
       return '<article class="memo"><b>'+titles[id]+'</b><p>'+rich(q.q)+'</p><button class="go" data-retry="'+key+'">重新作答'+icon("arrow")+'</button></article>';
@@ -2833,10 +5436,11 @@ function route(){
   closeView();closeView=()=>{};
   if(audio){audio.close().catch(()=>{});audio=null}
   document.querySelectorAll("dialog[open]").forEach(d=>d.close());
-  const [kind,id,n]=location.hash.slice(1).split("/");
+  const [kind,id,n,orig]=location.hash.slice(1).split("/");
   header(kind);window.scrollTo(0,0);
   if(kind==="lesson"&&orderIds.includes(id))lesson(id,[0,1,2,3].includes(+n)?+n:0);
-  else if(kind==="guide")guide([0,1,2].includes(+id)?+id:0);
+  else if(kind==="guide")guide([0,1,2].includes(+id)?+id:0,n);
+  else if(kind==="past")pastPage(id,n,orig);
   else if(kind==="exam")examPage(id);
   else if(kind==="review")review([0,1,2].includes(+id)?+id:0);
   else if(kind==="notes")notes();
