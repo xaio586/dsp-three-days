@@ -560,7 +560,7 @@ footer a{color:var(--blue)}
 .studio.volume .read b{color:var(--orange)}
 .studio.volume .read{border-color:var(--orange)}
 .studio.volume .instruction{color:#354969}
-.studio.volume .instruction:empty{display:none}
+.studio .instruction:empty,.studio.hasBand>.labtop{display:none}
 .chip3{display:inline-flex;vertical-align:middle;align-items:center;gap:4px;font:600 13px/1.3 Consolas,monospace;color:var(--blue);margin-left:11px;letter-spacing:.04em}
 .chip3 svg{stroke:currentColor;fill:none;stroke-width:1.5;width:16px;height:16px}
 @media(min-width:761px) and (max-width:1150px){
@@ -632,7 +632,7 @@ footer a{color:var(--blue)}
   course.push({
     id:"wave", title:"把一个音拆成几条波", minutes:12, chapter:1,
     refs:"第一章课件 3–24、27–35 页",
-    goal:"画一条波，听它的声音。再把组成它的频率一根根加回来。",
+    goal:"一段声音可以拆成不同频率的正弦波。把这些波按原来的幅度和相位相加，就能还原这段声音。",
     terms:[
       ["幅度",t`一条正弦波从中线到波峰的高度。把 $2\sin(2\pi t)$ 的 2 改成 1，高度减半。`],
       ["频率",t`每秒重复的次数。$220\ \mathrm{Hz}$ 表示一秒重复 220 次。`],
@@ -641,7 +641,7 @@ footer a{color:var(--blue)}
       ["频谱","横轴记频率。幅度谱标出各分量的大小，相位谱记录各分量的起始角。"]
     ],
     steps:[
-      ["一个周期里，数一数波峰","选「方波」，先保留第一项。蓝线绕完一个周期，只出现一个波峰。把上限调到 3。",t`x_3(t)=\frac4\pi\left[\sin(2\pi f_0 t)+\frac{\sin(2\pi\cdot3f_0 t)}3\right]`,"第三项在相同时间里走了三圈。把两条波在同一时刻的高度相加，波顶开始变平。"],
+      ["用基波和三次谐波合成方波","只保留基波时，每个周期只有一个波峰。加入三次谐波后，波形开始接近方波。",t`x_3(t)=\frac4\pi\left[\sin(2\pi f_0 t)+\frac{\sin(2\pi\cdot3f_0 t)}3\right]`,"基波完成一个周期时，三次谐波刚好完成三个周期。它的幅度是基波的三分之一。两条波在同一时刻的高度相加，波顶就会变宽。"],
       ["把每个频率的份量记下来",t`取周期 $T_0$ 内的一段。用反方向的旋转抵掉指定频率，再求平均。剩下的数 $c_k$ 记录这个频率的大小和相位。`,t`c_k=\frac1{T_0}\int_0^{T_0}x(t)e^{-jk\Omega_0t}\,dt`,t`$\Omega_0=2\pi/T_0$。如果 $x(t)=e^{j3\Omega_0 t}$，选 $k=3$ 后被积函数恒等于 1，平均值为 1。选 $k=2$ 时绕一整圈，平均值为 0。`],
       ["正负频率成对出现",t`把两个方向相反的旋转相加。竖直分量抵消，水平方向留下余弦。这里的 $j$ 满足 $j^2=-1$。`,t`A\cos(\Omega_0t)=\frac A2 e^{j\Omega_0t}+\frac A2 e^{-j\Omega_0t}`,t`所以幅度为 2 的余弦，双边谱在 $\pm\Omega_0$ 各有一个系数 1。实验只画正频率，合并这一对的幅度。`],
       ["只发一次的脉冲",t`把宽度为 $T$、高度为 1 的矩形脉冲放在原点两侧。只在有信号的区间积分。频率 $\Omega$ 可以取任意实数。`,t`X(j\Omega)=\int_{-T/2}^{T/2} e^{-j\Omega t}dt=\frac{2\sin(\Omega T/2)}{\Omega}`,t`这就是连续时间傅里叶变换（CTFT）的一个例子。$\Omega=0$ 时直接算面积，结果是 $T$。第一个正零点在 $2\pi/T$。`],
@@ -2100,7 +2100,7 @@ function drawSpectrum(g,s){
   g.txt("= "+complex(a,b),283,253,ink,25,"left",650);
   g.txt("幅度 |X| = "+num(f(s.w),3),283,291,orange,18);
   const k=s.w*n/2;
-  return '|X(eʲω)| = <b>'+num(f(s.w),3)+'</b>。'+(Math.abs(k-Math.round(k))<.0001?'这个角度对应第 '+(Math.round(k)%n)+' 个 DFT 频点。':'它落在第 '+Math.floor(k)+' 和第 '+Math.ceil(k)+' 格之间。样本没变，这个位置也能算。');
+  return '|X(eʲω)| = <b>'+num(f(s.w),3)+'</b>。'+(Math.abs(k-Math.round(k))<.0001?'这个角度对应第 '+(Math.round(k)%n)+' 个 DFT 频点。':'');
 }
 function firValues(s){
   const m=(s.m-1)/2;
@@ -2130,12 +2130,12 @@ function stemPair(g,a,b,caption,label,highlight){
 }
 const experiments={
   wave:{
-    hint:"在上图画一笔。拉高谐波上限，再听合成的声音。",
+    hint:"可在上图手绘波形。谐波越多，合成的均方误差越小或不变。",
     controls:{mode:choose("原始波形",["方波","锯齿波","正弦波","自绘"]),k:slider("谐波上限",1,15,1,5)},
     sound:["试听合成音"], draw:oscLab
   },
   samples:{
-    hint:"先反折，再拖动位移。橙色样本始终等于 3。",
+    hint:"移位与反折改变样本下标，样本值不变。",
     controls:{flip:choose("方向",["原方向","左右反折"],1),shift:slider("向右移",-3,3,1,2," 格")},
     draw(g,s){
       const sign=s.flip?-1:1, a=[1,3,-2];
@@ -2147,7 +2147,7 @@ const experiments={
     }
   },
   alias:{
-    hint:"把采样率拖到 32 Hz。20 Hz 和 12 Hz 两条余弦会穿过同一组橙点。",
+    hint:"采样率为 32 Hz 时，20 Hz 和 12 Hz 的余弦产生相同样本。",
     controls:{fs:slider("每秒采几次",16,96,1,64," Hz"),tone:slider("输入频率",5,30,1,20," Hz")},
     sound:["听原音","听采样后"], draw(g,s){
       const f=Math.abs(s.tone-Math.round(s.tone/s.fs)*s.fs);
@@ -2157,11 +2157,11 @@ const experiments={
       const q=plot(g,[49,251,532,51],[0,50],[0,1.12],"频率 f（Hz）  ·  虚线为 fₛ/2",[0,10,20,30,40,50]);
       q.stem(s.tone,1);q.stem(f,.75,orange);
       g.line([[q.X(s.fs/2),245],[q.X(s.fs/2),304]],ink,1.7,[4,3]);
-      return '采样率的一半是 <b>'+num(s.fs/2)+' Hz</b>。'+(f!==s.tone?'橙点对应的低频是 <b>'+num(f)+' Hz</b>。':s.tone===s.fs/2?'恰好卡在边界，换相位可能丢失信号。':'低频还原结果与输入一致。')+' 试听将频率放大 20 倍。';
+      return '采样率的一半是 <b>'+num(s.fs/2)+' Hz</b>。'+(f!==s.tone?'折回后的频率是 <b>'+num(f)+' Hz</b>。':s.tone===s.fs/2?'恰好卡在边界，换相位可能丢失信号。':'低频还原结果与输入一致。')+' 试听将频率放大 20 倍。';
     }
   },
   lti:{
-    hint:"拖动 n，第二排跟着移动。每列先相乘，最后把乘积相加。",
+    hint:"卷积把每个 x[k] 乘对应的 h[n−k]，再将乘积相加。",
     controls:{n:slider("输出下标 n",0,4,1,2)},
     draw(g,s){
       const x=[1,2,3],h=[1,-1,.5],b=x.map((_,i)=>zeroOutside(h,s.n-i)),prod=x.map((v,i)=>v*b[i]);
@@ -2177,12 +2177,12 @@ const experiments={
     }
   },
   dtft:{
-    hint:"点「演示」，看绿箭头转一圈。橙点的高度跟着变，四个蓝点留在原地。",
+    hint:"DTFT 在任意角频率 ω 都可求值，DFT 每隔 2π/N 取一个值。",
     controls:{w:slider("计算位置 ω",0,2,.025,.25,"π"),n:choose("蓝点个数",["4 点","8 点","16 点"])},
     draw(g,s){return drawSpectrum(g,{n:4*2**s.n,w:s.w})}
   },
   zroc:{
-    hint:"试试把极点从 0.6 推到 1.2。虚线圆完全落进蓝色区域，系统才稳定。",
+    hint:"单位圆完全落入收敛域，系统才稳定。",
     controls:{a:slider("极点 a",.2,1.6,.05,.6),side:choose("收敛区域",["圆外","圆内"])},
     draw(g,s){
       const x=185,y=165,r=86,u=s.a*r;
@@ -2199,11 +2199,11 @@ const experiments={
       g.txt("蓝区   |z| "+(s.side?"<":">")+" "+num(s.a),369,172,blue,19);
       g.txt(s.side?"左边序列":"右边序列",369,229,ink,24,"left",650);
       const ok=s.side?s.a>1:s.a<1;
-      return '冲激响应'+(s.side?'从 −1 向左延伸，系统非因果。':'从 0 向右延伸，系统因果。')+(s.a===1?'极点在单位圆上。':'')+'判定为 <b>'+(ok?'稳定':'不稳定')+'</b>。';
+      return '冲激响应'+(s.side?'从 −1 向左延伸，系统非因果。':'从 0 向右延伸，系统因果。')+(s.a===1?'极点在单位圆上。':'')+'系统<b>'+(ok?'稳定':'不稳定')+'</b>。';
     }
   },
   inverse:{
-    hint:"挑一个下标 k。绕原点一圈，只有指数等于 −1 的那一项被保留。",
+    hint:"逆时针绕原点一圈，围线积分只保留指数为 −1 的那一项。",
     controls:{k:slider("要取的样本 k",-1,2,1,1)},
     draw(g,s){
       const a=[2,1,3,-1];
@@ -2220,7 +2220,7 @@ const experiments={
     }
   },
   dft:{
-    hint:"保持四个样本不变，只补零。橙点会变密，蓝色曲线完全重合。",
+    hint:"补零使 DFT 频点更密，DTFT 曲线保持不变。",
     controls:{n:choose("DFT 长度",["4 点","8 点","16 点","32 点"]),k:slider("所选频点 k",0,3,1,1)},
     draw(g,s){
       const n=4*2**s.n,q=plot(g,whole,[0,2],[0,3.5],"横轴 ω  ·  曲线 |X(eʲω)| 与取样值 |X[k]|",freqTicks,[0,1,2,3]);
@@ -2230,7 +2230,7 @@ const experiments={
     }
   },
   symmetry:{
-    hint:"点选频点。实序列的另一半频谱可以从已知一半直接写出。",
+    hint:"实序列的正、负频率互为共轭。",
     controls:{k:slider("下标 k",0,7,1,1)},
     draw(g,s){
       const data=bins(8).map(i=>ft([1,2,0,0],tau*i/8)),k=s.k,q=(8-k)%8;
@@ -2239,16 +2239,16 @@ const experiments={
     }
   },
   circular:{
-    hint:"从 5 点减到 4 点。最后一个 1 会折回第 0 格，和原来的 1 相加。",
+    hint:"四点循环卷积将第 4 格加回第 0 格。",
     controls:{n:slider("循环长度 N",3,7,1,4)},
     draw(g,s){
       const a=[1,2,3,2,1],b=list(s.n,i=>a.reduce((sum,v,j)=>sum+(j%s.n===i?v:0),0));
       stemPair(g,a,b,"线性卷积 yₗᵢₙ[n]  ·  横轴 n","循环卷积 yɴ[n]  ·  横轴 n",(i,k)=>k?i<5-s.n:i>=s.n);
-      return '完整长度为 3 + 3 − 1 = <b>5</b>。当前结果是 <b>['+b.join(", ")+']</b>。'+(s.n<5?'橙色标出发生折叠的位置。':'没有尾部折回。');
+      return '线性卷积长 3 + 3 − 1 = <b>5</b>。当前结果是 <b>['+b.join(", ")+']</b>。'+(s.n<5?'尾项折回到开头。':'没有尾部折回。');
     }
   },
   bins:{
-    hint:"先把补零倍数调高，再增加记录长度。留意 8 Hz 和 10 Hz 的两个峰。",
+    hint:"补零增加频点密度，延长实际记录改善分辨率。",
     controls:{l:choose("记录长度",["16 个样本","32 个样本","64 个样本"],0),pad:choose("补零后点数",["原长","原长 × 2","原长 × 8"],0)},
     draw(g,s){
       const L=16*2**s.l,N=L*[1,2,8][s.pad];
@@ -2260,7 +2260,7 @@ const experiments={
     }
   },
   fft:{
-    hint:"向右拖两格。先做两次两点变换，再乘旋转因子并合并。",
+    hint:"先算两组两点 DFT，再用旋转因子合并。",
     controls:{stage:slider("计算级数",0,2,1,0)},
     draw(g,s){
       const x=[77,305,542],y=[69,140,211,282],cols=[["x₀ = 1","x₂ = 0","x₁ = 2","x₃ = 0"],["1","1","2","2"],["3","1 − 2j","−1","1 + 2j"]];
@@ -2279,7 +2279,7 @@ const experiments={
     }
   },
   response:{
-    hint:"每一级都把相邻两点取平均。多接几级，再听高音变弱的程度。",
+    hint:"每一级都取相邻两点的平均，高频振幅逐级衰减。",
     controls:{m:slider("串联级数",1,6,1,1),w:slider("输入角频率",0,1,.05,.75,"π")},
     sound:["听输入","听输出"],
     draw(g,s){
@@ -2289,7 +2289,7 @@ const experiments={
     }
   },
   linear:{
-    hint:"切换长度和对称方式。橙色标出必定为零的端点。",
+    hint:"长度的奇偶性和系数对称性决定哪些端点必为零。",
     controls:{even:choose("抽头个数",["奇数 · 7","偶数 · 8"],1),odd:choose("配对方式",["对称","反对称"])},
     draw(g,s){
       const a=[1,3,5],h=a.concat(s.even?[6,s.odd?-6:6]:[s.odd?0:6],a.slice().reverse().map(v=>s.odd?-v:v));
@@ -2302,7 +2302,7 @@ const experiments={
     }
   },
   fir:{
-    hint:"先增加抽头数，看过渡带变窄。再切换窗函数，比较右侧的小波峰。",
+    hint:"窗长影响过渡带宽度，窗型影响阻带衰减。",
     controls:{m:slider("抽头数",7,63,2,17),fc:slider("截止频率",.15,.85,.05,.45,"π"),win:choose("截取方式",["汉明窗","矩形窗"])},
     sound:["听输入","听输出"],
     draw(g,s){
@@ -2311,11 +2311,11 @@ const experiments={
       p.curve(w=>db(f(w)));p.mark(s.fc,db(f(s.fc)));
       const q=plot(g,[48,221,536,80],[0,s.m-1],[-.25,1],"横轴 n  ·  窗函数处理后的系数 h[n]",[0,(s.m-1)/2,s.m-1]);
       h.forEach((v,i)=>q.stem(i,v,blue,2.7));
-      return '对称中心在第 <b>'+(s.m-1)/2+'</b> 格。0.75π 处的增益为 <b>'+num(db(f(.75)),1)+' dB</b>。试听比较 0.2π 和 0.75π。';
+      return '对称中心在第 <b>'+(s.m-1)/2+'</b> 格。0.75π 处的增益为 <b>'+num(db(f(.75)),1)+' dB</b>。试听频率为 0.2π 和 0.75π。';
     }
   },
   iir:{
-    hint:"切换方法。双线性变换把整个正频率轴压进 0 到 π，另一种方法会周期折回。",
+    hint:"双线性变换压缩频率，冲激响应不变法使频率周期折回。",
     controls:{method:choose("方法",["双线性变换","冲激响应不变"]),om:slider("模拟频率 ΩT",0,12,.1,2)},
     draw(g,s){
       const f=v=>s.method?(v+pi)%tau/pi-1:2*Math.atan(v/2)/pi;
@@ -2327,7 +2327,7 @@ const experiments={
     }
   },
   butter:{
-    hint:"把阻带边缘向左拉，观察最小阶数在哪一格增加。橙点是最低要求。",
+    hint:"固定截止频率后，阻带边缘越近，通常需要的阶数越高。",
     controls:{stop:slider("阻带边缘",.56,.9,.01,.75,"π"),as:slider("最少衰减",10,45,1,15," dB")},
     sound:["听输入","听输出"],
     draw(g,s){
@@ -2335,11 +2335,11 @@ const experiments={
       const p=plot(g,whole,[0,1],[-65,2],"横轴 ω · 增益（dB） · 限制点 (ωₛ, −Aₛ)",freqTicks.slice(0,3),[0,-15,-30,-45,-60]);
       p.curve(w=>db(f(w)));p.mark(.5,-3.0103,blue);
       g.line([[p.X(s.stop),p.Y(-s.as)],[p.X(1),p.Y(-s.as)]],orange,2,[4,4]);p.mark(s.stop,-s.as);
-      return '向上取整得到 <b>'+n+' 阶</b>。阻带边缘实际衰减 <b>'+num(-db(f(s.stop)),2)+' dB</b>。试听比较 0.2π 和 0.75π。';
+      return '向上取整得到 <b>'+n+' 阶</b>。阻带边缘实际衰减 <b>'+num(-db(f(s.stop)),2)+' dB</b>。试听频率为 0.2π 和 0.75π。';
     }
   },
   mapping:{
-    hint:"依次切换四种目标。橙色横线标出保留的频率范围。",
+    hint:"低通原型经频带变换可以实现高通、带通和带阻。",
     controls:{kind:choose("目标",["低通","高通","带通","带阻"],2),c:slider("第一条边界",1,4,.5,2)},
     draw(g,s){
       const a=s.c,b=a+3;
@@ -2352,7 +2352,7 @@ const experiments={
     }
   },
   noise:{
-    hint:"把系数从正数拖到负数。功率谱最高点从 0 移到 π，相邻两点的相关也变号。",
+    hint:"系数由正变负时，功率谱峰值从 0 移到 π，相邻两点的相关也变号。",
     controls:{a:slider("延迟项系数 a",-1,1,.05,.5),v:slider("白噪声方差",.25,2,.25,1)},
     draw(g,s){
       const v=s.v,a=s.a,r=v*(1+a*a),f=w=>r+2*v*a*cos(w*pi);
@@ -2363,7 +2363,7 @@ const experiments={
     }
   },
   quant:{
-    hint:"从 7/8 开始，每一步都乘 0.5。打开舍入，看曲线停在哪一级。",
+    hint:"从 7/8 开始，逐次乘以反馈系数并量化。舍入可能导致极限环。",
     controls:{a:choose("反馈",["0.5","−0.5"]),bits:slider("小数位数",3,8,1,3),round:choose("计算方式",["每步舍入","直接截向零"])},
     draw(g,s){
       const a=s.a?-.5:.5,m=2**s.bits,actual=[.875],ideal=bins(13).map(i=>.875*a**i);
@@ -2381,22 +2381,22 @@ const experiments={
 // Each row contains one visible change and the observation that goes with it.
 const demos={
  wave:[[{mode:0,k:1},"只保留基音，每个周期出现一个波峰。"],[{k:3},"加入第三次谐波。波顶变宽，中间凹下去一点。"],[{k:5},"第五次谐波再补上中间的凹陷。"],[{k:15},"曲线贴近方波，跳变旁边还留着小尖峰。"]],
- samples:[[{flip:0,shift:0},"先认准下标 1 处的橙点。"],[{flip:1},"左右反折，橙点现在在 −1。"],[{shift:2},"右移两格，−1 加上 2 回到 1。"]],
+ samples:[[{flip:0,shift:0},"变换前 x[1] = 3。"],[{flip:1},"反折后 y[−1] = x[1] = 3。"],[{shift:2},"右移两拍，下标变成 −1 + 2 = 1，样本值仍为 3。"]],
  alias:[[{fs:64,tone:20},"每秒取 64 点。采样率的一半是 32 Hz，足够保留 20 Hz。"],[{fs:40},"恰好每周期两个样本。这里采的是余弦的波峰和波谷。"],[{fs:32},"再少取 8 点。20 Hz 和 12 Hz 的两条曲线都穿过这些点。"],[{fs:25},"采样率继续降到 25 Hz，折回的位置是 25 − 20 = 5 Hz。"]],
- lti:bins(5).map(n=>[{n},"输出 n = "+n+"。第二行取 h[" + n + "−k]，从左到右读出三个乘积。"]),
- dtft:[[{w:0,n:0},"第一支箭头长 1，第二支长 2。方向相同时，总长为 3。"],[{w:.5},"第二支顺时针转过四分之一圈，终点是 1 − 2j。"],[{w:1},"两支箭头反向，终点是 −1，长度为 1。"],[{w:2},"转满一圈，橙点回到原来的高度。"],[{w:.25,n:1},"取 8 点时，原来两点正中间的位置也被选中了。"]],
- zroc:[[{a:.6,side:0},"圆外有颜色。单位圆完整落在蓝区内，系统稳定。"],[{a:1.2},"把极点移到 1.2。单位圆离开蓝区，稳定性改变。"],[{side:1},"保持极点位置，收敛域改到圆内。系统重新稳定，但需要未来输入。"]],
+ lti:bins(5).map(n=>[{n},"输出 n = "+n+"。三个乘积都用 h[" + n + "−k]。"]),
+ dtft:[[{w:0,n:0},"ω = 0 时两项同相，频谱值为 1 + 2 = 3。"],[{w:.5},"ω = π/2 时，第二项顺时针转过 π/2，频谱值为 1 − 2j。"],[{w:1},"ω = π 时两项反相，频谱值为 1 − 2 = −1，幅度为 1。"],[{w:2},"ω = 2π 和 ω = 0 的频谱值相同，都是 3。"],[{w:.25,n:1},"8 点 DFT 在 k = 1 处取 ω = π/4，这个频率在 4 点 DFT 中没有取到。"]],
+ zroc:[[{a:.6,side:0},"收敛域 |z| > 0.6 包含单位圆，系统稳定。"],[{a:1.2},"收敛域 |z| > 1.2 不含单位圆，系统不稳定。"],[{side:1},"收敛域 |z| < 1.2 包含单位圆，系统稳定，但不因果。"]],
  inverse:bins(4,-1).map(k=>[{k},"这次提取 x["+k+"]。只保留乘完以后指数为 −1 的那列。"]),
  dft:bins(4).map(n=>[{n,k:2**n},"取 "+(4*2**n)+" 点。深色标记仍在 π/2，编号变成 "+2**n+"。"]),
- symmetry:[0,1,7,4].map(k=>[{k},k%4?"橙色两点的实部相同，虚部相反。":"这里和自身配对，虚部为 0。"]),
+ symmetry:[0,1,7,4].map(k=>[{k},k%4?"配对频点的实部相同，虚部反号。":"该频点与自身共轭，虚部为 0。"]),
  circular:[[{n:5},"五格刚好装下完整结果。"],[{n:4},"末尾的 1 折回第 0 格。"],[{n:3},"再少一格。下标 3、4 分别落到 0、1。"]],
- bins:[[{l:0,pad:0},"16 个样本，频点间隔是 4 Hz。"],[{pad:2},"只补零，橙点变密，蓝色曲线没变。"],[{l:2},"采到 64 个真实样本，8 和 10 Hz 的峰分开了。"]],
+ bins:[[{l:0,pad:0},"16 个样本，频点间隔是 4 Hz。"],[{pad:2},"补零到 128 点后，频点间隔缩为 0.5 Hz，主瓣宽度不变。"],[{l:2},"采到 64 个真实样本，8 和 10 Hz 的峰分开了。"]],
  fft:[[{stage:0},"按 0、2、1、3 的顺序放好四个输入。"],[{stage:1},"上下两组分别做一次加减。"],[{stage:2},"奇数支路第二项乘 −j，再与偶数支路相加、相减。"]],
- response:[1,3,6].map(m=>[{m,w:.75},"连续取 "+m+" 次平均。看 0.75π 处的橙点离横轴还有多远。"]),
+ response:[1,3,6].map(m=>[{m,w:.75},"连续取 "+m+" 次平均。振幅增益为 "+num(Math.cos(.375*pi)**m,4)+"。"]),
  linear:[0,1,2,3].map(i=>[{even:i%2,odd:i>>1},["奇数长度，对称。两端都可能有非零响应。","偶数长度，对称。π 处必须为零。","奇数长度，反对称。两端都是零。","偶数长度，反对称。直流处必须为零。"][i]]),
  fir:[[{m:9,win:1,fc:.45},"矩形窗只取 9 个系数，过渡很宽。"],[{m:41},"增加到 41 个系数。截止附近的变化更陡。"],[{win:0},"切到汉明窗，阻带波峰更低，代价是过渡带变宽。"]],
  iir:[[{method:0,om:2},"从 ΩT = 2 开始，得到 π/2。"],[{om:10},"模拟频率越高，数字频率越靠近 π。"],[{method:1},"换冲激响应不变法，频率每隔 2π 就会重复。"]],
- butter:[.75,.7,.65,.6].map(stop=>[{stop,as:15},"阻带边缘移到 "+stop+"π。蓝线必须从橙点或它的下方经过。"]),
+ butter:[.75,.7,.65,.6].map(stop=>[{stop,as:15},"阻带边缘移到 "+stop+"π。阻带内的衰减必须达到 15 dB。"]),
  mapping:[0,1,2,3].map(kind=>[{kind,c:2},["低通保留靠近 0 的频率。","高通保留大于 2 的频率。","带通保留 2 到 5 之间的频率。","带阻保留两侧的频率。"][kind]]),
  noise:[0,.5,-.5].map(a=>[{a,v:1},a===0?"先把延迟项关掉。功率谱是平的。":a>0?"相邻样本正相关，低频更强。":"相邻样本负相关，靠近 π 的成分更强。"]),
  quant:[[{a:0,bits:3,round:0},"反复减半，舍入结果最终停在 1/8。"],[{a:1},"换成负反馈系数，结果在正负 1/8 之间跳动。"],[{round:1},"向零截尾，这次输出最终回到 0。"]]
@@ -2404,7 +2404,6 @@ const demos={
 function filmstrip(host,id,st,update){
   let seq=demos[id];
   const button=document.createElement("button"),caption=host.querySelector(".instruction");
-  const initial=()=>host.classList.contains("volume")?"":experiments[id].hint;
   const tools=host.querySelector(".tools");
   tools.prepend(button);button.className="watch";
   const narrow=()=>host.classList.contains("expanded")&&innerHeight<=540&&innerWidth>innerHeight;
@@ -2413,7 +2412,7 @@ function filmstrip(host,id,st,update){
     button.innerHTML=icon(playing?"pause":"play")+label;
   }
   function stop(){
-    cancelAnimationFrame(token);active=false;playing=false;index=0;caption.textContent=initial();render("演示");
+    cancelAnimationFrame(token);active=false;playing=false;index=0;caption.textContent="";render("演示");
   }
   function playFrame(){
     const [params,captionFrame]=seq[index];
@@ -2444,7 +2443,7 @@ function filmstrip(host,id,st,update){
   button.onclick=()=>{
     if(playing){playing=false;cancelAnimationFrame(token);render("继续");return}
     if(id==="dtft"&&!playing&&index===0){
-      seq=st.n===3?bins(6).map(k=>[{n:3,w:k/3},"第 "+k+" 格代 ω = "+sixLocations[k]+"。下表六项相加得到 X₆["+k+"]。"]):demos[id];
+      seq=st.n===3?bins(6).map(k=>[{n:3,w:k/3},"ω = "+sixLocations[k]+"，X₆["+k+"] = "+complex(...ft(sixSamples,tau*k/6))+"。"]):demos[id];
     }
     active=true;playing=true;render("暂停");playFrame();
   };
@@ -2464,7 +2463,7 @@ function filmstrip(host,id,st,update){
 function soundPuzzle(id,el){
   const shape=id==="wave",alias=id==="alias",split=["dtft","dft"].includes(id);
   let actual=Math.random()<.5?0:1;
-  const prompt=shape?"听音辨波形":alias?"20 Hz 按 32 Hz 采样后的音高":split?"听辨频谱里有几个正频率":"找出经过低通滤波的声音";
+  const prompt=shape?"听音辨波形":alias?"20 Hz 信号按 32 Hz 采样后的频率":split?"听辨纯音的个数":"找出经过低通滤波的那一段";
   const choices=shape?["正弦波","方波近似"]:alias?["12 Hz","20 Hz"]:split?["一个","两个"]:["先响的","后响的"];
   el.className="blind";
   el.innerHTML='<b>'+prompt+'</b><div class="answers"><button id="listen">'+icon("sound")+'听一听</button>'+choices.map((v,i)=>'<button data-guess="'+i+'">'+v+'</button>').join("")+'</div><small role="status"></small>';
@@ -2481,26 +2480,26 @@ function soundPuzzle(id,el){
     play.innerHTML=icon("sound")+"重听";
     if(shape){
       tones(actual?[1,3,5,7,9,11,13,15].map(i=>[i*220,1/i,-pi/2]):[[220,1]]);
-      tip.textContent="基频相同，留意音色有多亮。";
+      tip.textContent="两种波形的基频都是 220 Hz。";
     }else if(split){
       tones(actual?[[330,.7],[525,.7]]:[[330,1]]);
-      tip.textContent="本轮有一个或两个纯音。";
+      tip.textContent="每个纯音对应一个正频率分量。";
     }else if(alias){
       tones([[240,1]]);
-      tip.textContent="为方便听见，声音已升高到原频率的 20 倍。";
+      tip.textContent="试听频率是采样后频率的 20 倍。";
     }else{
       const playPart=i=>tones([[220,.85],[880,i===actual?.03:.72]],.92);
       playPart(0);
       const first=audio;
       setTimeout(()=>{if(el.isConnected&&audio===first)playPart(1)},1150);
-      tip.textContent="两段各一秒。留意哪一段的高音变轻了。";
+      tip.textContent="低通滤波会削弱高音。";
     }
   };
   for(const b of el.querySelectorAll("[data-guess]"))b.onclick=()=>{
-    if(!heard){tip.textContent="先点「听一听」，再选。";return}
+    if(!heard){tip.textContent="请先试听。";return}
     if(success)return;
     if(+b.dataset.guess!==actual){
-      tip.textContent=shape?"再听一遍。正弦波只有一个频率，另一种带有更高的泛音。":alias?"先算 32 − 20，试着把结果放回图里。":split?"再听一次，留意有没有另一个更高的音。":"低通让高音变弱，再比较两段的亮度。";return;
+      tip.textContent=shape?"正弦波只有基频，方波还有更高的奇次谐波。":alias?"20 Hz 超过采样率的一半，折回后是 32 − 20 Hz。":split?"留意有没有另一个更高的音。":"两段的低音一样强，高音较弱的一段经过了低通滤波。";return;
     }
     success=true;b.classList.add("correct");
     tip.textContent=shape?(actual?"对。这里把八个奇次谐波叠在了一起。":"对。你听到的是单独的 220 Hz。"):alias?"对。折回到 12 Hz，试听时放大到 240 Hz。":split?(actual?"对。330 Hz 和 525 Hz 同时发声。":"对。只有 330 Hz。"):"对。220 Hz 保留了，880 Hz 的幅度从 0.72 降到了 0.03。";
@@ -2527,7 +2526,7 @@ function studio(id,host){
     return '<label><span>'+item.label+(item.options?'':' <output></output>')+'</span>'+tag+'</label>';
   }
   host.innerHTML='<div class="labtop"><div class="tag"><i></i>互动实验</div><div class="tools"><button id="reset">'+icon("undo")+'重置</button><button id="zoom">'+icon("expand")+'全屏</button></div></div>'+
-    '<p class="instruction">'+lab.hint+'</p><div class="labbody"><div class="screen"><canvas width="620" height="336" aria-label="'+lab.hint+'"></canvas></div>'+
+    '<p class="instruction"></p><div class="labbody"><div class="screen"><canvas width="620" height="336" aria-label="'+lab.hint+'"></canvas></div>'+
     '<div class="params">'+Object.entries(lab.controls).map(([key,item])=>control(key,item)).join("")+
     (lab.sound?'<div class="audio">'+lab.sound.map((t,i)=>'<button data-sound="'+i+'">'+icon("sound")+t+'</button>').join("")+'</div>':'')+
     '</div></div><div class="read"></div>';
@@ -2557,7 +2556,7 @@ function studio(id,host){
       if(id==="dtft"&&$("#sixread")){
         const k=Math.round(st.w*3),exact=st.n===3&&Math.abs(st.w*3-k)<.00001;
         document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(exact&&+b.dataset.k===k%6)));
-        $("#sixread").innerHTML=exact?rich("$k="+k%6+"$，$\\omega_{"+k%6+"}=2\\pi\\times "+k%6+"/6$。本格对应的角度是 "+sixLocations[k%6]+"。"):"选上方任意一格，回看六点 DFT 的取值。";
+        $("#sixread").innerHTML=exact?sixAngle(k%6):"";
       }
       if(!host.classList.contains("expanded"))host.classList.toggle("tallLab",host.offsetHeight>innerHeight);
     }
@@ -2574,7 +2573,7 @@ function studio(id,host){
   host.querySelector("#reset").onclick=()=>{
     for(const [k,item] of Object.entries(lab.controls))st[k]=item.value;
     if(isWave)st.samples=waveSamples(st.mode);
-    host.querySelector(".instruction").textContent=space?.active?"":lab.hint;
+    host.querySelector(".instruction").textContent="";
     update();
   };
   const zoom=host.querySelector("#zoom");
@@ -2643,15 +2642,11 @@ function studio(id,host){
   }
   const stopFilm=filmstrip(host,id,st,update);
   if(id==="dtft"){
-    const hint=host.querySelector(".instruction");
-    const setHint=()=>{hint.textContent=space?.active?"":st.n===3?"例题用六个样本。点击例题中的格子，或拖动角度，观察下方逐项计算。":lab.hint};
     host.switchSpectrum=k=>{
       if(k===null&&st.n!==3){stopFilm();return}
       stopFilm();st.n=k===null?0:3;st.w=k===null ? .25 : k/3;
-      setHint();update();
+      update();
     };
-    get("n").addEventListener("input",setHint);
-    get("w").addEventListener("input",setHint);
   }
   const obs=new ResizeObserver(update);
   obs.observe(canvas);update();
@@ -2683,15 +2678,15 @@ function examPage(segment){
   if(!Number.isInteger(index)||index<0||index>=paper.length){
     if(test.since)pause();
     const remaining=paper.findIndex((g,i)=>g.parts.some((_,j)=>test.marks[i+"-"+j]===undefined));
-    main.innerHTML='<div class="frame page"><div class="kicker">课堂样卷改编 · 100 分</div><h1>整卷练习</h1><p class="lede">按老师课堂展示的题型和分值换了一组数据。可以在纸上演算，写好后展开解答，按步骤给自己计分。</p>'+
+    main.innerHTML='<div class="frame page"><div class="kicker">课堂样卷改编 · 100 分</div><h1>模拟卷</h1>'+
       '<div class="exam-overview"><div>已自评 <b>'+marked()+' / '+total+'</b> 小问　累计 <b>'+sum()+'</b> 分　用时 <b id="timer"></b></div><a class="primary" href="#exam/'+(remaining<0?0:remaining)+'">'+(remaining<0?"回看试卷":done()||marked()?"继续答题":"开始答题")+icon("arrow")+'</a></div>'+
       paper.map((g,i)=>{
         const ratings=g.parts.map((_,j)=>test.marks[i+"-"+j]).filter(x=>x!==undefined);
         return '<a class="frow" href="#exam/'+i+'"><span>第 '+(i+1)+' 题</span><b>'+esc(g.title)+'</b><small>'+(ratings.length?ratings.reduce((s,x)=>s+x,0)+' / ':"")+scores[i]+' 分</small>'+icon("arrow")+'</a>';
       }).join("")+
-      '<div class="daily-end"><button id="resetPaper" class="ghost">重做这套卷</button></div></div>';
+      '<div class="daily-end"><button id="resetPaper" class="ghost">重做模拟卷</button></div></div>';
     $("#resetPaper").onclick=()=>{
-      info("重新开始这套卷",'<p>本次计时、模拟卷草稿和自评分数将清空。课程进度与错题本单独保存。</p><button class="primary" id="resetConfirm">清空这份作答</button>');
+      info("重做模拟卷",'<p>将清空本卷计时、草稿和自评分数，保留课程进度和错题本。</p><button class="primary" id="resetConfirm">确认清空</button>');
       $("#resetConfirm").onclick=()=>{$("#terms").close();state.exam={};save();route()};
     };
     clock();return;
@@ -2704,13 +2699,13 @@ function examPage(segment){
     g.parts.map((part,j)=>{
       const key=index+"-"+j;
       return '<section class="paper-part"><p><b>（'+(j+1)+'）</b>'+rich(part.q)+' <small>〔'+part.score+' 分〕</small></p>'+
-        '<textarea rows="2" data-draft="'+key+'" placeholder="写下结果或演算草稿" aria-label="第 '+(j+1)+' 小问作答">'+esc(test.notes[key])+'</textarea>'+
-        '<details><summary>只看提示</summary><p>'+rich(part.hint)+'</p></details>'+
+        '<textarea rows="2" data-draft="'+key+'" placeholder="答案或草稿" aria-label="第 '+(j+1)+' 小问作答">'+esc(test.notes[key])+'</textarea>'+
+        '<details><summary>提示</summary><p>'+rich(part.hint)+'</p></details>'+
         '<details class="solution"><summary>分步解答与自评</summary><div class="analysis">'+part.work.map((v,k)=>'<div class="solution-line"><span>'+fmt(k+1)+'</span><p>'+rich(v)+'</p></div>').join("")+
         '<div class="table-scroll">'+examFigure(index,j)+'</div><p class="verdict">'+rich(part.answer)+'</p><p>'+rich(part.rubric)+'</p>'+
-        '<div class="scorehead"><label>自评分数　<select data-mark="'+key+'"><option value="">待评</option>'+list(part.score+1,m=>'<option value="'+m+'" '+(test.marks[key]===m?"selected":"")+'>'+m+' 分</option>').join("")+'</select></label><a class="go" href="'+lessonLink(part.id,1)+'">回本课核对'+icon("diag")+'</a></div></div></details></section>';
+        '<div class="scorehead"><label>自评分数　<select data-mark="'+key+'"><option value="">待评</option>'+list(part.score+1,m=>'<option value="'+m+'" '+(test.marks[key]===m?"selected":"")+'>'+m+' 分</option>').join("")+'</select></label><a class="go" href="'+lessonLink(part.id,1)+'">回看推导'+icon("diag")+'</a></div></div></details></section>';
     }).join("")+
-    '<div class="pager"><a href="#exam">查看全卷得分</a><a href="'+(index===6?"#exam":"#exam/"+(index+1))+'">'+(index===6?"结束并汇总":"下一题")+icon("arrow")+'</a></div></div>';
+    '<div class="pager">'+(index===6?'':'<a href="#exam">全卷得分</a>')+'<a href="'+(index===6?"#exam":"#exam/"+(index+1))+'">'+(index===6?"结束并汇总":"下一题")+icon("arrow")+'</a></div></div>';
   $("#pause").onclick=()=>{if(test.since)pause();else startTime();clock()};clock();
   main.querySelectorAll("[data-draft]").forEach(field=>field.oninput=()=>{test.notes[field.dataset.draft]=field.value;save()});
   main.querySelectorAll("[data-mark]").forEach(field=>field.onchange=()=>{
@@ -2749,12 +2744,12 @@ const daily=[
 function review(day){
   const qs=daily[day];let j=qs.findIndex((q,i)=>!state.part[day+"-"+i]);
   if(j<0)j=0;
-  main.innerHTML='<div class="frame page review"><a href="#day/'+(day+1)+'">'+icon("back")+' 回到第 '+(day+1)+' 天</a><h1>合上笔记算一遍</h1><div id="review-body"></div></div>';
+  main.innerHTML='<div class="frame page review"><a href="#day/'+(day+1)+'">'+icon("back")+' 第 '+(day+1)+' 天</a><h1>手算练习</h1><div id="review-body"></div></div>';
   const body=$("#review-body");
   function draw(){
     const [id,q,unit,target,why]=qs[j];
     body.innerHTML='<div class="stepnav">'+qs.map((v,i)=>'<button data-j="'+i+'" aria-pressed="'+(j===i)+'">'+(state.part[day+"-"+i]?icon("check"):i+1)+'</button>').join("")+'</div>'+
-      '<h2>'+q+'</h2><form><label><input required inputmode="text" aria-label="数值答案" maxlength="40" placeholder="输入数值或分数">'+unit+'</label><button class="primary">核对答案</button></form><div role="status" id="feedback"></div>';
+      '<h2>'+q+'</h2><form><label><input required inputmode="text" aria-label="数值答案" maxlength="40" placeholder="整数、小数或分数">'+unit+'</label><button class="primary">核对答案</button></form><div role="status" id="feedback"></div>';
     body.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{j=+b.dataset.j;draw()});
     const input=body.querySelector('input');
     body.querySelector("form").onsubmit=e=>{
@@ -2766,9 +2761,9 @@ function review(day){
       const valid=raw.length&&pieces.length<=2&&Number.isFinite(answer)&&!raw.startsWith("/");
       const ok=valid&&Math.abs(answer-target)<1e-6;
       const fb=$("#feedback");
-      if(!valid){fb.textContent="请写一个数，例如 0.5 或 1/2。";return}
+      if(!valid){fb.textContent="格式有误，可写成 0.5 或 1/2。";return}
       state.part[day+"-"+j]=ok;save();
-      fb.innerHTML='<p class="verdict">'+(ok?"算对了。":"参考值为 "+target+" "+unit+"。")+why+'</p><div class="stepend"><a href="'+lessonLink(id,1)+'">回看推导 '+icon("diag")+'</a><button class="go" id="reviewNext">'+(ok?(j===4?"看结果":"下一题"):"再算一次")+icon("arrow")+'</button></div>';
+      fb.innerHTML='<p class="verdict">'+(ok?"答对了。":"答案是 "+target+(unit==="π"?unit:unit?" "+unit:"")+"。")+why+'</p><div class="stepend"><a href="'+lessonLink(id,1)+'">回看推导 '+icon("diag")+'</a><button class="go" id="reviewNext">'+(ok?(j===4?"看结果":"下一题"):"再算一次")+icon("arrow")+'</button></div>';
       $("#reviewNext").onclick=()=>{
         if(!ok){draw();return}
         if(j<4){j++;draw();return}
@@ -3665,7 +3660,7 @@ window.past.push(...[
   "steps": [
    "时间采样使模拟频谱重复。若采样率太低，相邻副本重叠，产生混叠。可在采样前限带并提高采样率。",
    "只观察一段记录相当于乘窗。单一频率的能量可能扩散到邻近频率，形成泄漏。可选低旁瓣窗减轻远处的干扰。",
-   "DFT 只在固定格点读数。峰顶落在两格之间时，读到的最大值可能偏低。补零可增加格点密度。"
+   "DFT 只在固定格点读数。峰顶偏离采样频点时，读到的最大值可能偏低。补零可增加格点密度。"
   ],
   "a": "混叠失真、截断效应（频谱泄漏）与栅栏效应。"
  },
@@ -3693,7 +3688,7 @@ window.past.push(...[
   "q": "填空。用 DFT 近似分析模拟信号的频谱时，可能出现的问题有混叠失真、____、____和频率分辨率问题。",
   "steps": [
    "实际只取有限长的一段信号，乘窗会使谱线展宽，分散到周围。",
-   "频域又只读有限个固定格点，夹在两格之间的峰值会被漏读。"
+   "频域又只读有限个固定格点，偏离采样频点的峰值会被漏读。"
   ],
   "a": "频谱泄漏、栅栏效应。"
  },
@@ -4553,9 +4548,9 @@ const originals=[
 <script>
 "use strict";
 const studyIntro={
- wave:"同一段声音可以画两张图。时域图沿着时间，看波形怎样起伏。频域图沿着频率，看每种波占多少。傅里叶分析把混合波拆开，保留每个分量的幅度和相位，就能把波形拼回来。",
- lti:"给系统一个单位脉冲，记下它的输出 h[n]。现在输入一串样本 x[n]，每个样本都会产生一份移位、放大的响应。同一时刻的响应相加，就得到输出 y[n]。",
- dtft:"第一课把一个声音拆成几条波。现在只给你一串样本，DTFT 用它们测出各个频率的幅度和相位。DFT 在同一条频谱上等间隔取点。"
+ wave:"时域图描述声音怎样随时间变化。傅里叶分析把声音拆成不同频率的正弦波，记录每个分量的幅度和相位，就能重建原波形。",
+ lti:"单位脉冲引起的输出记作 $h[n]$。在线性时不变系统中，每个输入样本会产生一份移位、缩放后的响应。同一时刻的响应相加，得到 $y[n]$。",
+ dtft:"DTFT 从一串样本算出各频率的幅度和相位。DFT 在同一条频谱上等间隔取点。"
 };
 function mixDraw(g,s){
  const gain=s.gain, a=t=>sin(t*tau),b=t=>gain*sin(3*t*tau),sum=t=>a(t)+b(t);
@@ -4578,7 +4573,7 @@ function mixDraw(g,s){
    g.line([[x,302],[x,302-34*v]],col,5);g.dot(x,302-34*v,4,col);
    g.txt(num(v),x+13,298-26*v,col,17,"left",600);g.txt(freq+" Hz",x,321,ink,16,"center");
   });
-  return '同一段时间内，蓝波走 1 圈，绿波走 3 圈。'+(gain?'谱上两条线的高度分别为 <b>1 和 '+num(gain)+'</b>。':'绿波消失，合成波和蓝波完全重合。');
+  return '220 Hz 每振动一次，660 Hz 就振动三次。'+(gain?'两条谱线的高度为 <b>1 和 '+num(gain)+'</b>。':'高频分量为零，合成波只剩 220 Hz。');
  }
  const k=s.k,ref=t=>sin(k*tau*t),prod=t=>ref(t)*sum(t);
  row("混合波 x(t)",sum,45,ink,22,"待分析");
@@ -4589,11 +4584,11 @@ function mixDraw(g,s){
    c.fillStyle=v>=0?'rgba(0,128,101,.32)':'rgba(239,91,32,.32)';
    c.fillRect(117+477*j/400,222,1.3,-29*v);
  }
- g.txt("绿面积为正，橙面积为负",15,283,muted,17);
+ g.txt("正负面积相加得到积分",15,283,muted,17);
  const v=k===1?1:k===3?gain:0;
  g.txt("乘积的平均值 × 2  =  "+num(v),15,313,ink,20,"left",650);
  g.txt(v?"检出 "+k*220+" Hz":"正负抵消",594,302,v?green:orange,19,"right",650);
- return '本例两条波都从零向上起步。用 '+220*k+' Hz 的正弦去匹配，得到 <b>'+num(v)+'</b>。'+(v?'与拆分图上这一项的幅度相同。':'换到 220 Hz 试一下。');
+ return '本例初相位为零。用 '+220*k+' Hz 的正弦去匹配，得到 <b>'+num(v)+'</b>。'+(v?'与拆分图上这一项的幅度相同。':'正负面积抵消，混合波中没有这个分量。');
 }
 function mixControls(host,st){
  const w=st.mode===4,m=st.mode===5;
@@ -4610,21 +4605,21 @@ function mixControls(host,st){
   if(i===2)b.disabled=st.gain===0;
  });
  if(!host.querySelector('.watch')?.textContent.match(/暂停|继续/)){
-  host.querySelector('.instruction').textContent=w?'先分开听两条波，再听混合音。把 660 Hz 的幅度降到零。':m?'把对照波调到 220、440、660 Hz。观察下图的面积怎样抵消。':'在上图画一笔，再增加最高次数 K，听合成音的变化。';
+  host.querySelector('.instruction').textContent=st.mode===3?'在上图画一个周期。':'';
  }
 }
 Object.assign(experiments.wave,{
- hint:"先分开听两条波，再听混合音。把 660 Hz 的幅度降到零。",
+ hint:"660 Hz 是 220 Hz 的三次谐波。改变它的幅度会改变音色。",
  controls:{mode:choose("实验",["方波合成","锯齿波合成","正弦波","自己画波形","拆开两种声音","找出隐藏的频率"],4),k:slider("谐波上限",1,15,1,1),gain:slider("660 Hz 的幅度",0,1,.05,.5)},
  sound:["听混合音","只听 220 Hz","只听 660 Hz"],
  draw:(g,s)=>s.mode>=4?mixDraw(g,s):oscLab(g,s)
 });
 demos.wave=[
- [{mode:4,gain:0},"这里只有 220 Hz，底下的频谱只有一条非零谱线。"],
- [{gain:.5},"加入 660 Hz。混合波出现小波峰，谱上多出一条绿线。"],
- [{mode:5,k:1},"拿 220 Hz 做对照，逐点相乘后求平均，再乘 2，读到幅度 1。"],
- [{k:2},"改用 440 Hz，正负面积正好抵消。原信号里没有这一项。"],
- [{k:3},"换成 660 Hz，算出的幅度为 0.5。两种声音都找回来了。"],
+ [{mode:4,gain:0},"只有 220 Hz 时，频谱只有一条非零谱线。"],
+ [{gain:.5},"加入 660 Hz，混合波出现小波峰，频谱多出第三次谐波。"],
+ [{mode:5,k:1},"与 220 Hz 正弦相乘，平均值为 0.5，乘 2 得到幅度 1。"],
+ [{k:2},"440 Hz 对应的正负面积抵消，幅度为 0。"],
+ [{k:3},"660 Hz 对应的平均值为 0.25，幅度为 0.5。"],
  [{mode:4,gain:.5},"把两条波相加，又得到原来的混合波。"]
 ];
 function slideConvolution(g,s){
@@ -4649,15 +4644,15 @@ function slideConvolution(g,s){
  g.txt("y["+n+"] = "+x.map((v,k)=>v+" × "+show(at(h,n-k))).join(' + ')+' = '+num(total),310,275,ink,20,"center",650);
  g.txt("输出 y[n]",12,314,muted,17);
  bins(5).forEach(i=>{g.txt(num(out(i)),166+i*92,314,i===n?orange:muted,19,"center",i===n?750:450)});
- return '蓝底是输入所在的三列。依次取 <b>h['+n+']、h['+num(n-1)+']、h['+num(n-2)+']</b>。下标超出 0 到 2 的项填 0。';
+ return '三个输入分别乘 <b>h['+n+']、h['+num(n-1)+']、h['+num(n-2)+']</b>。下标超出 0 到 2 的项填 0。';
 }
-Object.assign(experiments.lti,{hint:"原始 h[n] = [1, −1, 0.5]，从 0 开始。拖动 n，看同色的数移到哪一列。",draw:slideConvolution});
+Object.assign(experiments.lti,{hint:"原始 h[n] = [1, −1, 0.5]，从 0 开始。h[n−k] 是 h[k] 反折后右移 n 格。",draw:slideConvolution});
 demos.lti=[
  [{n:0},"先把 h 左右翻转。h[0] 对齐 x[0]，只有这一列有贡献。"],
  [{n:1},"右移一格。h[0] 对准 x[1]，h[1] 对准 x[0]。"],
  [{n:2},"右移两格。按 h[2]、h[1]、h[0] 读取，也就是 0.5、−1、1。"],
  [{n:3},"再移一格。h[3] 超出范围，第一列乘积变成 0。"],
- [{n:4},"现在只剩 x[2] 和 h[2] 相遇。最后一个输出是 3 × 0.5。"]
+ [{n:4},"仅 x[2] 和 h[2] 重叠，y[4] = 3 × 0.5 = 1.5。"]
 ];
 const sixSamples=[0,-1,2,0,-2,1];
 const sixLocations=["0","π/3","2π/3","π","4π/3","5π/3"];
@@ -4674,7 +4669,7 @@ function sixGraph(g,s){
   g.txt(complex(v*cos(i*ang),-v*sin(i*ang)),x,278,blue,Math.abs(v*sin(i*ang))<.001?19:12,'center',600);
  });
  g.txt("六项相加   X(eʲω) = "+complex(a,b),310,316,ink,21,"center",700);
- return (exact?'第 '+(k%6)+' 个 DFT 频点。':'橙点位于两个 DFT 频点之间。')+'频谱值为 <b>'+complex(a,b)+'</b>，图中标出的高度是它的模 <b>'+num(f(s.w),3)+'</b>。';
+ return (exact?'第 '+(k%6)+' 个 DFT 频点。':'')+'频谱值为 <b>'+complex(a,b)+'</b>，幅度为 <b>'+num(f(s.w),3)+'</b>。';
 }
 experiments.dtft.controls.n=choose("样本与 DFT 点数",["4 样本 · 4 点","补零至 8 点","补零至 16 点","例题 · 6 点"]);
 experiments.dtft.draw=(g,s)=>s.n===3?sixGraph(g,s):drawSpectrum(g,{n:4*2**s.n,w:s.w});
@@ -4686,11 +4681,10 @@ experiments.dtft.draw=(g,s)=>s.n===3?sixGraph(g,s):drawSpectrum(g,{n:4*2**s.n,w:
  const t=String.raw,find=id=>course.find(l=>l.id===id);
  const first=find("wave"),ltiLesson=find("lti"),spec=find("dtft");
  first.steps.unshift(
-  ["先听一段混合音","蓝波每秒振动 220 次，绿波每秒振动 660 次。绿波频率是蓝波的三倍，称为三次谐波。",t`x(t)=\sin(2\pi\cdot220t)+0.5\sin(2\pi\cdot660t)`,"把同一时刻的高度相加，就是混合音。频谱换了一种记录方式。在 220 Hz 标 1，在 660 Hz 标 0.5。这里画的是单边正弦幅度谱。"],
-  ["用已知频率去找成分","在实验里选「找出隐藏的频率」。将混合波和一条对照正弦逐点相乘，正的面积减去负的面积。两条波越同步，累积出的结果越大。",t`b_k=\frac{2}{T_0}\int_0^{T_0}x(t)\sin(2\pi k f_0t)\,dt`,t`本例 $f_0=220$ Hz，观察一整周期 $T_0=1/f_0$。同频同相的正弦相乘，平均值是 $1/2$，所以要乘 2。不同整数次谐波相乘，平均值为 0。选 $k=1,2,3$，分别得到 $1,0,0.5$。`],
+  ["两条正弦波合成一个音","基频为 220 Hz，660 Hz 是它的三倍，称为三次谐波。",t`x(t)=\sin(2\pi\cdot220t)+0.5\sin(2\pi\cdot660t)`,"把同一时刻的高度相加，就是混合音。频谱换了一种记录方式。在 220 Hz 标 1，在 660 Hz 标 0.5。这里画的是单边正弦幅度谱。"],
+  ["用已知频率去找成分","将混合波和一个已知频率的正弦波逐点相乘。取乘积在一个基波周期内的平均值，再乘 2，就得到这个正弦分量的系数。",t`b_k=\frac{2}{T_0}\int_0^{T_0}x(t)\sin(2\pi k f_0t)\,dt`,t`本例 $f_0=220$ Hz，观察一整周期 $T_0=1/f_0$。同频同相的正弦相乘，平均值是 $1/2$，所以要乘 2。不同整数次谐波相乘，平均值为 0。选 $k=1,2,3$，分别得到 $1,0,0.5$。`],
   ["频率相同，起点也会不同","把正弦提前四分之一周期就变成了余弦。它和原正弦相乘一整周期，正负刚好抵消。单用正弦会漏掉这个成分。",t`e^{-j\theta}=\cos\theta-j\sin\theta`,t`$j^2=-1$。把信号乘以左边这个数，就能同时和余弦、正弦对照。实部存余弦的结果，虚部存正弦结果的相反数。两者合在一起，既能求幅度，又能求相位。`]
  );
- first.steps[3][1]="在实验中切到「方波合成」。先把上限调到 1，只保留一个正弦，再调到 3，加入三次谐波。";
  first.checkpoints=["时域与频域","正弦分解","傅里叶级数","欧拉公式","连续傅里叶变换","卷积与相关","时移与尺度"];
  ltiLesson.terms.unshift(
  ["输入、系统和输出",t`输入记作 $x[n]$，输出记作 $y[n]$。若输入只在 $n=0$ 时为 1，其余为 0，就称为单位脉冲 $\delta[n]$。此时的零状态输出叫冲激响应 $h[n]$。`],
@@ -4703,76 +4697,80 @@ experiments.dtft.draw=(g,s)=>s.n===3?sixGraph(g,s):drawSpectrum(g,{n:4*2**s.n,w:
  );
  spec.terms=[
  ["样本与频率",t`$x[n]$ 是第 $n$ 个时刻的值。$\omega$ 是相邻两个样本之间走过的角度。$\omega=\pi$ 时，每走一个样本就转半圈。`],
- ["一条曲线和几个点",t`$X(e^{j\omega})$ 是 DTFT，角度可以连续选。$X_N[k]$ 是 $N$ 点 DFT 的第 $k$ 格。图上画的是这些复数的模，所以高度永远不为负。`],
+ ["一条曲线和几个点",t`$X(e^{j\omega})$ 是 DTFT，角度可以连续选。$X_N[k]$ 是 $N$ 点 DFT 的第 $k$ 格。幅度谱取复数的模，数值总是非负。`],
  ["同一个字母的两种写法",t`题目若写 $X(k)$ 且在问 DFT，就把 $X(0)$ 读成第 0 格。若作者先声明 $X(\omega)=X(e^{j\omega})$，此时 $X(0)$ 是把 $\omega=0$ 代入。这里把 DFT 写为 $X_N[k]$，避免混用。`],
  ["系统用的另一对符号",t`$h[n]$ 是系统对单位脉冲的响应，它的 DTFT 写作 $H(e^{j\omega})$，叫频率响应。变换方法与 $x[n]$ 到 $X(e^{j\omega})$ 完全相同。`],
  ["复数与长度",t`$a+jb$ 对应横坐标 $a$、纵坐标 $b$。从原点到这个点的距离是幅度 $\sqrt{a^2+b^2}$，方向是相位。`],
  spec.terms[2],spec.terms[3]];
  spec.steps.unshift(
- ["测量一个频率的成分",t`第一课用正弦和余弦找出声音成分。现在只在样本所在的位置做乘法，最后把乘积加起来。`,t`\begin{aligned}X(e^{j\omega})&=\sum_n x[n]\cos(\omega n)\\&\quad-j\sum_n x[n]\sin(\omega n)\end{aligned}`,t`上面两行分别在和余弦、正弦作比较。由欧拉公式，把两个对照波写在一起就是 $e^{-j\omega n}$。DTFT 的结果是复数，它的长度才是图上的高度。`],
- ["用两个非零样本算出一点",t`图中 $x[0]=1,\ x[1]=2$，其余为 0。第一项乘 $e^{-j\omega\cdot0}=1$，第二项乘 $e^{-j\omega}$。`,t`X(e^{j\omega})=1+2e^{-j\omega}`,t`取 $\omega=\pi/2$，第二项变成 $-2j$，合起来是 $1-2j$。图上的高度为 $\sqrt{1^2+2^2}=\sqrt5$。蓝箭头向右 1 格，绿箭头向下 2 格。`],
+ ["测量一个频率的成分",t`第一课用正弦和余弦找出声音成分。现在只在样本所在的位置做乘法，最后把乘积加起来。`,t`\begin{aligned}X(e^{j\omega})&=\sum_n x[n]\cos(\omega n)\\&\quad-j\sum_n x[n]\sin(\omega n)\end{aligned}`,t`上面两行分别在和余弦、正弦作比较。由欧拉公式，把两个对照波写在一起就是 $e^{-j\omega n}$。DTFT 的结果是复数，它的模就是幅度。`],
+ ["用两个非零样本算出一点",t`图中 $x[0]=1,\ x[1]=2$，其余为 0。第一项乘 $e^{-j\omega\cdot0}=1$，第二项乘 $e^{-j\omega}$。`,t`X(e^{j\omega})=1+2e^{-j\omega}`,t`取 $\omega=\pi/2$，第二项变成 $-2j$，合起来是 $1-2j$。实部为 $1$，虚部为 $-2$，幅度为 $\sqrt{1^2+2^2}=\sqrt5$。`],
  ["从任意角度变成固定的格子",t`这四个样本不动，可以选 $\pi/4$，也可以选 $\pi/4+0.01$。频率稍微动一点，有限个正弦和余弦的和也连续地变。这就画出了 DTFT 曲线。`,t`\omega_k=\frac{2\pi k}{N},\qquad X_N[k]=X(e^{j\omega_k})`,t`DFT 只取一圈中等间隔的 $N$ 个角。4 点时每格 $\pi/2$，第 1 格取 $\pi/2$，刚才算出的 $1-2j$ 就是 $X_4[1]$。补零到 8 点后，同一个角落在第 2 格。`]
  );
  const i=spec.steps.findIndex(v=>v[0].includes("逆变换积分"));
  spec.steps.splice(i+1,0,["把信号换成系统的响应",t`系统接到一个单位脉冲，测出的输出叫 $h[n]$。对这串数做 DTFT 得到 $H(e^{j\omega})$。题目给出 $H$ 要你求 $h$，就用同一个逆变换。`,t`h[0]=\frac1{2\pi}\int_{-\pi}^{\pi} H(e^{j\omega})\,d\omega`,t`把 $n=0$ 代入时，逆变换中的 $e^{j\omega n}$ 恒等于 1。若 $H$ 是高 1、左右边界为 $\pm\pi/4$ 的矩形，面积为 $\pi/2$，再除以 $2\pi$ 就得到 $h[0]=1/4$。`]);
  spec.example={
- q:t`已知 $x[0]$ 到 $x[5]$ 依次为 $(0,-1,2,0,-2,1)$，其余为零。完成下面三问。`,
+ q:t`已知 $x[0]$ 到 $x[5]$ 依次为 $(0,-1,2,0,-2,1)$，其余为零。`,
  work:[
- t`先认下标。小写 $x[0]$ 是第一个时域样本。大写 $X_6[0]$ 是六点频谱的第 0 格，要用全部样本来算。`,
+ t`小写 $x[0]$ 是第一个时域样本。大写 $X_6[0]$ 是六点频谱的第 0 格，要用全部样本来算。`,
  t`写出 $X(e^{j\omega})=\sum_{n=0}^5 x[n]e^{-j\omega n}$。代 $\omega=0$，每个乘数都是 1，所以 $X(e^{j0})=0-1+2+0-2+1=0$。`,
  t`代 $\omega=\pi$，乘数 $e^{-j\pi n}=(-1)^n$ 依次为 $1,-1,1,-1,1,-1$。逐列乘后得到 $(0,1,2,0,-2,-1)$，相加得到 $X(e^{j\pi})=0$。`,
  t`六点 DFT 按定义是 $X_6[k]=\sum_{n=0}^5 x[n]e^{-j(2\pi k/6)n}$。和第一行比较，只把 $\omega$ 换成了 $2\pi k/6$。`,
  t`第 0 格代 $k=0$，得到 $2\pi\times0/6=0$。所以 $X_6[0]=X(e^{j0})=0$。`,
- t`第 3 格代 $k=3$，得到 $2\pi\times3/6=\pi$。所以 $X_6[3]=X(e^{j\pi})=0$。两次都是求和式逐项相同，才可以沿用上面的数。`,
+ t`第 3 格代 $k=3$，得到 $2\pi\times3/6=\pi$。所以 $X_6[3]=X(e^{j\pi})=0$。`,
  t`最后一问是整条谱的能量。帕塞瓦尔等式给出 $\int_{-\pi}^{\pi}|X(e^{j\omega})|^2\,d\omega=2\pi\sum_n|x[n]|^2$。`,
  t`把样本分别平方再相加，得到 $0+1+4+0+4+1=10$。乘以 $2\pi$ 得到 $20\pi$。`],
  answer:t`两个 DTFT 值都为 $0$，$X_6[0]=X_6[3]=0$，积分为 $20\pi$。`,
- trap:t`两个频率的值碰巧相等。换成 $[1,2,0,0]$，第 0 格为 $1+2=3$，半圈处为 $1-2=-1$。图上的高度为 1，频谱值却是 $-1$。`
+ trap:t`两个频率的值碰巧相等。换成 $[1,2,0,0]$，第 0 格为 $1+2=3$，半圈处为 $1-2=-1$。此处的频谱值为 $-1$，幅度为 $1$。`
  };
  spec.quiz[1].q=t`给理想低通输入单位脉冲，输出记为 $h[n]$。它的 DTFT 是 $H(e^{j\omega})$。当 $|\omega|<\pi/3$ 时 $H=1$，其余为 0。求零时刻的响应 $h[0]$。`;
  spec.quiz[1].why=t`把 $n=0$ 代入逆变换，指数变成 1。矩形宽为 $\pi/3-(-\pi/3)=2\pi/3$，高为 1。面积除以 $2\pi$，所以 $h[0]=(2\pi/3)/(2\pi)=1/3$。`;
  spec.quiz[2].choices=[t`$X^*(e^{j\omega})$`,t`$X(e^{-j\omega})$`,t`$X^*(e^{-j\omega})$`];
  spec.quiz[2].why=t`先反转角度，$X(e^{-j\omega})=\sum_nx[n]e^{j\omega n}$。再取共轭，得到 $\sum_nx^*[n]e^{-j\omega n}$，正好是对 $x^*[n]$ 做 DTFT。`;
 }
+function sixAngle(k){
+ const v=["0","\\pi/3","2\\pi/3","\\pi","4\\pi/3","5\\pi/3"][k];
+ return math("\\omega_{"+k+"}=\\frac{2\\pi\\cdot "+k+"}{6}="+v);
+}
 function sixBridge(){
  const t=String.raw;
- return '<div class="bridge"><p>'+rich(t`① 求 DTFT 在 $\omega=0$ 和 $\pi$ 的值。<br>② 求六点 DFT 的第 0 格和第 3 格，原卷写作 $X(0),X(3)$，这里记作 $X_6[0],X_6[3]$。<br>③ 求 $\int_{-\pi}^{\pi}|X(e^{j\omega})|^2\,d\omega$。`).replaceAll("&lt;br&gt;","<br>")+'</p><div class="subhead">一圈分成 6 格 · 点格子看对应角度</div><div class="quickFreq">'+sixLocations.map((v,k)=>'<button data-k="'+k+'">'+k+' → '+v+'</button>').join('')+'</div><div id="sixread"></div></div>';
+ return '<div class="bridge"><p>'+rich(t`① 求 DTFT 在 $\omega=0$ 和 $\pi$ 的值。<br>② 求六点 DFT 的第 0 格和第 3 格，原卷写作 $X(0),X(3)$，这里记作 $X_6[0],X_6[3]$。<br>③ 求 $\int_{-\pi}^{\pi}|X(e^{j\omega})|^2\,d\omega$。`).replaceAll("&lt;br&gt;","<br>")+'</p><div class="subhead">六点 DFT 的频点与角频率</div><div class="quickFreq">'+sixLocations.map((v,k)=>'<button data-k="'+k+'">'+k+' → '+v+'</button>').join('')+'</div><div id="sixread"></div></div>';
 }
 function lowpassBridge(){
- return '<div class="bridge"><svg viewBox="0 0 400 136" role="img" aria-label="频响在负π除以3到π除以3之间为1，其余为零"><path d="M140 94V33H260V94Z" fill="#dce8ff"/><path d="M20 94H380 M200 11V102" stroke="#495974" fill="none"/><path d="M20 94H140V33H260V94H380" stroke="#154bd7" stroke-width="3" fill="none"/><g font-size="15" text-anchor="middle" fill="#16365a"><text x="46" y="23">H(eʲω)</text><text x="127" y="38">1</text><text x="20" y="118">−π</text><text x="140" y="118">−π/3</text><text x="200" y="118">0</text><text x="260" y="118">π/3</text><text x="380" y="118">π</text><text x="379" y="83">ω</text></g></svg><details><summary>看提示</summary><p>'+rich(String.raw`$h[n]=\frac1{2\pi}\int_{-\pi}^\pi H(e^{j\omega})e^{j\omega n}d\omega$。代入 $n=0$ 后只需求蓝色矩形的面积，再除以 $2\pi$。`)+'</p></details></div>';
+ return '<div class="bridge"><svg viewBox="0 0 400 136" role="img" aria-label="频响在负π除以3到π除以3之间为1，其余为零"><path d="M140 94V33H260V94Z" fill="#dce8ff"/><path d="M20 94H380 M200 11V102" stroke="#495974" fill="none"/><path d="M20 94H140V33H260V94H380" stroke="#154bd7" stroke-width="3" fill="none"/><g font-size="15" text-anchor="middle" fill="#16365a"><text x="46" y="23">H(eʲω)</text><text x="127" y="38">1</text><text x="20" y="118">−π</text><text x="140" y="118">−π/3</text><text x="200" y="118">0</text><text x="260" y="118">π/3</text><text x="380" y="118">π</text><text x="379" y="83">ω</text></g></svg><details><summary>看提示</summary><p>'+rich(String.raw`$h[n]=\frac1{2\pi}\int_{-\pi}^\pi H(e^{j\omega})e^{j\omega n}d\omega$。代入 $n=0$ 后只需求通带矩形的面积，再除以 $2\pi$。`)+'</p></details></div>';
 }
 
 </script>
 <script>
 "use strict";
 Object.assign(studyIntro,{
- samples:"把每一拍的数记作 x[n]。图中三拍依次是 1、3、−2。看清哪一拍先出现，下一步算卷积时就能准确对齐两排数。",
- alias:"一秒内波形重复的次数叫信号频率，一秒内记录的次数叫采样率。图中的橙点就是最后能拿到的数据。两条不同的波一旦穿过同一批点，单凭样本就分不出原来是哪一条。",
+ samples:"序列 $x[n]$ 的下标 $n$ 表示采样时刻。移位只改变出现的时间，反折还会颠倒先后顺序。",
+ alias:"信号频率 $f$ 表示每秒振动几次，采样率 $f_s$ 表示每秒取几个样本。不同频率产生相同样本时，就发生了混叠。",
  zroc:"DTFT 只在单位圆上看频谱。Z 变换还允许改变半径，但求和要能收敛。使求和绝对收敛的那片区域叫收敛域，缩写为 ROC。这里研究 $H(z)=z/(z-a)$。",
  inverse:"正变换把每个样本放在一个不同的幂次上。读回样本时，找出它对应的系数即可。例如 $3z^{-1}$ 对应第 1 拍的 3。围线积分能在更复杂的式子里挑出同样的系数。",
  dft:"沿用第一天的 $[1,2,0,0]$。DTFT 画出整条频谱，DFT 沿着它均匀取值。$k$ 是从 0 数起的格号，$N$ 是一圈里的总格数，每格间隔 $2\\pi/N$。",
- symmetry:"把 $[1,2,0,0]$ 补零到 8 点。时域样本都是实数，所以频谱中两侧的值成对出现。图上两行分别画实部和虚部。",
+ symmetry:"把 $[1,2,0,0]$ 补零到 8 点。时域样本都是实数，所以频谱中两侧的值成对出现。配对频点的实部相等、虚部互为相反数。",
  circular:"把两个 $[1,1,1]$ 做线性卷积会得到 5 个数。用 DFT 相乘再反变换，输出只有 $N$ 个位置。装不下的部分会折回开头，与同一格原有的数相加。",
  bins:"输入是 8 Hz 与 10 Hz 两个音的和，每秒采样 64 次。多记一段声音能获得新信息。给旧记录补零只能加密频谱上的取样点。",
  fft:"FFT 是快速计算 DFT 的算法。对 $[1,2,0,0]$，先分别处理偶数位和奇数位，再一对一对合并。同一对输入算出一个和、一个差，图上交叉的连线就叫蝶形。",
  response:"系统对单位脉冲的响应是 $h[n]$，它的频谱 $H(e^{j\\omega})$ 记录每个频率经过系统后会放大多少、相位改变多少。这里每一级都把当前值与前一拍取平均。",
  linear:"输入里不同频率如果都延迟同样长的时间，它们之间的相对时间关系就能保留。把有限长响应的首尾系数配对，可以从对称性判断延迟和必为零的频率。",
  fir:"FIR 滤波器把有限个样本分别乘以系数，再相加。每条乘法支路常叫一个抽头。窗函数决定从理想的无限长响应中保留哪些项，以及如何给它们加权。",
- iir:"IIR 常借助过去的输出形成反馈，响应可以一直延续。设计时先选一个已知的模拟滤波器，再把它变成数字滤波器。图里比较两种方法怎样对应频率。",
+ iir:"IIR 常借助过去的输出形成反馈，响应可以一直延续。设计时先选一个已知的模拟滤波器，再把它变成数字滤波器。双线性变换会压缩高频，冲激响应不变法可能引入混叠。",
  butter:"巴特沃思低通的幅度随频率单调下降。题目给出必须保留的频率和必须压低的频率。两者越接近，曲线就要降得越快，通常需要更高的阶数。",
- mapping:"低通保留低频，高通保留高频。带通只让中间一段通过，带阻则压低这一段。图里从同一个模拟低通出发，只改变频率的对应关系。",
- noise:"给系统输入均值为零的白噪声。每一拍的输出是 $y[n]=x[n]+ax[n-1]$。相邻两次输出都含有 $x[n-1]$，因此原本互不相关的样本经过系统后会产生相关。",
- quant:"从 $7/8$ 出发，每一步都把上一步的结果乘以系数。计算机能保存的小数位数有限，每一步的取整结果还会带入下一步。图中两条线分别保留和忽略这个误差。"
+ mapping:"低通保留低频，高通保留高频。带通只让中间一段通过，带阻则压低这一段。四种滤波器可由同一低通原型经频带变换得到。",
+ noise:"给系统输入均值为零的白噪声。每一拍的输出是 $y[n]=x[n]+ax[n-1]$。相邻两次输出都含有 $x[n-1]$，所以当 $a\\ne 0$ 时，相邻输出相关。",
+ quant:"从 $7/8$ 出发，每一步都把上一步的结果乘以系数。计算机能保存的小数位数有限，每一步的取整结果还会带入下一步。"
 });
 const bandExercise=()=>{
  const body=document.createElement("div");
  body.className="bandDemo";
- body.innerHTML='<div class="tag"><i></i>自测 02　从 H 回到 h</div><h2>选择要还原的那一拍</h2><p>这道题给的是系统的频率响应。选一个下标，看看逆变换中哪一项随它变化。</p>'+lowpassBridge().split('<details>')[0]+'</div>'+
+ body.innerHTML='<div class="tag"><i></i>自测 02　从 H 回到 h</div><h2>理想低通的冲激响应</h2>'+lowpassBridge().split('<details>')[0]+'</div>'+
  '<div class="quickFreq">'+[0,1,2].map(n=>'<button data-hn="'+n+'">n = '+n+'</button>').join("")+'</div><div class="whatH"></div>';
  const show=n=>{
   body.querySelectorAll("[data-hn]").forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.hn===n)));
   const exp=['1','e^{j\\omega}','e^{j2\\omega}'][n];
-  body.querySelector(".whatH").innerHTML=eq('h['+n+']=\\frac{1}{2\\pi}\\int_{-\\pi/3}^{\\pi/3}'+exp+'\\,d\\omega')+'<p>'+rich(n===0?'取 $n=0$，指数因子变为 $e^0=1$。此时只需用蓝色矩形的面积除以 $2\\pi$。':'取 $n='+n+'$，指数因子会随频率改变，要先积分再代入上下限。回到第 0 拍，看公式怎样简化。')+'</p>';
+  body.querySelector(".whatH").innerHTML=eq('h['+n+']=\\frac{1}{2\\pi}\\int_{-\\pi/3}^{\\pi/3}'+exp+'\\,d\\omega')+'<p>'+rich(n===0?'取 $n=0$，指数因子变为 $e^0=1$。此时只需用通带面积除以 $2\\pi$。':'取 $n='+n+'$，原函数为 $e^{j'+(n===1?'':n)+'\\omega}/('+(n===1?'':n)+'j)$。代入上下限得 $h['+n+']=\\sin('+n+'\\pi/3)/('+n+'\\pi)$。')+'</p>';
  };
  body.querySelectorAll("[data-hn]").forEach(b=>b.onclick=()=>show(+b.dataset.hn));
  show(0);return body;
@@ -4801,30 +4799,30 @@ function formula1(id,s){
  const two=(a,b)=>"\\begin{aligned}"+a+"\\\\"+b+"\\end{aligned}";
  const blue=focusColor,green=resultColor;
  if(id==="wave"){
-  if(s.mode===4)return [two(t`x(t)&=\sin(2\pi\cdot220t)+A\sin(2\pi\cdot660t)`,"A&="+blue(s.gain)+t`,\quad (A_1,A_3)=(1,`+green(s.gain)+")"),"时间 $t$ 相同的两项相加，得到混合波 $x(t)$。频谱上 220 Hz 和 660 Hz 的高度分别是 $1$ 和 $A$。"];
+  if(s.mode===4)return [two(t`x(t)&=\sin(2\pi\cdot220t)+A\sin(2\pi\cdot660t)`,"A&="+blue(s.gain)+t`,\quad (A_1,A_3)=(1,`+green(s.gain)+")"),"同一时刻的两个波形值相加得到 $x(t)$。220 Hz 和 660 Hz 的幅度分别为 $1$ 和 $A$。"];
   if(s.mode===5){
    const freq=220*s.k;
    return [two(t`b_k&=\frac{2}{T_0}\int_0^{T_0} x(t)\sin(2\pi k f_0 t)\,dt`,t`k&=`+blue(s.k)+t`,\quad kf_0=`+freq+t`\,\mathrm{Hz},\quad b_k=`+green(s.k===1?1:s.k===3?s.gain:0)),
-   "上排是 $x(t)$，中排是对照正弦。下排乘积在一个周期 $T_0=1/220$ 秒内的平均值乘 2，就是这个正弦的系数 $b_k$。"];
+   "将 $x(t)$ 与对照正弦相乘。乘积在一周期 $T_0=1/220$ 秒内的平均值乘 2，得到正弦系数 $b_k$。"];
   }
   const parts=harmonicParts(s);
   return [two(t`x_K(t)&=c_0+\sum_{k=1}^K A_k\cos(2\pi k f_0t+\varphi_k)`,"K&="+blue(s.k)+t`,\quad A_{`+s.k+"}"+t`\approx`+green(N(parts[s.k][0]))),
-  "下图第 $k$ 根谱线的高度是 $A_k$（第 0 根为平均值的绝对值）。上图用前 $K$ 次谐波加上平均值，近似还原原波形。"];
+  "前 $K$ 次谐波与平均值相加，近似还原波形。第 $k$ 根谱线高 $A_k$，第 0 根高 $|c_0|$。"];
  }
  if(id==="samples"){
   const pos=(s.flip?-1:1)+s.shift,op=s.flip?"-n":"n",b=s.flip?s.shift:-s.shift;
   return [two(t`y[n]&=x[`+op+(b>0?'+'+b:b===0?'':String(b))+']', 'y['+blue(pos)+']&=x[1]='+green(3)),
-    "第一行的横坐标是原样本的下标，第二行是新下标 $n$。让方括号里的式子等于 1，就能找到原来高度为 3 的那一项。"];
+    "已知 $x[1]=3$。令 $x$ 方括号内的下标等于 $1$，解出这个样本在 $y[n]$ 中的新位置。"];
  }
  if(id==="alias"){
   const w=2*s.tone/s.fs,f=Math.abs(s.tone-Math.round(s.tone/s.fs)*s.fs);
   return [two(t`\omega&=2\pi\frac{f}{f_s}=2\pi\frac{`+s.tone+"}{"+blue(s.fs)+"}"+t`\approx`+green(N(w)+t`\pi`),t`x[n]&=\cos(\omega n),\quad f_{\rm alias}=`+green(f)+t`\,\mathrm{Hz}`),
-    "每秒采 $f_s$ 次，第 $n$ 个点位于 $t=n/f_s$。横轴每走一个采样间隔，相位增加 $\\omega$。下图比较输入频率 $f$ 与折回后的频率。"];
+    "每秒采 $f_s$ 次，第 $n$ 个点位于 $t=n/f_s$。相邻样本之间的相位增量为 $\\omega$。"];
  }
  if(id==="lti"){
   const n=s.n,h=[1,-1,.5],x=[1,2,3],v=x.map((_,k)=>h[n-k]??0);
   return [two(t`y[n]&=\sum_{k=0}^2 x[k]\,h[n-k]`, "y["+blue(n)+"]&="+v.map((a,i)=>String(i+1)+t`\cdot `+(a<0?"("+a+")":a)).join("+")+"="+green(v.reduce((r,a,j)=>r+a*x[j],0))),
-   "固定输出时刻 $n="+n+"$，依次令 $k=0,1,2$。每列查 $h["+n+"-k]$，再乘上对应的 $x[k]$。最后一行是各时刻的输出 $y[n]$。"];
+   "固定输出时刻 $n="+n+"$，依次令 $k=0,1,2$。把每列的 $x[k]$ 与 $h["+n+"-k]$ 相乘，乘积相加即为输出。"];
  }
  if(id==="dtft"){
   const six=s.n===3,n=six?6:4*2**s.n;
@@ -4834,32 +4832,33 @@ function formula1(id,s){
   const val=complex(a,b).replaceAll('−','-');
   const first=six?t`X(e^{j\omega})&=\sum_{n=0}^5 x[n]e^{-j\omega n}`:t`X(e^{j\omega})&=1+2e^{-j\omega}`;
   return [two(first,t`\omega&=`+blue(w)+t`,\quad `+(on?'X_{'+n+'}['+(m%n)+']':'X(e^{j\\omega})')+(Number.isInteger(2*s.w)?'=':'\\approx')+green(val)),
-    (on?"$k="+(m%n)+"$ 对应 $\\omega_k=2\\pi k/"+n+"$。":"$\\omega$ 落在两个 DFT 频点之间，DTFT 仍有值。")+(six?"下表末行是每一项 $x[n]e^{-j\\omega n}$。":"下图两支箭头分别表示 $1$ 和 $2e^{-j\\omega}$。")+"频谱纵坐标为 $|X|"+(Number.isInteger(Math.hypot(a,b))?'=':'\\approx')+""+N(Math.hypot(a,b))+"$。"];
+    (six?"第 $n$ 项为 $x[n]e^{-j\\omega n}$，六项相加得到频谱值。":"两个向量分别为 $1$ 和 $2e^{-j\\omega}$。")+
+    "幅度 $|X|"+(Math.abs(Math.hypot(a,b)-Math.round(Math.hypot(a,b)))<1e-8?'=':'\\approx')+N(Math.hypot(a,b))+"$。"];
  }
  if(id==="zroc"){
   const ok=s.side?s.a>1:s.a<1;
   return [two(t`H(z)&=\frac{z}{z-a}=\frac{z}{z-`+blue(s.a)+"}",t`\mathrm{ROC}&:\ |z|`+(s.side?'<':'>')+s.a+t`,\quad \{|z|=1\}`+(ok?'\\ \\subset ':'\\ \\not\\subset ')+t`\mathrm{ROC}`),
-   "横纵轴是 $z$ 的实部和虚部。叉号在极点 $a$，虚线是单位圆。"+(ok?"整个单位圆落在收敛域内，系统稳定。":"单位圆不在收敛域内，系统不稳定。")];
+   "横轴为实部，纵轴为虚部。极点 $a$ 决定收敛域边界。"+(ok?"整个单位圆落在收敛域内，系统稳定。":"单位圆不在收敛域内，系统不稳定。")];
  }
  if(id==="inverse"){
   const k=s.k,coef=[2,1,3,-1][k+1];
   return [two(t`x[k]&=\frac1{2\pi j}\oint X(z)z^{k-1}\,dz`,"x["+blue(k)+t`]&=\operatorname{coef}_{z^{-1}}\!\left[X(z)z^{`+(k-1)+"}"+t`\right]=`+green(coef)),
-   "取第 $k$ 拍，先把各项乘 $z^{k-1}$。图中每列都更新指数。围线积分只保留 $z^{-1}$ 的系数，这个数就是 $x[k]$。"];
+   "各项乘 $z^{k-1}$ 后，$x[k]z^{-k}$ 变成 $x[k]z^{-1}$。围线积分只保留 $z^{-1}$ 的系数。"];
  }
 }
-Object.assign(experiments.samples,{hint:"把原序列 x[1] = 3 移到新序列 y[n]，观察下标 n 如何变化。"});
+Object.assign(experiments.samples,{hint:"移位和反折只改变样本位置，数值不变。"});
 experiments.samples.controls.shift.label="向右移 d 格";
-experiments.alias.hint="固定 f = 20 Hz，调低采样率 fₛ。比较 f 和折回后的频率。";
+experiments.alias.hint="采样率为 32 Hz 时，20 Hz 与 12 Hz 的余弦产生相同样本。";
 experiments.alias.controls.fs.label="采样率 fₛ";
 experiments.alias.controls.tone.label="输入频率 f";
 experiments.wave.controls.gain.label="660 Hz 的幅度 A";
-experiments.dtft.hint="沿横轴改变 ω，看 X 的实部、虚部和幅度怎样变化。再增加 DFT 点数 N。";
+experiments.dtft.hint="DTFT 在任意角频率 ω 都可求值。N 点 DFT 每隔 2π/N 取一个值。";
 experiments.dtft.controls.n.label="DFT 点数 N";
 experiments.dtft.controls.w.label="数字角频率 ω";
-experiments.zroc.hint="保持极点 a 不变，切换收敛域 ROC。检查单位圆 |z| = 1 是否在域内。";
+experiments.zroc.hint="同一极点可以对应左边或右边序列，取决于收敛域。";
 experiments.zroc.controls.side.label="收敛域 ROC";
 experiments.lti.hint="已知 x[n] = [1, 2, 3]，h[n] = [1, −1, 0.5]。两串数都从 n = 0 开始。";
-experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 z 的 k−1 次方后还剩几次幂。";
+experiments.inverse.hint="逆 Z 变换取出 z 的 −k 次幂的系数 x[k]。";
 
 </script>
 <script>
@@ -4867,12 +4866,12 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
 (() => {
   const t=String.raw;
   const settings={
-    dft:[{n:"变换点数 N",k:"频点下标 k"},"先选 N = 4、k = 1，再把 N 改为 8。看同一角频率对应的 k 变成几。"],
-    symmetry:[{k:"频点下标 k"},"拖动 k，比较第 k 格与配对的第 q 格。再试试 k = 4。"],
-    circular:[{n:"循环长度 N"},"把 N 从 5 减到 4，再减到 3。看上图的尾项加到下图哪一格。"],
-    bins:[{l:"实采点数 L",pad:"变换点数 N"},"先固定 L 增大 N，再多采样。比较频点间距和谱峰宽度。"],
-    fft:[{stage:"计算阶段 s"},"从 s = 0 逐级往右读。先把偶、奇两组各自做加减，再合并。"],
-    response:[{m:"串联级数 m",w:"角频率 ω"},"固定 ω = 0.75π，逐级增加 m。再拖动 ω，比较低频和高频的增益。"]
+    dft:[{n:"变换点数 N",k:"频点下标 k"},"角频率 π/2 在 4 点 DFT 中对应第 1 格，在 8 点中对应第 2 格。"],
+    symmetry:[{k:"频点下标 k"},"实序列的正、负频率互为共轭。第 1 格和第 7 格是一对。"],
+    circular:[{n:"循环长度 N"},"循环长度 N 小于 5 时，线性卷积的尾项会折回开头。"],
+    bins:[{l:"实采点数 L",pad:"变换点数 N"},"补零使频点更密，延长实际记录才能缩窄主瓣。"],
+    fft:[{stage:"计算阶段 s"},"四点 FFT 先算两组两点 DFT，再用旋转因子合并。"],
+    response:[{m:"串联级数 m",w:"角频率 ω"},"相邻样本取平均时，高频分量更容易相互抵消。"]
   };
   for(const [id,[labels,hint]] of Object.entries(settings)){
     experiments[id].hint=hint;
@@ -4887,14 +4886,14 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
       const N=4*2**s.n,w=2*k/N,v=amplitude(seq4,w*pi);
       return [pair(t`\omega_k&=\frac{2\pi k}{N}=\frac{2\pi\cdot ${k}}{${N}}=${at(w)}`,
         t`X[${k}]&=1+2e^{-j\omega_k}${(4*k)%N?t`\approx`:"="}${z(k,N)}`),
-        t`$x=[1,2,0,0]$ 补零至 $${N}$ 点。横轴读 $\omega_k$，第 $${k}$ 格的高度是 $|X[${k}]|${Number.isInteger(+v.toFixed(9))?"=":t`\approx`}${num(v,3)}$。`];
+        t`$x=[1,2,0,0]$ 补零至 $${N}$ 点。角频率 $\omega_k$ 对应的第 $${k}$ 格的高度是 $|X[${k}]|${Number.isInteger(+v.toFixed(9))?"=":t`\approx`}${num(v,3)}$。`];
     }
     if(id==="symmetry"){
       const q=(8-k)%8;
       return [pair(t`q&=(-k)\bmod 8=${q}`,
         t`X[${q}]&=X^*[${k}]${k%2?t`\approx`:"="}${z(q,8)}`),
         t`$[1,2]$ 补零到 $8$ 点，$X[${k}]${k%2?t`\approx`:"="}${z(k,8)}$。`+
-          (q===k?t`第 $${k}$ 格与自己配对，下图的虚部只能为 $0$。`:t`星号表示取共轭。两格在上图的实部相等，下图的虚部互为相反数。`)];
+          (q===k?t`第 $${k}$ 格与自己配对，虚部只能为 $0$。`:t`星号表示取共轭。两格实部相等，虚部互为相反数。`)];
     }
     if(id==="circular"){
       const N=s.n,a=[1,2,3,2,1];
@@ -4907,13 +4906,13 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
       const L=16*2**s.l,N=L*[1,2,8][s.pad];
       return [pair(t`\Delta f_{\rm grid}&=\frac{f_s}{N}=\frac{64}{${N}}=${64/N}\,\mathrm{Hz}`,
         t`\Delta f_{\rm record}&=\frac{f_s}{L}=\frac{64}{${L}}=${64/L}\,\mathrm{Hz}`),
-        t`$f_s$ 是采样率。横轴相邻两点相距 $${64/N}\,\mathrm{Hz}$。矩形窗从峰心到第一零点相距 $${64/L}\,\mathrm{Hz}$，两侧零点相距 $${128/L}\,\mathrm{Hz}$。`];
+        t`采样率 $f_s=64$ Hz。频点间隔为 $${64/N}\,\mathrm{Hz}$。矩形窗从峰心到第一零点相距 $${64/L}\,\mathrm{Hz}$，两侧零点相距 $${128/L}\,\mathrm{Hz}$。`];
     }
     if(id==="fft"){
       if(s.stage===0)return [pair(t`(x[0],x[2])&=(1,0)`,t`(x[1],x[3])&=(2,0)`),
-        t`原始 $x=[1,2,0,0]$。左列上两行取偶下标，下两行取奇下标。这里只调整顺序。`];
+        t`原序列 $x=[1,2,0,0]$ 按偶、奇下标分组，输入顺序变为 $0,2,1,3$。`];
       if(s.stage===1)return [pair(t`E&=(1+0,1-0)=(1,1)`,t`O&=(2+0,2-0)=(2,2)`),
-        t`中列的 $E$ 是偶数组的两点 DFT，$O$ 是奇数组的两点 DFT。每组上行求和，下行求差。`];
+        t`$E$ 和 $O$ 分别是偶、奇两组的两点 DFT。每组上行求和，下行求差。`];
       return [pair(t`X[1]&=E[1]+W_4O[1]=1-2j`,t`X[3]&=E[1]-W_4O[1]=1+2j`),
         t`$W_4=-j$，奇数组的 $2$ 先变成 $-2j$。另两行用 $W_4^0=1$，得 $X[0]=1+2=3$、$X[2]=1-2=-1$。`];
     }
@@ -4921,7 +4920,7 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
       const m=s.m,w=+s.w.toFixed(3),gain=filterValues(id,s)(w);
       return [pair(t`|H(e^{j\omega})|&=\left|\cos\frac{\omega}{2}\right|^m`,
         t`&=\left|\cos\frac{${at(w)}}2\right|^{${m}}${w===0||w===1?"=":t`\approx`}${num(gain*100,w===1||gain>=.0001?2:6)}\%`),
-        t`每级取相邻两点的平均，$H_1=(1+e^{-j\omega})/2$。横轴选 $\omega$，曲线高度是串联 $${m}$ 级后保留的振幅比例。`];
+        t`每级取相邻两点的平均，$H_1=(1+e^{-j\omega})/2$。串联 $${m}$ 级后，增益为单级增益的 $${m}$ 次方。`];
     }
   };
 })();
@@ -4935,26 +4934,26 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
    const ex=experiments[id];ex.hint=hint;
    Object.entries(labels).forEach(([k,label])=>ex.controls[k].label=label);
  };
- set("linear","切换 N 和对称性，看下图 0、π 两端的幅度哪一个变成零。",{even:"长度 N",odd:"h[n] 对称性"});
- set("fir","拖动 ωc 移动截止点。增加 N，比较过渡带和下图的系数。",{m:"长度 N",fc:"截止频率 ωc",win:"窗函数 w[n]"});
- set("iir","固定 ΩT，切换计算方法。对比同一个输入频率对应的 ω。",{method:"频率映射",om:"相位增量 ΩT"});
- set("butter","把 ωs 拉近 0.5π，再提高衰减要求 As，观察阶数 N。",{stop:"阻带边缘 ωs",as:"最低衰减 As"});
- set("mapping","拖动第一条边界，切换滤波器类型。看哪些频率被保留。",{kind:"滤波器类型",c:"边界 Ωc 或 Ω₁"});
- set("noise","把 a 从正数调到负数，比较功率谱峰值的位置和相邻两拍的相关值。",{a:"延迟系数 a",v:"输入方差 σₓ²"});
- set("quant","切换量化方式 Q，再增加小数位 b，看最后三拍能否归零。",{a:"反馈系数 a",bits:"小数位 b",round:"量化方式 Q"});
+ set("linear","N 的奇偶性和系数对称性决定哪些端点必为零。",{even:"长度 N",odd:"h[n] 对称性"});
+ set("fir","同种窗下，N 越大，过渡带通常越窄。",{m:"长度 N",fc:"截止频率 ωc",win:"窗函数 w[n]"});
+ set("iir","冲激响应不变法会折回频率，双线性变换会压缩频率。",{method:"频率映射",om:"相位增量 ΩT"});
+ set("butter","过渡带越窄，阻带衰减要求越高，通常需要的阶数越高。",{stop:"阻带边缘 ωs",as:"最低衰减 As"});
+ set("mapping","同一个低通原型可以变换成高通、带通或带阻。",{kind:"滤波器类型",c:"边界 Ωc 或 Ω₁"});
+ set("noise","a 由正变负时，相邻两拍的相关变号，谱峰从 0 移到 π。",{a:"延迟系数 a",v:"输入方差 σₓ²"});
+ set("quant","小数位越多，量化间隔越小。舍入仍可能使输出无法归零。",{a:"反馈系数 a",bits:"小数位 b",round:"量化方式 Q"});
  window.formula3=function(id,s){
   if(id==="linear"){
    const N=s.even?8:7,sign=s.odd?-1:1;
    const h=[1,3,5,...(s.even?[6,6*sign]:[s.odd?0:6]),5*sign,3*sign,sign];
    const dc=h.reduce((a,b)=>a+b,0),ny=h.reduce((a,b,i)=>a+(-1)**i*b,0);
    return [r`\begin{aligned} H(1)&=\sum_{n=0}^{${N-1}}h[n]=${dc}\\H(-1)&=\sum_{n=0}^{${N-1}}(-1)^nh[n]=${ny}\end{aligned}`,
-    r`上图 $N=${N}$ 个系数满足 $h[n]=${s.odd?"-":""}h[${N-1}-n]$。下图左端 $\omega=0$ 直接相加，右端 $\omega=\pi$ 交替加减，再取绝对值。`];
+    r`共 $N=${N}$ 个系数，满足 $h[n]=${s.odd?"-":""}h[${N-1}-n]$。求幅度时，$\omega=0$ 直接相加，$\omega=\pi$ 交替加减，再取绝对值。`];
   }
   if(id==="fir"){
    const m=(s.m-1)/2,h=firValues(s),f=filterValues("fir",s);
    return [r`\begin{aligned} h[n]&=\frac{w[n]h_d[n]}{\sum_k w[k]h_d[k]},\quad h[${m}]\approx ${fmt(h[m],4)}\\
    20\log_{10}|H(e^{j${fmt(s.fc)}\pi})|&\approx ${fmt(db(f(s.fc)),2)}\,\mathrm{dB}\end{aligned}`,
-   r`下图是理想低通 $h_d[n]$ 乘${s.win?"矩形窗":"汉明窗"}后归一化的 $N=${s.m}$ 个系数。中心 $\alpha=${m}$。上图标出 $\omega_c=${fmt(s.fc)}\pi$ 处的增益。`];
+   r`理想低通 $h_d[n]$ 乘${s.win?"矩形窗":"汉明窗"}后归一化，得到 $N=${s.m}$ 个系数。对称中心 $\alpha=${m}$，截止频率 $\omega_c=${fmt(s.fc)}\pi$。`];
   }
   if(id==="iir"){
    const x=s.om,k=Math.floor((x+Math.PI)/(2*Math.PI)),w=s.method?x-2*Math.PI*k:2*Math.atan(x/2);
@@ -4974,7 +4973,7 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
     r`横轴是模拟角频率 $\Omega$。取 $s=j\Omega$，把 $p$ 代进低通原型。$\Omega_c=${a}$ 处为半功率点，保留其${t?"右":"左"}侧。`];
    return [r`\begin{aligned}p&=${t===2?r`\frac{s^2+\Omega_0^2}{Bs}=\frac{s^2+${a*b}}{3s}`:r`\frac{Bs}{s^2+\Omega_0^2}=\frac{3s}{s^2+${a*b}}`}\\
    \Omega_0&=\sqrt{\Omega_1\Omega_2}=\sqrt{${a}\times ${b}}\approx ${center}\end{aligned}`,
-   r`带宽 $B=\Omega_2-\Omega_1=3\,\mathrm{rad/s}$。横轴 $\Omega$ 走到中心 $\Omega_0$ 时，${t===2?"带通的增益达到 $1$":"带阻的增益降到 $0$"}。`];
+   r`带宽 $B=\Omega_2-\Omega_1=3\,\mathrm{rad/s}$。中心频率 $\Omega_0$ 处，${t===2?"带通的增益达到 $1$":"带阻的增益降到 $0$"}。`];
   }
   if(id==="noise"){
    const a=s.a,v=s.v;
@@ -4988,7 +4987,7 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
    for(let n=1;n<=12;n++)y=Math.sign(a*y)*(s.round?Math.floor:Math.round)(Math.abs(a*y)*m)/m;
    return [r`\begin{aligned}\Delta&=2^{-b}=2^{-${s.bits}}=\frac{1}{${m}}\\
    y[n]&=Q(a\,y[n-1]),\quad y[12]=${y?(y<0?"-":"")+r`\frac{1}{${m}}`:"0"}\end{aligned}`,
-   r`横轴 $n$ 是拍数。从 $y[0]=7/8$ 开始，每拍先乘 $a=${a}$，再用 $Q$ ${s.round?"向零截断":"舍入到最近的格点"}。纵轴相邻可取值相差 $\Delta$。`];
+   r`从 $y[0]=7/8$ 开始，每拍先乘 $a=${a}$，再用 $Q$ ${s.round?"向零截断":"舍入到最近的格点"}。相邻量化值相差 $\Delta$。`];
   }
  };
 })();
@@ -5006,7 +5005,7 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
     ],
     symmetry: [
       "k = 0 对应直流。四个样本相加，X[0] = 3，虚部为零。",
-      "选 k = 1，配对下标是 8 − 1 = 7。上图等高，下图反号。",
+      "选 k = 1，配对下标是 8 − 1 = 7。实部相同，虚部反号。",
       "换到 k = 7。把 X[1] 的虚部变号，就能补出 X[7]。",
       "k = 4 对应 π，8 − 4 仍为 4。自己和自己共轭，虚部只能为零。"
     ],
@@ -5026,9 +5025,9 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
       "第二级合并。奇组的 2 乘 −j，再加上偶组的 1，得到 X[1]。"
     ],
     response: [
-      "固定 ω = 0.75π。只过一级平均器，橙点高度约为 0.383。",
+      "固定 ω = 0.75π。只过一级平均器，幅度增益约为 0.383。",
       "串联 3 级，增益连乘 3 次。这个高音只剩原振幅的 5.6%。",
-      "串联 6 级，增益再平方。高音只剩 0.3%，试听低音还剩多少。"
+      "串联 6 级，增益再平方。高音的振幅只剩约 0.3%。"
     ],
     linear: [
       "N = 7，系数对称。中心在第 3 格。π 处碰巧为零，换系数就可能改变。",
@@ -5037,7 +5036,7 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
       "改为 8 点反对称。系数和为 0，π 处交替加减后却能保留信号。"
     ],
     fir: [
-      "矩形窗取 9 个系数，中心在第 4 格。看 0.45π 附近的下降段。",
+      "矩形窗取 9 个系数，中心在第 4 格。截止频率 0.45π 附近的过渡带较宽。",
       "增到 41 个系数，中心移到第 20 格。同样的截止点，过渡带变窄。",
       "保留 41 点，换汉明窗。两端系数减小，阻带小峰也跟着降低。"
     ],
@@ -5050,18 +5049,18 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
       "阻带边缘取 0.75π，要求衰减 15 dB。阶数下限 1.94，取 2 阶。",
       "移到 0.7π，留给曲线下降的空间变小。下限 2.54，取 3 阶。",
       "移到 0.65π，衰减要求不变。下限 3.49，向上取 4 阶。",
-      "移到 0.6π。阶数下限 5.36，至少 6 阶才能压到橙点下方。"
+      "移到 0.6π。阶数下限 5.36，至少 6 阶才能达到 15 dB。"
     ],
     mapping: [
       "低通用 Ω/2。Ω 从 0 增到 2，增益从 1 降到约 0.707。",
-      "高通改用 2/Ω。边界仍在 2，橙色通带换到右侧。",
-      "带通边界取 2 和 5。中心 Ω = √10，蓝线在这里达到 1。",
+      "高通改用 2/Ω。边界仍在 2，通带为 Ω ≥ 2。",
+      "带通边界取 2 和 5。中心 Ω = √10，中心增益为 1。",
       "换成带阻。中心仍为 √10，这里的增益降到 0，两侧通过。"
     ],
     noise: [
       "取 a = 0，去掉延迟项。白噪声方差为 1，功率谱处处为 1。",
       "改为 a = 0.5，直流处两项同向，功率谱升到 1.5² = 2.25。",
-      "改为 a = −0.5，π 处两项同向。峰值仍为 2.25，位置换到右端。"
+      "改为 a = −0.5，π 处两项同向。峰值仍为 2.25，峰值频率变为 π。"
     ],
     quant: [
       "a = 0.5，留 3 位二进制小数。1/8 减半得 1/16，舍入回到 1/8。",
@@ -5078,26 +5077,26 @@ experiments.inverse.hint="改变要找的样本下标 k，观察每一项乘上 
 <script>
 "use strict";
 const keys={
- wave:[["t","时间。上图从左到右是一段时长，固定同一个 t 就能把两条波相加。"],["f_0, T_0","基频是 220 Hz。一个周期的时长是 1/220 秒。"],["k, k f_0","第 k 次谐波的频率为基频的 k 倍。取 k = 3 就是 660 Hz。"],["A_k,\\varphi_k","第 k 个余弦分量的幅度和相位。相位决定波形在周期的什么位置起步。"],["b_k","第 k 个正弦分量的系数。单测正弦不足以识别任意相位的波，还要测余弦。"],["c_0","一个周期内的平均值。纯正弦的平均值为零。"]],
- samples:[["n","输出的样本编号。下图横轴表示 n。"],["x[n],y[n]","x 是原序列，y 是变换后的序列。方括号内是取值位置。"],["d","向右移动的格数。负值表示向左。"]],
- alias:[["f","每秒振动的次数，单位 Hz。"],["f_s,T","每秒取样次数与两次取样之间的时间，互为倒数。"],["\\Omega,\\omega","前者是每秒增加的角度，后者是每个采样间隔增加的角度。两者相差一个采样周期的乘数。"],["f_{\\rm alias}","采样后，在零到半个采样率之间能产生同一串余弦样本的频率。"]],
- lti:[["x[k]","第 k 拍的输入，图里第 0、1、2 拍分别是 1、2、3。"],["h[k]","只在第 0 拍输入一个 1，系统留下的原始响应。图里依次是 1、−1、0.5。"],["n,k","n 是想算的输出时刻。算某一拍时把 n 固定住，k 逐个走过输入样本。"],["h[n-k]","第 k 拍的输入到第 n 拍已经过去 n−k 拍，因此要查 h 的第 n−k 项。"],["y[n]","按列相乘，再把所有列加起来。底行列出算完的整串输出。"]],
- dtft:[["x[n]","小写 x 是第 n 拍的时域样本。"],["\\omega","从一个样本到下一个样本，相位走过的弧度。频谱的横坐标，可连续选择。"],["e^{-j\\omega n}","对照波在第 n 拍的值。实部是余弦，虚部是正弦的相反数。"],["X(e^{j\\omega})","全部样本乘对照波再相加。得到一个复数，它的模就是该频率的幅度。"],["X_N[k]","从整条频谱均匀读取 N 个值中的第 k 个，从 0 编号。原卷的 X(0) 在本题指第 0 格。"],["h[n], H(e^{j\\omega})","h 是系统的冲激响应。把 h 按照同一个公式变换，得到大写 H，也就是系统的频率响应。"]],
- zroc:[["z","复平面中的一个位置。离原点的距离是模，方向是角度。"],["a","让分母为零的极点。图中位于实轴。"],["\\mathrm{ROC}","让 Z 变换绝对收敛的所有 z。它决定原序列向哪边延伸。"],["|z|=1","单位圆。整圈都在系统函数的收敛域中，系统才稳定。"]],
- inverse:[["X(z)","把样本作为系数写成的式子。每一列对应其中一项。"],["k","希望取回的样本下标。"],["z^{k-1}","乘上这个因子，原来负 k 次幂的那一项会变成负一次幂。"],["\\oint,\\operatorname{coef}","沿收敛域内的圆逆时针积分，除以 2πj 后，结果就是负一次幂的系数。"]],
- dft:[["N","一圈均分成多少格。补零后 N 增大，原有四项不变。"],["k,\\omega_k","k 是格子的编号，角度等于格号乘每格宽度。"],["X_N[k]","第 k 个频点的复数值。平面图显示它的模，三维图还显示实部和虚部。"]],
- symmetry:[["N,k","这里一圈有 8 个格子。k 是你选的那个频率下标。"],["q=(-k)_N","反向走 k 格对应的编号，例如第 1 格对应第 7 格。"],["X^*[k]","星号在右上角表示共轭。实部保持不变，虚部变号。"]],
- circular:[["x[n],h[n]","两段输入都是连续的三个 1，从 0 开始。"],["N","输出一圈能放几个数。"],["y_{\\rm lin}[n],y_N[n]","线性卷积保持原有下标。循环卷积把相隔 N 的数叠加到同一位置。"]],
- bins:[["f_s","每秒采 64 个样本。"],["L","实际录下来的样本数。它决定观察了多长时间。"],["N","补零后参与 DFT 的总点数。"],["\\Delta f","相邻两个 DFT 频点的间隔，不等于能分开的最小音高差。"]],
+ wave:[["t","时间。两条波在同一时刻的值相加，得到混合波。"],["f_0, T_0","基频是 220 Hz。周期为 1/220 秒。"],["k, k f_0","第 k 次谐波的频率是基频的 k 倍，如 3 × 220 = 660 Hz。"],["A_k,\\varphi_k","第 k 个余弦分量的幅度和相位。相位决定波形在周期的什么位置起步。"],["b_k","第 k 个正弦分量的系数。单测正弦不足以识别任意相位的波，还要测余弦。"],["c_0","一个周期内的平均值。纯正弦的平均值为零。"]],
+ samples:[["n","输出样本的下标。"],["x[n],y[n]","x 为原序列，y 为变换后序列。方括号内是下标。"],["d","向右移动的格数。负值表示向左。"]],
+ alias:[["f","每秒振动的次数，单位 Hz。"],["f_s,T","每秒取样次数与两次取样之间的时间，互为倒数。"],["\\Omega,\\omega","Ω 是每秒的相位增量，ω 是每个采样间隔的相位增量，ω = ΩT。"],["f_{\\rm alias}","采样后，在零到半个采样率之间能产生同一串余弦样本的频率。"]],
+ lti:[["x[k]","第 k 拍的输入。前三拍依次为 1、2、3。"],["h[k]","只在第 0 拍输入一个 1 时的系统响应。本例依次为 1、−1、0.5。"],["n,k","n 为输出时刻。固定 n 后，k 遍历输入样本。"],["h[n-k]","第 k 拍的输入到第 n 拍已经过去 n−k 拍，因此要查 h 的第 n−k 项。"],["y[n]","第 n 拍的输出，等于各列乘积之和。"]],
+ dtft:[["x[n]","第 n 拍的时域样本。"],["\\omega","每个采样间隔的相位增量，单位为弧度。它在频谱横轴上连续变化。"],["e^{-j\\omega n}","对照波在第 n 拍的值。实部是余弦，虚部是正弦的相反数。"],["X(e^{j\\omega})","样本与对照波逐项相乘再求和，所得复数的模是该频率的幅度。"],["X_N[k]","在频谱上等距取 N 个值，按 k 从 0 编号。原题的 X(0) 指第 0 格。"],["h[n], H(e^{j\\omega})","h 是系统的冲激响应。对 h 做 DTFT，得到系统的频率响应 H。"]],
+ zroc:[["z","复平面中的一个位置。离原点的距离是模，方向是角度。"],["a","本例的实极点，代入后分母为零。"],["\\mathrm{ROC}","让 Z 变换绝对收敛的所有 z。它决定原序列向哪边延伸。"],["|z|=1","单位圆。整圈都在系统函数的收敛域中，系统才稳定。"]],
+ inverse:[["X(z)","把样本作为系数写成的式子。每一列对应其中一项。"],["k","希望取回的样本下标。"],["z^{k-1}","乘上这个因子，原来负 k 次幂的那一项会变成负一次幂。"],["\\oint,\\operatorname{coef}","沿收敛域内的圆逆时针积分，再除以 2πj，得到负一次幂的系数。"]],
+ dft:[["N","一个周期内的频点数。补零后 N 增大，原有四项不变。"],["k,\\omega_k","k 是格子的编号，角度等于格号乘每格宽度。"],["X_N[k]","第 k 个频点的复数值。平面图显示它的模，三维图还显示实部和虚部。"]],
+ symmetry:[["N,k","本例共 8 个频点，k 为频点下标。"],["q=(-k)_N","与 k 配对的下标。本例第 1 格对应第 7 格。"],["X^*[k]","右上角的星号表示共轭，实部不变，虚部变号。"]],
+ circular:[["x[n],h[n]","两段输入都是连续的三个 1，从 0 开始。"],["N","循环卷积的点数。"],["y_{\\rm lin}[n],y_N[n]","线性卷积保持原有下标。循环卷积把相隔 N 的数叠加到同一位置。"]],
+ bins:[["f_s","每秒采 64 个样本。"],["L","实际采样的点数。采样率固定时，L 决定记录时长。"],["N","补零后参与 DFT 的总点数。"],["\\Delta f","相邻 DFT 频点的间隔。可分辨的最小频差还取决于记录长度和窗型。"]],
  fft:[["E[k],O[k]","偶数位做一次短 DFT 得到 E，奇数位同理得到 O。"],["W_4^k","合并前给奇数组乘的旋转因子。k 取 0 和 1 时分别为 1、−j。"],["X[k], X[k+2]","同一对中间结果一加一减，同时得到两个输出。"]],
- response:[["\\omega","输入波的数字角频率。平面图中沿横轴变化，三维图中每层对应一个频率。"],["m","相邻两点取平均的操作重复多少次。"],["|H(e^{j\\omega})|","输出幅度与输入幅度的比值。比值为 0.5 时该频率的振幅减半。"]],
- linear:[["h[n],N","上图的每个值都是冲激响应的一个系数，N 是系数总数。"],["H(1),H(-1)","频率响应在零频和半圈处的值。下图两个端点显示它们的绝对值。"],["(N-1)/2","首尾两项的中点，也是非零频段上的群延时。"]],
+ response:[["\\omega","输入波的数字角频率。平面图中沿横轴变化，三维图中每层对应一个频率。"],["m","两点平均滤波器的串联级数。"],["|H(e^{j\\omega})|","输出幅度与输入幅度的比值。比值为 0.5 时该频率的振幅减半。"]],
+ linear:[["h[n],N","h[n] 是冲激响应的第 n 项，N 是系数总数。"],["H(1),H(-1)","频率响应在零频和半圈处的值。下图两个端点显示它们的绝对值。"],["(N-1)/2","首尾两项的中点，也是非零频段上的群延时。"]],
  fir:[["N","保留的系数个数。"],["\\omega_c","期望的截止频率。"],["h_d[n],w[n]","理想响应与窗函数。逐项相乘后，再按系数和归一化得到 h。"],["H(e^{j\\omega})","冲激响应 h 的 DTFT。增益图将它的模换算成分贝。"]],
  iir:[["\\Omega,T","模拟角频率与采样间隔。两者相乘是一个采样间隔内的相位变化。"],["\\omega","数字角频率。纵轴用 π 作单位，读到 0.5 就是 π/2。"]],
- butter:[["\\omega_s,A_s","阻带从哪个角频率开始，以及从这里起至少压低多少分贝。"],["r","预畸变后的阻带与截止角频率之比。"],["N","达到指标的最低阶数。计算得到小数时向上取整。"]],
+ butter:[["\\omega_s,A_s","阻带起始角频率和阻带最小衰减，后者以分贝计。"],["r","预畸变后的阻带与截止角频率之比。"],["N","满足指标的最低阶数，向上取整。"]],
  mapping:[["s,p","s 是目标模拟滤波器的复频率，p 是代回低通原型的位置。"],["\\Omega_1,\\Omega_2","频带的两个边界。横轴单位是弧度每秒。"],["B,\\Omega_0","带宽为两边界之差，中心角频率是两边界的几何平均。"]],
  noise:[["a,\\sigma_x^2","前一拍的权重和输入白噪声的方差。"],["R_y[m]","输出与它错开 m 拍后的相关。零延迟时就是平均功率。"],["S_y(\\omega)","输出功率谱，是自相关序列的 DTFT。"]],
- quant:[["a","上一次输出乘以这个数，得到量化前的值。"],["b,\\Delta","二进制小数位数和相邻两级的间隔。每多一位，间隔减半。"],["Q","每次乘法后，按所选规则把结果放到可表示的格点。"]]
+ quant:[["a","反馈系数，乘以上一次输出得到量化前的值。"],["b,\\Delta","二进制小数位数和相邻两级的间隔。每多一位，间隔减半。"],["Q","每次乘法后，按所选规则把结果放到可表示的格点。"]]
 };
 function initReading(id,host){
  const panel=document.createElement('div');
@@ -5209,7 +5208,7 @@ function home(day,anchor){
   state.day=day;save();
   const last=data[state.last]&&!state.done[state.last]?state.last:orderIds.find(id=>!state.done[id])||"wave";
   main.innerHTML='<div class="frame"><section class="hero"><div class="intro"><div class="eyebrow"><span></span>DIGITAL SIGNAL PROCESSING</div>'+
-    '<h1>三天读懂<br><strong>数字信号处理</strong></h1><p>画一段声音，拆出它的频率。<br>再设计一只滤波器，听听哪些音留下了。</p>'+
+    '<h1>三天读懂<br><strong>数字信号处理</strong></h1><p>20 课 · 9 个三维实验 · 7 套往年卷</p>'+
     '<div class="actions"><a class="primary" href="'+lessonLink(last)+'">'+(state.last?"继续学习":"开始第一课")+icon("arrow")+'</a><a class="plain" href="#day/'+(day+1)+'">'+icon("list")+'课程目录</a></div></div>'+
     '<div class="illustration"><canvas aria-label="三条正弦波叠成一个声音。拖动高音比例可以改变波形和音色。"></canvas>'+
     '<div class="art-controls"><button data-play></button><label>高音占比<input aria-label="高音混合量" type="range" min="0" max="100" value="76"><output></output></label><button data-listen>'+icon("sound")+'试听</button></div></div></section>'+
@@ -5225,7 +5224,7 @@ function home(day,anchor){
     if(location.hash.startsWith("#day/"))history.replaceState(null,"","#day/"+(n+1));
   });
   document.querySelectorAll("[data-mini]").forEach(mini);
-  $("#sources").onclick=()=>info("课程依据与参考",'<p>课件覆盖第 1–8、10、11 章。图中数值可重算，篇内页码按课程 PDF 排列。第 9 章未在本次资料中单列。</p><p>考点频次取自 2009–2010 至 2015–2016 七套试卷的 152 条分章题目。同一卷多次出现计为一套。模拟卷按课堂展示的七大题改编，评分细则供自评。</p><p>傅里叶旋转演示参考 <a href="https://www.3blue1brown.com/lessons/fourier-transforms/" target="_blank" rel="noopener">3Blue1Brown</a> 的图解。也可看<a href="https://www.bilibili.com/video/BV1pW411J7s8/" target="_blank" rel="noopener">中文讲解</a>。课程编排参考<a href="https://www.icourse163.org/course/XDU-1002200002" target="_blank" rel="noopener">西电数字信号处理</a>。</p><p>进度、作答和笔记保存在当前浏览器。</p>');
+  $("#sources").onclick=()=>info("课程依据与参考",'<p>课件覆盖第 1–8、10、11 章。页码按课程 PDF 标注。第 9 章未在本次资料中单列。</p><p>考点频次取自 2009–2010 至 2015–2016 七套试卷的 152 条分章题目。同一卷多次出现计为一套。模拟卷按课堂展示的七大题改编，评分细则供自评。</p><p>傅里叶旋转演示参考 <a href="https://www.3blue1brown.com/lessons/fourier-transforms/" target="_blank" rel="noopener">3Blue1Brown</a> 的图解。也可看<a href="https://www.bilibili.com/video/BV1pW411J7s8/" target="_blank" rel="noopener">中文讲解</a>。课程编排参考<a href="https://www.icourse163.org/course/XDU-1002200002" target="_blank" rel="noopener">西电数字信号处理</a>。</p><p>进度、作答和笔记保存在当前浏览器。</p>');
   if(anchor)$("#plan").scrollIntoView();
 }
 function info(title,html){
@@ -5246,7 +5245,7 @@ function search(){
     d.querySelector(".inside").innerHTML=matches.map(id=>{
       const hit=data[id].terms.find(t=>t.join(" ").toLowerCase().includes(q));
       return '<a class="hit" href="'+lessonLink(id,1)+'"><b>'+titles[id]+'</b><small>'+(q&&hit?rich(hit[0])+'　'+rich(hit[1]):data[id].checkpoints.slice(0,4).map(rich).join("　"))+'</small></a>';
-    }).join("")||'<p>没有找到对应词。试试「采样」「ROC」或「窗函数」。</p>';
+    }).join("")||'<p>无匹配结果</p>';
   }
   d.querySelector("button").onclick=()=>d.close();
   input.oninput=results;input.onkeydown=e=>{if(e.key==="Enter")d.querySelector("a")?.click()};
@@ -5258,14 +5257,14 @@ function lesson(id,tab){
   main.innerHTML='<div class="frame chapter"><div class="crumbs"><a href="#day/'+(day+1)+'">'+icon("back")+'第 '+(day+1)+' 天 · '+days[day]+'</a><span> / </span>第 '+(i+1)+' 课</div>'+
     '<div class="lesson-title"><h1>'+titles[id]+'</h1><div><button id="words">'+icon("book")+'术语</button><button id="write">'+icon("pencil")+'笔记</button></div></div>'+
     (studyIntro[id]?'<div class="studyIntro">'+rich(studyIntro[id])+'</div>':'')+
-    '<div class="desk"><section class="studio"></section><section class="workarea"><div class="tabs">'+["先动手","看推导","做例题","自测"].map((label,k)=>'<button data-tab="'+k+'">'+label+'</button>').join("")+'</div><div id="study"></div></section></div>'+
+    '<div class="desk"><section class="studio"></section><section class="workarea"><div class="tabs">'+["实验","推导","例题","自测"].map((label,k)=>'<button data-tab="'+k+'">'+label+'</button>').join("")+'</div><div id="study"></div></section></div>'+
     bankLesson(id)+
     '<div class="pager">'+(i?'<a href="'+lessonLink(orderIds[i-1])+'">'+icon("back")+'上一课</a>':'<a href="#home">'+icon("back")+'首页</a>')+
     '<a id="completion" href="'+(i===19?"#exam":lessonLink(orderIds[i+1]))+'">'+(i===19?"进入模拟卷":'下一课　'+titles[orderIds[i+1]])+icon("arrow")+'</a></div></div>';
   closeView=studio(id,$(".studio"));
   $("#words").onclick=()=>info("本课术语",glossary(l));
   $("#write").onclick=()=>{
-    info(titles[id],'<label>记下还没弄明白的一步<textarea id="memo" rows="6" maxlength="6000">'+esc(state.notes[id])+'</textarea></label><button class="primary" id="saveNote">保存到错题本</button>');
+    info(titles[id],'<label>本课笔记<textarea id="memo" rows="6" maxlength="6000">'+esc(state.notes[id])+'</textarea></label><button class="primary" id="saveNote">保存到错题本</button>');
     $("#saveNote").onclick=()=>{state.notes[id]=$("#memo").value.trim();save();$("#terms").close();notifyUser("笔记已保存")};
   };
   const box=$("#study");
@@ -5280,7 +5279,7 @@ function lesson(id,tab){
     if(id==="dtft")$(".studio").switchSpectrum(n===2?0:null);
     if(n===0){
       const [task,result]=tasks[id];
-      box.innerHTML='<h2>'+task+'</h2><p>'+rich(result)+'</p>'+(id==="wave"?'<button class="go" id="matchSound">试着检测两个频率 '+icon("play")+'</button>':id==="dtft"?'<div class="quickFreq">'+["0","π/4","π/2","π"].map((f,i)=>'<button data-frequency="'+[0,.25,.5,1][i]+'">'+f+'</button>').join("")+'</div>':"")+'<div id="trial"></div><div class="subhead">本课用语</div>'+glossary({...l,terms:l.terms.slice(0,2)})+next("看计算过程",1);
+      box.innerHTML='<h2>'+task+'</h2><p>'+rich(result)+'</p>'+(id==="wave"?'<button class="go" id="matchSound">测各次谐波的幅度 '+icon("play")+'</button>':id==="dtft"?'<div class="quickFreq">'+["0","π/4","π/2","π"].map((f,i)=>'<button data-frequency="'+[0,.25,.5,1][i]+'">'+f+'</button>').join("")+'</div>':"")+'<div id="trial"></div><div class="subhead">本课用语</div>'+glossary({...l,terms:l.terms.slice(0,2)})+next("看计算过程",1);
       if(id==="wave")$("#matchSound").onclick=()=>{const el=$('[data-param=mode]');el.value=5;el.dispatchEvent(new Event("input",{bubbles:true}));$(".studio").scrollIntoView({block:"start"})};
       if(id==="dtft")box.querySelectorAll("[data-frequency]").forEach(b=>b.onclick=()=>{const el=$('[data-param=w]');el.value=b.dataset.frequency;el.dispatchEvent(new Event("input",{bubbles:true}))});
       if(["wave","alias","dtft","dft","fir","response","butter"].includes(id))soundPuzzle(id,$("#trial"));
@@ -5288,15 +5287,15 @@ function lesson(id,tab){
       const v=l.steps[step];
       box.innerHTML='<div class="stepnav">'+l.steps.map((s,j)=>'<button data-step="'+j+'" aria-label="'+esc(s[0])+'" aria-pressed="'+(j===step)+'">'+(j+1)+'</button>').join("")+'</div>'+
         '<h2>'+rich(v[0])+'</h2><p>'+rich(v[1])+'</p>'+eq(v[2])+'<p>'+rich(v[3])+'</p>'+
-        '<div class="stepend">'+(step?'<button data-step="'+(step-1)+'">'+icon("back")+'上一步</button>':"")+(step<l.steps.length-1?'<button class="go" data-step="'+(step+1)+'">下一步'+icon("arrow")+'</button>':next("试做例题",2))+'</div>'+
+        '<div class="stepend">'+(step?'<button data-step="'+(step-1)+'">'+icon("back")+'上一步</button>':"")+(step<l.steps.length-1?'<button class="go" data-step="'+(step+1)+'">下一步'+icon("arrow")+'</button>':next("试例题",2))+'</div>'+
         '<small class="refs">'+esc(l.refs)+'</small>';
     }else if(n===2){
       const e=l.example;
-      box.innerHTML='<div class="subhead">例题</div><p class="prompt">'+rich(e.q)+'</p>'+(id==='dtft'?sixBridge():'')+'<div id="unfold"></div><button id="showStep" class="go">提示第一步'+icon("down")+'</button>';
+      box.innerHTML='<p class="prompt">'+rich(e.q)+'</p>'+(id==='dtft'?sixBridge():'')+'<div id="unfold"></div><button id="showStep" class="go">第一步'+icon("down")+'</button>';
       const syncSix=k=>{
         $(".studio").switchSpectrum(k);
         box.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.k===k)));
-        $("#sixread").innerHTML=rich("$k="+k+"$，$\\omega_{"+k+"}=2\\pi\\times "+k+"/6$。本格对应的角度是 "+sixLocations[k]+"。");
+        $("#sixread").innerHTML=sixAngle(k);
       };
       if(id==="dtft"){box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>syncSix(+b.dataset.k));syncSix(0)}
       let idx=0;
@@ -5305,10 +5304,10 @@ function lesson(id,tab){
         if(idx<e.work.length){
           $("#unfold").insertAdjacentHTML("beforeend",'<div class="solution-line"><span>'+fmt(idx+1)+'</span><p>'+rich(e.work[idx])+'</p></div>');
           idx++;
-          $("#showStep").innerHTML=(idx===e.work.length?"核对答案":"继续下一步")+icon("down");
+          $("#showStep").innerHTML=(idx===e.work.length?"核对答案":"下一步")+icon("down");
         }else{
           $("#showStep").remove();
-          $("#unfold").insertAdjacentHTML("beforeend",'<p class="verdict">'+rich(e.answer)+'</p><p>'+rich(e.trap)+'</p>'+next("换道题试试",3));
+          $("#unfold").insertAdjacentHTML("beforeend",'<p class="verdict">'+rich(e.answer)+'</p><p>'+rich(e.trap)+'</p>'+next("自测",3));
         }
         box.scrollTop=box.scrollHeight;
       };
@@ -5349,7 +5348,7 @@ function quiz(id,box){
         if(j<qs.length-1){j++;show();return}
         quizDiagram(false);
         const left=qs.filter((q,i)=>state.answers[key(i)]!==q.correct).length;
-        box.innerHTML='<h2>本课答对 '+(qs.length-left)+' / '+qs.length+' 题</h2><p>'+(left?"再算一遍没做对的题。":"本课已完成，进度保存在当前浏览器。")+'</p>'+
+        box.innerHTML='<h2>本课答对 '+(qs.length-left)+' / '+qs.length+' 题</h2>'+
           (left?'<button class="go" id="retry">重新练习'+icon("arrow")+'</button>':'<a class="primary" href="'+$("#completion").getAttribute("href")+'">继续'+icon("arrow")+'</a>');
         if(left)$("#retry").onclick=()=>{qs.forEach((q,i)=>{if(state.answers[key(i)]!==q.correct)delete state.answers[key(i)]});save();quiz(id,box)};
       };
@@ -5359,26 +5358,26 @@ function quiz(id,box){
   show();
 }
 const tasks={
-  wave:["把 660 Hz 单独拿出来听","两段音分别来自蓝波和绿波。再听混合音，底下两条谱线的高度就是各自的幅度。选「找出隐藏的频率」，把对照波从 220 Hz 调到 440 Hz，再调到 660 Hz。只有中间一次测得零。"],
-  samples:["盯住最高的样本","橙点原来在 1。反折后它落在 −1，再右移两格就回到 1。变的是位置，高度仍为 3。"],
-  alias:["让两条波穿过同一组点","20 Hz 的余弦，每秒只记 32 次。拿走点之间的线，12 Hz 的余弦也完全符合记录。这就是混叠。"],
-  lti:["先固定输出时刻，再读三列","输入从第 0 拍开始，依次为 1、2、3。原始响应是 1、−1、0.5。算第 2 拍时，第 0 拍的输入已经过去两拍，所以要乘 $h[2]$。第 1 拍的输入乘 $h[1]$，刚到的输入乘 $h[0]$。"],
-  dtft:["DTFT 与 DFT 的对应关系","样本为 $[1,2,0,0]$。选 $\\omega=\\pi/2$。第 0 拍贡献 1，第 1 拍贡献 $2e^{-j\\pi/2}=-2j$。两项相加得 $1-2j$，对应高度 $\\sqrt5$。改成 $\\omega=\\pi/4$，4 点 DFT 没有取这个频率。补零到 8 点后，$X_8[1]$ 就是这里的值。"],
-  zroc:["同一个极点，两种结果","保留极点 0.6，只切换圆内和圆外。单位圆落在收敛域内时，冲激响应的绝对值总和有限，系统稳定。"],
-  inverse:["从多项式里取出 3","把 k 调到 1。式子里只有 3 乘着 z 的负一次方，沿圆积分后只有这一项留下来。"],
-  dft:["在曲线上再取四个点","从 4 点切到 8 点。原来的第 1 点变成第 2 点，数值仍为 1 − 2j。补零只是把取样间距减半。"],
-  symmetry:["比较第 1 点和第 7 点","下标相加是 8。上图的两根橙线一样高，下图一正一负。这两个复数互为共轭。"],
-  circular:["把尾巴折到开头","只给 4 格放 5 个数，下标 4 就回到下标 0。开头的 1 收到末尾的 1，变成了 2。"],
-  bins:["让两个音分开","用 16 个样本，即使补很多零也很难分开两峰。改用 64 个真实样本，观察时间长了，两峰变得清楚。"],
-  fft:["追踪第二个输出","第一级给出 1 和 2。第二级把 2 乘以 −j，结果加到 1 上，得到 1 − 2j。下方另一支做减法。"],
-  response:["听出相邻平均的效果","先听输入，再听输出。高音变化快，相邻两点常常一正一负，平均后会抵消一部分。"],
-  linear:["检查 π 处的零点","选 8 个抽头、对称。把系数交替加减，每对都会抵消。要求保留最高频率时，不能选这一型。"],
-  fir:["把过渡带收窄","先固定截止频率，增加抽头数。蓝线从接近 0 dB 到明显衰减的区间变窄。窗函数主要影响旁瓣高度。"],
-  iir:["找到截止频率的对应点","选双线性变换，把 ΩT 调到 2，对应的数字频率正好是 π/2。继续让 ΩT 等量增加，数字频率每次增加得越来越少。"],
-  butter:["用最低阶达到 15 dB","取 0.75π 和 15 dB。二阶就能满足。把阻带边缘推近 0.5π，过渡更陡，需要的阶数会上升。"],
-  mapping:["保留中间一段频率","选带通，边界取 2 和 5。靠近 0 和远大于 5 的波都会被压低。改成带阻，保留区恰好反过来。"],
-  noise:["给白噪声加一份回声","把上一时刻的样本乘 0.5，再加到当前样本上。相邻输出用到了同一份输入，所以相关值不再是 0。"],
-  quant:["让衰减停在 1/8","只留 3 位小数。1/8 再乘 0.5 得 1/16，刚好卡在两格中间。按图中的舍入规则，它又回到 1/8。"]
+  wave:["440 Hz 分量为零的原因","两条正弦波的频率分别为 220 Hz 和 660 Hz。440 Hz 是 220 Hz 的两倍。用这个频率的正弦波与混合音相乘，一个基波周期内的正负面积恰好抵消，所以二次谐波系数 $b_2=0$。"],
+  samples:["先反折，再右移两拍","已知 $x[1]=3$。反折后，这个样本的下标变成 $-1$，再右移两拍，$-1+2=1$。因此 $y[n]=x[2-n]$ 满足 $y[1]=3$。"],
+  alias:["20 Hz 和 12 Hz 产生相同的样本","采样率为 32 Hz 时，两者的数字角频率分别为 $5\\pi/4$ 和 $3\\pi/4$。它们相加等于 $2\\pi$，所以对整数 $n$，两条零相位余弦的样本逐个相等。"],
+  lti:["第 2 拍有哪些贡献","输入 $x=[1,2,3]$，冲激响应 $h=[1,-1,0.5]$，都从 0 开始。到第 2 拍，三次输入分别过去了 2、1、0 拍。因此 $y[2]=1h[2]+2h[1]+3h[0]=1.5$。"],
+  dtft:["同一频率，两种记法","对 $x=[1,2,0,0]$，取 $\\omega=\\pi/2$，两项相加得 $1+2e^{-j\\pi/2}=1-2j$。4 点 DFT 中 $k=1$ 正好对应这个角度，所以 $X_4[1]=1-2j$，幅度为 $\\sqrt5$。"],
+  zroc:["极点相同，稳定性不同","极点在 $a=0.6$。若收敛域为 $|z|>0.6$，单位圆在其中，系统稳定。若收敛域改为 $|z|<0.6$，单位圆被排除，系统不稳定。"],
+  inverse:["从围线积分取出一个系数","求 $x[1]$ 时乘 $z^{1-1}=1$。沿原点逆时针绕一周，只有 $3z^{-1}$ 的积分非零，等于 $3\\cdot 2\\pi j$。除以 $2\\pi j$ 得 $x[1]=3$。"],
+  dft:["补零后，同一频率对应的新下标","取 $\\omega=\\pi/2$，由 $k=N\\omega/(2\\pi)$ 得 $k=N/4$。补零前后，频点编号从 1 变为 2，值仍为 $X_4[1]=X_8[2]=1-2j$。"],
+  symmetry:["实序列的共轭配对","在 8 点 DFT 中，$k=1$ 对应 $\\pi/4$，$k=7$ 对应 $7\\pi/4$，等价于 $-\\pi/4$。余弦是偶函数，正弦是奇函数，所以两点实部相等、虚部反号，即 $X[7]=X^*[1]$。"],
+  circular:["4 点循环卷积的首项","两段 $[1,1,1]$ 的线性卷积为 $[1,2,3,2,1]$。取 $N=4$ 时，下标 4 与下标 0 对 4 取余都得到 0，因此 $y_4[0]=1+1=2$。"],
+  bins:["补零和延长录音的区别","采样率为 64 Hz。实测 16 点再补零到 64 点，频点间隔为 1 Hz，峰中心到最近零点仍相距 4 Hz。实测 64 点时，这个距离缩到 1 Hz，才更容易分开 8 Hz 和 10 Hz。"],
+  fft:["一次蝶形算出两个频点","输入 $[1,2,0,0]$ 的偶数组为 $[1,0]$，奇数组为 $[2,0]$。各做两点 DFT 得 $E[1]=1$、$O[1]=2$。奇组乘 $W_4=-j$ 后，与偶组相加得 $X[1]=1-2j$，相减得 $X[3]=1+2j$。"],
+  response:["同一个平均器对两种音的影响","试听用 220 Hz 和 825 Hz，对应 $0.2\\pi$ 和 $0.75\\pi$。一次相邻平均后，两者的振幅分别保留约 95% 和 38%。串联三级时，后者只剩 $0.3827^3\\approx5.6\\%$。"],
+  linear:["偶数长度的对称 FIR","当 $N=8$，有 $h[0]=h[7]$、$h[1]=h[6]$，其余两对同理。在 $\\omega=\\pi$ 处，$(-1)^n$ 让每对系数一正一负，恰好抵消。因此这类滤波器不能用来保留最高频率。"],
+  fir:["窗长与窗型各自影响什么","固定截止频率和窗型，把系数从 9 个增至 41 个，过渡带变窄。保持 41 个系数，从矩形窗换成汉明窗，阻带旁瓣降低，过渡带会变宽。"],
+  iir:["双线性变换的频率压缩","当 $\\Omega T=2$，$\\omega=2\\arctan(1)=\\pi/2$。当 $\\Omega T=10$，$\\omega\\approx0.874\\pi$。模拟频率可以无限增加，数字角频率只会趋近 $\\pi$。"],
+  butter:["满足 15 dB 衰减的最低阶","截止频率固定在 $0.5\\pi$。阻带从 $0.75\\pi$ 开始，算得 $N\\ge1.94$，向上取 2 阶。若阻带从 $0.6\\pi$ 就开始，过渡带缩窄，至少需要 6 阶。"],
+  mapping:["带通和带阻的中心频率","两侧边界为 2 和 5 rad/s 时，中心频率为几何平均值 $\\Omega_0=\\sqrt{2\\times5}=\\sqrt{10}$ rad/s。此处归一化带通的增益为 1，带阻的增益为 0。"],
+  noise:["相邻输出为何相关","当 $a=0.5$，$y[n]$ 含有 $0.5x[n-1]$，而 $y[n-1]$ 含有 $x[n-1]$。只有这一对共享同一拍输入，故 $R_y[1]=0.5\\sigma_x^2$。"],
+  quant:["衰减停在 1/8 的原因","保留 3 位二进制小数时，相邻可表示值相差 $1/8$。将 $1/8$ 减半得到 $1/16$，恰好与 0 和 $1/8$ 等距。本例遇到等距时向远离零的方向舍入，结果又是 $1/8$。"]
 };
 
 </script>
@@ -5394,7 +5393,7 @@ const isYear=key=>/^y20\d\d$/.test(key);
 const inGroup=(p,g)=>isYear(g)?sources[p.id][1]===g.slice(1):sources[p.id][0]===+g;
 const groupItems=g=>past.filter(q=>inGroup(q,g));
 function paperShelf(box,initial){
- box.innerHTML='<p class="lede">7 套往年卷 · 152 条分章原题　/　课堂卷 · 7 道大题<br>点击考点开始做题。题目已按原卷重排，部分综合题按小问拆开，参考解答可单独展开。</p>'+
+ box.innerHTML='<p class="lede">7 套往年卷 · 152 条分章原题　/　课堂卷 · 7 道大题</p>'+
  '<div class="filterbar">'+["按章节","七套都考过","课堂原题","按出现次数","按学年"].map((v,i)=>'<button data-filter="'+i+'">'+v+'</button>').join("")+'</div><div id="points"></div>';
  function show(filter){
   let groups=bins(24);
@@ -5420,7 +5419,7 @@ function bankLesson(id){
  const included=past.filter(p=>sources[p.id][4]===id);
  const links=groups.map(i=>'<a href="#past/'+i+'">'+esc(groupLabel(i))+' · '+groupItems(i).length+' 题 '+icon("arrow")+'</a>').concat(included.map(p=>'<a href="#past/'+sources[p.id][0]+'/'+p.id+'">'+sourceLabel(p.id)+' '+icon("arrow")+'</a>'));
  if(!links.length)return "";
- return '<div class="realLinks"><div class="subhead">做这节课的往年题</div>'+links.join("")+'</div>';
+ return '<div class="realLinks"><div class="subhead">本课真题</div>'+links.join("")+'</div>';
 }
 function answerGraphic(id){
  const diagram={"T4-1":[3,0],"T5-1":[4,2],"T6-2":[5,1]}[id];
@@ -5436,7 +5435,7 @@ function pastPage(key,id,origin){
  const back='#guide/0/'+filter;
  const line=v=>String(v).split("$").map((part,i)=>i%2?math(part):esc(part).replace(/\n/g,"<br>")).join("");
  const root='#past/'+key+'/';
- main.innerHTML='<div class="frame page pastpage"><div class="returnbar"><a href="'+back+'">'+icon("back")+(classroom?'课堂原题':'考点分布')+'</a><span>'+(year?'按分章题册顺序':classroom?'课堂卷　'+originals[key-24][1]+' 分':'七套往年卷　·　第 '+rows[0].id[0]+' 章')+'</span></div><h1>'+esc(title)+'</h1><nav class="qnav" aria-label="本组题目"></nav><article id="oneq"></article></div>';
+ main.innerHTML='<div class="frame page pastpage"><div class="returnbar"><a href="'+back+'">'+icon("back")+(classroom?'课堂原题':'考点分布')+'</a><span>'+(year?'分章真题':classroom?'课堂卷　'+originals[key-24][1]+' 分':'七套往年卷　·　第 '+rows[0].id[0]+' 章')+'</span></div><h1>'+esc(title)+'</h1><nav class="qnav" aria-label="本组题目"></nav><article id="oneq"></article></div>';
  const draw=(p)=>{
   const i=rows.indexOf(p), s=sources[p.id],lesson=s[4]||groupLesson(s[0]);
   const target=root+p.id+'/'+filter;
@@ -5449,9 +5448,9 @@ function pastPage(key,id,origin){
   };
   head();
   const nextGroup=classroom?(+key<30?+key+1:null):!year&&+key<23&&filter===0?+key+1:null;
-  const next=i+1<rows.length?'<button id="nextq" class="go">下一题 '+icon("arrow")+'</button>':'<a class="go" href="'+(nextGroup!==null?'#past/'+nextGroup:back)+'">'+(nextGroup===null?'本组结束，返回目录':classroom?'下一大题':'下一个考点')+icon("arrow")+'</a>';
-  article.innerHTML='<div class="returnbar"><b>'+esc(sourceLabel(p.id))+'</b><a href="'+lessonLink(lesson,p.id==="2-01"?2:1)+'">'+(p.id==="2-01"?"跟着六点图算一遍":titles[lesson])+icon("diag")+'</a></div><div class="questionText">'+line(p.q)+'</div>'+(fig?'<div class="bankfig">'+fig+'</div>':'')+
-   '<details class="scratch" '+(state.qdraft[p.id]?'open':'')+'><summary>写下我的解法</summary><textarea rows="3" maxlength="5000" aria-label="我的草稿" placeholder="草稿自动保存在本机">'+esc(state.qdraft[p.id]||'')+'</textarea></details>'+
+  const next=i+1<rows.length?'<button id="nextq" class="go">下一题 '+icon("arrow")+'</button>':'<a class="go" href="'+(nextGroup!==null?'#past/'+nextGroup:back)+'">'+(nextGroup===null?'返回目录':classroom?'下一大题':'下一个考点')+icon("arrow")+'</a>';
+  article.innerHTML='<div class="returnbar"><b>'+esc(sourceLabel(p.id))+'</b><a href="'+lessonLink(lesson,p.id==="2-01"?2:1)+'">'+(p.id==="2-01"?"六点 DFT 推导":titles[lesson])+icon("diag")+'</a></div><div class="questionText">'+line(p.q)+'</div>'+(fig?'<div class="bankfig">'+fig+'</div>':'')+
+   '<details class="scratch" '+(state.qdraft[p.id]?'open':'')+'><summary>草稿</summary><textarea rows="3" maxlength="5000" aria-label="我的草稿" placeholder="草稿自动保存在本机">'+esc(state.qdraft[p.id]||'')+'</textarea></details>'+
    '<div class="actionbar"><button class="primary" id="reveal" aria-controls="pastanswer" aria-expanded="false">显示答案 '+icon("down")+'</button><span>'+(i+1)+' / '+rows.length+'</span></div><section id="pastanswer" hidden></section>'+
    '<div class="returnbar qend">'+(i?'<button id="prevq">'+icon("back")+'上一题</button>':'<a href="'+back+'">返回目录</a>')+next+'</div>';
   article.querySelector('textarea').oninput=e=>{state.qdraft[p.id]=e.target.value;save()};
@@ -5546,7 +5545,7 @@ function pastMistakes(){
       const sig=list(L,n=>cos(tau*8*n/64)+cos(tau*10*n/64));
       for(let i=Math.ceil(N*4/64);i<=N*14/64;i++)marks.push([(64*i/N-4)/10,2*amplitude(sig,i*tau/N)/L]);
       caption="双音的幅度谱   2|X| / L";legend="频率  f (Hz)";
-      note="记录 <b>"+L+" 个样本</b>，频率间隔为 "+num(64/N,3)+" Hz。"+(L===16?"8 和 10 Hz 的两个峰还挤在一起。":"观察 8 和 10 Hz 附近的峰，再对比 16 个样本的那一层。");
+      note="记录 <b>"+L+" 个样本</b>，频率间隔为 "+num(64/N,3)+" Hz。"+(L===16?"8 和 10 Hz 的两个峰还挤在一起。":"矩形窗主瓣的两个零点相距 "+num(128/L,2)+" Hz。");
     }else if(id==="fir"){
       layers=family(id,s.win+"-"+s.fc,29,i=>{
         const h=firValues({m:7+i*2,fc:s.fc,win:s.win});
@@ -5557,7 +5556,7 @@ function pastMistakes(){
       format=i=>"N = "+(7+2*i);
       marks=[[s.fc,Math.max(level,db(filterValues("fir",s)(s.fc)))]];
       caption="FIR 增益  (dB)";legend="角频率  ω";
-      note=(s.win?"矩形窗":"汉明窗")+"，截止频率为 "+num(s.fc)+"π。当前保留 <b>"+s.m+" 项</b>。看各层从通带降到阻带的距离，低于 −72 dB 的部分画在底面。";
+      note=(s.win?"矩形窗":"汉明窗")+"，截止频率为 "+num(s.fc)+"π。当前保留 <b>"+s.m+" 项</b>。低于 −72 dB 的部分画在底面。";
     }else if(id==="butter"){
       const count=30;
       layers=family(id,1,count,i=>x=>1/Math.sqrt(1+Math.tan(pi*x/2)**(2*(i+1))));
@@ -5977,7 +5976,7 @@ window.spatialZ = function(g,s,cam){
   label(ok?"稳定 · 可读频响":"不稳定 · 无频响",353,accent,21,650);
   c.restore();
   if(A===1)return "极点 <b>a = 1</b> 正好在单位圆上，ω = 0 时分母为零，系统不稳定。";
-  return ok?"单位圆在收敛域内。沿绿线读到的就是 <b>|H(eʲω)|</b>，直流增益为 1 / |1 − a| ≈ <b>"+(+((1/Math.abs(1-a)).toFixed(2)))+"</b>。":"单位圆不在收敛域内，代入 <b>|z| = 1</b> 得到的虚线不能当作系统的幅频响应。";
+  return ok?"单位圆在收敛域内，直流增益 |H(1)| = 1 / |1 − a| ≈ <b>"+(+((1/Math.abs(1-a)).toFixed(2)))+"</b>。":"单位圆不在收敛域内，代入 <b>|z| = 1</b> 得到的虚线不能当作系统的幅频响应。";
 };
 
 </script>
@@ -6055,7 +6054,7 @@ function connectSpace(id,host,canvas,st,update){
  label.className="orbit";
  label.setAttribute("aria-label","自动转动视角");
  label.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2.5"/><path d="m17 4 3.8 1-1 4"/></svg><span>环视</span>';
- const info=$s(".instruction"),defaultHint=experiments[id].hint;
+ const info=$s(".instruction");
  $s(".seeKey").after(control);$s(".tools").prepend(label);
  const normalLabel=canvas.getAttribute('aria-label');
  let frame=0,animation=0,spinning=false,drag=null,last=0;
@@ -6066,7 +6065,7 @@ function connectSpace(id,host,canvas,st,update){
    canvas.tabIndex=active?0:-1;
    label.hidden=!active;
    label.setAttribute("aria-pressed",String(spinning));
-   info.textContent=active?"":defaultHint;
+   info.textContent="";
  }
  function showCam(){
    const g=surface(canvas,760,410);
@@ -6167,11 +6166,11 @@ function spaceCaption(id,p,plain,s){
  const next={...s,...p};
  if(id==="response")return "ω = "+num(next.w)+"π，经 "+next.m+" 次相邻平均，输出振幅为输入的 "+num(filterValues(id,next)(next.w)*100,2)+"%。";
  if(id==="bins"&&p.pad===2)return "补零后，DFT 的频点间隔缩小到 0.5 Hz，两个峰依旧连在一起。";
- if(id==="dtft"&&next.n===3)return "第 "+Math.round(3*next.w)+" 格。六项相加，端点的两个坐标分别是实部和虚部。";
+ if(id==="dtft"&&next.n===3)return "ω = "+sixLocations[Math.round(3*next.w)]+"，X₆["+Math.round(3*next.w)+"] = "+complex(...ft(sixSamples,next.w*pi))+"。";
  if(id==="dtft")return "ω = "+num(next.w)+"π，频谱值为 "+complex(...ft(seq4,next.w*pi))+"。对应的幅度是 "+num(amplitude(seq4,next.w*pi),3)+"。";
  if(id==="noise")return "取 a = "+num(next.a)+"。ω = 0 时谱值为 "+num(next.v*(1+next.a)**2)+"，ω = π 时为 "+num(next.v*(1-next.a)**2)+"。";
  if(id==="butter")return "把阻带边缘改成 "+num(next.stop)+"π，衰减至少 "+next.as+" dB。满足要求的最低阶是 "+order(next)+"。";
- if(id==="lti")return "切到 n = "+next.n+"。看右侧各项分别取了 h 的哪一拍，再把它们加起来。";
+ if(id==="lti")return ["n = 0 时只有 x[0]h[0]，所以 y[0] = 1。","y[1] = x[0]h[1] + x[1]h[0] = −1 + 2 = 1。","y[2] = 1 × 0.5 + 2 × (−1) + 3 × 1 = 1.5。","h[3] = 0，所以 y[3] = 2 × 0.5 − 3 = −2。","只剩 x[2]h[2]，所以 y[4] = 3 × 0.5 = 1.5。"][next.n];
  return plain;
 }
 
@@ -6187,12 +6186,12 @@ function guide(section,filter){
     paperShelf(box,filter);
   }else if(section===1){
     box.innerHTML='<p class="lede">连续信号用 CTFT。离散样本用 DTFT 看整条曲线，用 DFT 取有限个点。要判断因果和稳定，再看 Z 变换的收敛域。</p>'+
-      '<p>记 '+math("W_N=e^{-j2\\pi/N}")+'，下标 '+math("(k)_N")+' 表示对 N 取余。表中用 X(ω) 简写 DTFT。左右滑动可对照各列。</p>'+
+      '<p>记 '+math("W_N=e^{-j2\\pi/N}")+'，下标 '+math("(k)_N")+' 表示对 N 取余。表中以 '+math("X(\\omega)")+' 简写 '+math("X(e^{j\\omega})")+'。</p>'+
       '<div class="table-scroll" tabindex="0"><table><thead><tr><th>操作</th><th>连续 FT</th><th>DTFT</th><th>双边 Z</th><th>N 点 DFT</th><th>使用条件</th></tr></thead><tbody>'+
       lookup.map(row=>'<tr><th>'+row[0]+'</th>'+row.slice(1,5).map(f=>'<td>'+math(f)+'</td>').join("")+'<td>'+rich(row[5])+'</td></tr>').join("")+'</tbody></table></div>'+
-      '<a class="plain" href="#lesson/dtft">'+icon("play")+'试着在两点之间算一个频率</a>';
+      '<a class="plain" href="#lesson/dtft">'+icon("play")+'DTFT 与 DFT 实验</a>';
   }else{
-    box.innerHTML='<p class="lede">按课展开。每条公式都附有代入过程或适用条件。</p>'+orderIds.map(id=>{
+    box.innerHTML=orderIds.map(id=>{
       const l=data[id];
       return '<details><summary>'+fmt(indexOf(id)+1)+'　'+titles[id]+'</summary><div class="details-body">'+glossary(l)+
         l.steps.filter(v=>v[2]).map(v=>'<h3>'+rich(v[0])+'</h3>'+eq(v[2])+'<p>'+rich(v[3])+'</p>').join("")+
@@ -6203,14 +6202,14 @@ function guide(section,filter){
 function notes(){
   const mistakes=Object.keys(state.wrong);
   const saved=orderIds.filter(id=>state.notes[id]);
-  main.innerHTML='<div class="frame page"><h1>错题本</h1><p class="lede">自测答错的题会留在这里，重做答对后移出。本页记录保存在这台设备的浏览器中。</p>'+
-    pastMistakes()+'<h2>再做一次 · '+mistakes.length+'</h2>'+
+  main.innerHTML='<div class="frame page"><h1>错题本</h1><p class="lede">自测题答对后自动移出。记录仅保存在当前浏览器。</p>'+
+    pastMistakes()+'<h2>待重做的自测题 · '+mistakes.length+'</h2>'+
     (mistakes.length?mistakes.map(key=>{
       const [id,num]=key.split("-"),q=data[id].quiz[num];
       return '<article class="memo"><b>'+titles[id]+'</b><p>'+rich(q.q)+'</p><button class="go" data-retry="'+key+'">重新作答'+icon("arrow")+'</button></article>';
-    }).join(""):'<div class="empty">目前没有待重做的题。<a class="go" href="'+lessonLink(state.last||"wave",3)+'">去自测'+icon("arrow")+'</a></div>')+
+    }).join(""):'<div class="empty"><a class="go" href="'+lessonLink(state.last||"wave",3)+'">去自测'+icon("arrow")+'</a></div>')+
     '<h2>我的笔记 · '+saved.length+'</h2>'+
-    (saved.length?saved.map(id=>'<article class="memo"><a href="'+lessonLink(id)+'">'+titles[id]+' '+icon("diag")+'</a><p>'+esc(state.notes[id])+'</p></article>').join(""):'<div class="empty">在任意一课点「笔记」，可以记下卡住的那一步。</div>')+'</div>';
+    (saved.length?saved.map(id=>'<article class="memo"><a href="'+lessonLink(id)+'">'+titles[id]+' '+icon("diag")+'</a><p>'+esc(state.notes[id])+'</p></article>').join(""):'<div class="empty">暂无笔记</div>')+'</div>';
   main.querySelectorAll("[data-retry]").forEach(b=>b.onclick=()=>{
     const key=b.dataset.retry,[id,n]=key.split("-");delete state.answers[key];save();location.hash=lessonLink(id,3);
     requestAnimationFrame(()=>{if($("#study [data-num]"))$('#study [data-num="'+n+'"]')?.click()});
