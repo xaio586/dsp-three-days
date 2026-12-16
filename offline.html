@@ -540,11 +540,22 @@ footer a{color:var(--blue)}
 .spread:hover{border-color:var(--blue)}
 .spread h2{letter-spacing:-.02em;margin:12px 0 4px;font-size:clamp(20px,1.9vw,26px)}
 .spread canvas{background:#fafbff;aspect-ratio:760/410}
-.plotTop{display:flex;gap:14px;align-items:center;padding:15px 0;color:var(--blue);font-size:15px;min-height:57px}
+.spread canvas,.studio.volume .screen canvas{cursor:grab;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.spread canvas.turning,.studio.volume .screen canvas.turning{cursor:grabbing}
+.spread canvas:focus-visible{outline-offset:-3px}
+.plotDetail{display:block}
+.plotOpen{display:flex;align-items:center;gap:inherit;width:100%;min-height:inherit}
+.plotOpen b{margin-right:38px}
+.plotOpen span{flex:none}
+.plotTop .resetAngle{position:absolute;right:30px;top:50%;transform:translateY(-50%);width:40px;height:40px;color:var(--grey);justify-content:center;touch-action:manipulation}
+.plotTop .resetAngle[hidden]{display:none}
+.plotTop .resetAngle:hover{color:var(--blue)}
+.plotTop .resetAngle .ic{margin:0;width:18px;height:18px}
+.plotTop{position:relative;display:flex;gap:14px;align-items:center;padding:0;color:var(--blue);font-size:15px;min-height:57px}
 .plotTop span{font:14px Consolas,monospace;letter-spacing:.015em}
 .plotTop .ic{margin-left:auto}
 .spread .ic{transition:transform 200ms}
-.spread:hover .ic{transform:translate(2px,-2px)}
+.plotOpen:hover .ic{transform:translate(2px,-2px)}
 .depthSwitch{display:inline-flex;gap:2px;align-items:center}
 .depthSwitch button{min-height:38px;font-weight:600;font-size:14px;color:#5e6d88;border-block:2px solid transparent;padding:1px 6px;justify-content:center}
 .depthSwitch [aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue)}
@@ -554,7 +565,7 @@ footer a{color:var(--blue)}
 .studio:has(.depthSwitch) .tools{display:flex;align-items:center;gap:10px}
 .studio:has(.depthSwitch) .tools button{gap:4px}
 .studio.volume .screen{background:#fbfcff;border-color:#d6e0f0}
-.studio.volume .screen canvas{touch-action:none;aspect-ratio:760/410;cursor:grab}
+.studio.volume .screen canvas{aspect-ratio:760/410}
 .studio.volume .screen canvas:active{cursor:grabbing}
 .studio.volume .screen canvas:focus-visible{outline-offset:-3px}
 .studio.volume .read b{color:var(--orange)}
@@ -609,7 +620,7 @@ footer a{color:var(--blue)}
  .atl{padding-top:8px}
  .atlHead{display:flex;align-items:center;gap:16px;margin:1px 0 16px}
  .atlHead h1{font-size:25px}
- .plotTop{font-size:13px;min-height:40px;padding:8px 0}
+ .plotTop{font-size:13px;min-height:44px}
  .spread h2{font-size:18px}
  .spread p{font-size:14px;line-height:1.6}
  .studio:not(.expanded):has(.depthSwitch) .tools .ic{display:inline-block}
@@ -5583,8 +5594,8 @@ function pastMistakes(){
     const u=cos(turn),v=sin(turn),a=sin(tilt),b=cos(tilt);
     // An orthographic view of a 3-D graph. x is the abscissa, z the slice index.
     const W=565,D=302,H=id==="response"?173:177;
-    const sizeX=W*u+D*Math.abs(v),sizeY=(W*Math.abs(v)+D*u)*a+H*b;
-    const scale=Math.min(559/sizeX,302/sizeY);
+    const sizeX=W*Math.abs(u)+D*Math.abs(v),sizeY=(W*Math.abs(v)+D*Math.abs(u))*Math.abs(a)+H*b;
+    const scale=Math.min(.96,559/sizeX,302/sizeY);
     const x0=317+scale*(-W*u/2-D*v/2),y0=204+scale*((-W*v/2+D*u/2)*a+H*b/2);
     const dx=W*u*scale, dz=D*v*scale, dy=W*v*a*scale, sy=-D*u*a*scale, dh=-H*b*scale/span;
     const P=(x,z,value=level)=>[x0+x*dx+z*dz,y0+x*dy+z*sy+(value-level)*dh];
@@ -5597,14 +5608,17 @@ function pastMistakes(){
     }
     for(const x of guides)line([P(x,0),P(x,1)],"#627492",1.25,[5,4]);
     const positions=[],hits=[];
-    for(let i=max;i>=0;i--){
-      const values=layers[i].y,z=i/max;
+    // After a half turn the opposite edge is closest. Fade the fills at grazing angles.
+    const opacity=(id==="response"?.39:.45)*Math.min(1,Math.abs(u)*5);
+    const fill="rgba(237,243,255,"+opacity+")";
+    for(let j=max;j>=0;j--){
+      const i=u>=0?j:max-j,values=layers[i].y,z=i/max;
       const points=xs.map((x,j)=>P(x,z,values[j]));positions[i]=points;
       if(i%Math.max(1,Math.ceil(max/32))===0||i===sel)hits.push({i,points});
       c.beginPath();
       for(const p of points)c.lineTo(...p);
       c.lineTo(...P(1,z,base));c.lineTo(...P(0,z,base));c.closePath();
-      c.fillStyle=id==="response"?"rgba(237,243,255,.39)":"rgba(240,245,255,.45)";c.fill();
+      c.fillStyle=fill;c.fill();
       if(i===sel)continue;
       line(points,i===0?ink:i===max?blue:"rgba(23,74,223,.86)",i===0?2.55:i===max?2.2:1.18);
     }
@@ -5618,43 +5632,57 @@ function pastMistakes(){
       dot(u,v,marks.length>30?1.9:3.3,orange);
       if(marks.length<30){dot(u,v,4.35,"#fff");dot(u,v,3.2,orange)}
     }
-    const edge=P(0,0),end=P(1,0);
-    line([edge,end],"#78859e",1.15);
-    for(const [x,label] of xLabels){
-      const [x1,y1]=P(x,0);
-      line([[x1,y1],[x1,y1+5]],muted,1.15);
-      txt(label,x1,y1+17,muted,17,"center");
+    // Keep ticks on the lower edge, and the amplitude scale on the left outline.
+    const bottom=sy>0?1:0,west=dx>=0?0:1,westZ=dz>=0?0:1;
+    const leftEnd=P(0,bottom),rightEnd=P(1,bottom);
+    line([leftEnd,rightEnd],"#78859e",1.15);
+    const length=Math.hypot(dx,dy),tickSign=dx<0?-1:1;
+    const tx=length>0?-tickSign*dy/length:0,ty=length>0?Math.abs(dx)/length:1;
+    function tick(value,x,y,align="center",size=17){
+      c.save();c.lineWidth=4;c.strokeStyle="#fafbff";c.font="500 "+size+"px Arial";c.textAlign=align;c.textBaseline="middle";c.strokeText(value,x,y);
+      txt(value,x,y,muted,size,align);c.restore();
     }
-    const corner=P(0,0,level+span);
+    const sparse=length/(xLabels.length-1)<50;
+    for(const [x,label] of xLabels){
+      if(length<40||sparse&&x!==0&&x!==1)continue;
+      const [x1,y1]=P(x,bottom);
+      line([[x1,y1],[x1+tx*5,y1+ty*5]],muted,1.15);
+      const ox=Math.abs(dx)<90?27:17;
+      tick(label,clamp(x1+tx*ox,26,597),y1+ty*17);
+    }
+    const edge=P(west,westZ),corner=P(west,westZ,level+span);
     line([edge,corner],"#637a9e",1.12);
     const ticks=level===-72?[-72,-36,0]:level===-1?[-1,0,1]:id==="noise"?[0,s.v*2,4*s.v]:[0,.5,1];
     for(const val of ticks){
-      const [x,y]=P(0,0,val);
-      if(Math.abs(val-level)<1e-6&&level===0)continue;
+      if(Math.abs(span*dh)<48||Math.abs(val-level)<1e-6&&level===0)continue;
+      const [x,y]=P(west,westZ,val);
       line([[x-5,y],[x,y]],muted,1);
-      c.lineWidth=3;c.strokeStyle="#fff";c.font='500 16px Arial';c.textAlign='right';c.textBaseline='middle';c.strokeText(num(val),x-8,y);
-      txt(num(val),x-8,y,muted,16,"right");
+      tick(num(val),x-8,y,"right",16);
     }
     txt(caption,24,23,ink,19,"left",650);
     txt(legend,314,393,muted,17,"center",550);
     const indices=[0,max,Math.round(max/2)].filter(i=>Math.abs(i-sel)>max*.11);
     indices.push(sel);indices.sort((a,b)=>b-a);
     const tags=indices.map(i=>{
-      const end=positions[i][samples];
+      const end=positions[i][dx>=0?samples:0];
       return {i,x:end[0],y:end[1],hy:end[1]};
     }).sort((a,b)=>a.y-b.y);
     for(let j=0;j<tags.length;j++)tags[j].hy=clamp(Math.max(j?tags[j-1].hy+34:50,tags[j].hy),44,359-(tags.length-1-j)*34);
     for(const r of tags){
       const col=r.i===sel?orange:r.i===0?ink:blue;
-      line([[r.x,r.y],[610,r.y],[620,r.hy],[630,r.hy]],col,1.3);
+      if(Math.abs(u)<.34||Math.abs(sy)<12){
+        line([[607,r.hy],[629,r.hy]],col,2);
+      }else{
+        line([[r.x,r.y],[610,r.y],[620,r.hy],[630,r.hy]],col,1.3);
+      }
       dot(r.x,r.y,3.7,col);txt(format(r.i),636,r.hy,col,17,"left",650);
     }
     cam.hit=(x,y)=>{
       for(const t of tags)if(x>615&&Math.abs(t.hy-y)<20)return t.i;
       let best=22,answer;
       for(const {i,points} of hits){
-        const j=clamp(Math.round((x-points[0][0])*samples/dx),0,samples);
-        for(let jj=Math.max(0,j-2);jj<=Math.min(samples,j+2);jj++){
+        // Projection can make an entire profile vertical. Hit-test in screen space.
+        for(let jj=0;jj<=samples;jj++){
           const q=points[jj],dist=Math.hypot(q[0]-x,q[1]-y);
           if(dist<best){best=dist;answer=i}
         }
@@ -5675,7 +5703,7 @@ window.spatialFourier=function(g,s,cam,id){
   const seq=six?sixSamples:seq4,N=six?6:4*2**s.n,t=id==="dft"?s.k/N:s.w/2;
   const index=Math.round(t*N),onGrid=Math.abs(t*N-index)<1e-5;
   const [re,im]=ft(seq,tau*t),R=Math.hypot(re,im),limit=six?5.5:3;
-  const yaw=cam.yaw*pi/180,pitch=cam.pitch*pi/180;
+  const yaw=(cam.yaw%360)*pi/180,pitch=cam.pitch*pi/180;
   const ca=cos(yaw),sa=sin(yaw),cp=cos(pitch),sp=sin(pitch);
   const {txt,dot,line,arrow,ring,c}=g;
   const deg=onGrid&&six?(sixLocations[index]||"2π"):t===0?"0":t===.5?"π":num(2*t,5)+"π";
@@ -5688,7 +5716,12 @@ window.spatialFourier=function(g,s,cam,id){
   txt(N+" 个 DFT 频点",600,24,ink,18);
   // Oblique horizontal axes, with both complex components in the same units.
   const span=5.2,tilt=.48;
-  const across=span*ca+2*Math.abs(sa),high=span*tilt*Math.abs(sa)*sp+2*(ca*sp+cp);
+  // Bound the projected box on both sides of the camera. Soften the scale
+  // changes at quarter turns and keep an end-on view from zooming too far in.
+  const extent=v=>Math.hypot(v,.018);
+  const width=span*extent(ca)+2*extent(sa);
+  const across=(width+3.8+Math.hypot(width-3.8,.08))/2;
+  const high=span*tilt*extent(sa*sp)+2*(extent(ca*sp)+extent(cp));
   const map=(u,r,i)=>{
     const x=(u-.5)*span;
     return [380+657*(x*ca-r/limit*sa)/across,
@@ -5699,10 +5732,6 @@ window.spatialFourier=function(g,s,cam,id){
   // Thin perspective grid below the helix.
   for(let j=0;j<=16;j++)line([floor(j/16,-1),floor(j/16,1)],j%4?"#d2dcec":weak,1,[2,4]);
   for(let j=0;j<=8;j++)line([floor(0,j/4-1),floor(1,j/4-1)],j===8?weak:"#ced9e8",1,j===8?[]:[2,4]);
-  for(let j=0;j<=4;j++){
-    const [x,y]=floor(j/4,1);
-    txt(["0","π/2","π","3π/2","2π"][j],x,y+18,muted,17,"center",500);
-  }
   for(const u of [0,1]){
     line([axis(u),map(u,0,-limit)],weak,1,[3,4]);
     line([map(u,-limit,0),map(u,limit,0)],weak,1);
@@ -5724,9 +5753,9 @@ window.spatialFourier=function(g,s,cam,id){
     line([axis(u),map(u,r,v)],"rgba(38,96,229,.20)",.88);
   }
   line(arc.map(p=>map(...p)),blue,3.3);
-  arrow(...axis(0),...axis(1),ink,1.7);
-  const end=axis(1);
-  txt("ω",end[0]+13,end[1],ink,20,"left",650);
+  const start=axis(0),end=axis(1),dx=end[0]-start[0],dy=end[1]-start[1];
+  const length=Math.hypot(dx,dy);
+  if(length>12)arrow(...start,...end,ink,1.7);
   for(let k=0;k<N;k++){
     const loc=k/N,p=map(loc,...ft(seq,tau*loc));
     line([axis(loc),p],"rgba(14,34,76,.45)",1,[3,3]);
@@ -5735,22 +5764,49 @@ window.spatialFourier=function(g,s,cam,id){
   const realTip=map(t,limit,0),imagTip=map(t,0,limit);
   line([map(t,-limit,0),realTip],reColor,1.45,[4,4]);
   line([map(t,0,-limit),imagTip],imColor,1.45,[4,4]);
-  function labelAxis(tip,title,col,dx,dy){
-    const [x,y]=tip;
-    const d=Math.hypot(x-origin[0],y-origin[1]),m=Math.min(1,12/d);
-    arrow(x+(origin[0]-x)*m,y+(origin[1]-y)*m,x,y,col,1.8);
-    const a=x+dx,b=Math.min(319,Math.max(56,y+dy));
-    c.save();c.fillStyle="rgba(250,252,255,.85)";c.fillRect(a-14,b-10,28,20);
-    txt(title,a,b,col,17,"center",700);c.restore();
-  }
-  labelAxis(realTip,"Re",reColor,sa>0?-16:16,9);
-  labelAxis(imagTip,"Im",imColor,0,-14);
   line([A,P],imColor,1.9,[4,3]);line([B,P],reColor,1.9,[4,3]);
   line([origin,A],reColor,3);line([origin,B],imColor,3);
   line([origin,P],"#fff",6);line([origin,P],orange,3.6);
   dot(...origin,4.2,ink);
   dot(...P,8,"#fff");dot(...P,6,orange);
   if(onGrid)ring(...P,9.6,ink,1.6);
+  // Drop labels when their axes point into the screen. Reserve the selected
+  // point and origin so a label cannot cover the vector as the view turns.
+  const used=[[...P,12,12],[...origin,7,7]];
+  function caption(title,col,x,y,w,size,alpha=1,back=true){
+    if(alpha<=0||x-w<9||x+w>751||y<56||y>349)return false;
+    if(used.some(([a,b,u,v])=>Math.abs(a-x)<u+w+3&&Math.abs(b-y)<v+12))return false;
+    used.push([x,y,w,10]);
+    c.save();c.globalAlpha=Math.min(1,alpha);
+    if(back){c.fillStyle="rgba(250,252,255,.88)";c.fillRect(x-w,y-10,2*w,20)}
+    txt(title,x,y,col,size,"center",back?700:500);c.restore();
+    return true;
+  }
+  function labelAxis([x,y],title,col){
+    const u=x-origin[0],v=y-origin[1],d=Math.hypot(u,v);
+    if(d<13)return;
+    const a=u/d,b=v/d,alpha=(d-13)/12;
+    if(Math.hypot(P[0]-x,P[1]-y)>10)arrow(x-12*a,y-12*b,x,y,col,1.8);
+    if(!caption(title,col,x+20*a,y+16*b,15,17,alpha))
+      caption(title,col,x-21*b,y+17*a,15,17,alpha);
+  }
+  labelAxis(realTip,"Re",reColor);
+  labelAxis(imagTip,"Im",imColor);
+  if(length>15){
+    const a=dx/length,b=dy/length;
+    caption("ω",ink,end[0]+20*a,end[1]+16*b,11,20,(length-15)/20);
+    const spacing=Math.hypot(dx/46,dy/24);
+    // At a grazing angle both grid edges become indistinguishable. Crossfade
+    // the tick labels instead of jumping across the plot on the next frame.
+    const edge=ca*sp<0?-1:1;
+    const visibility=Math.min(1,Math.abs(ca*sp)/.095);
+    for(const j of [0,4,2,1,3]){
+      const [x,y]=floor(j/4,edge);
+      const alpha=spacing/(j%2?4:j===2?2:1)-.92;
+      caption(["0","π/2","π","3π/2","2π"][j],muted,
+        x-23*sa*edge*Math.abs(b),y+18*Math.abs(a),j===3?21:16,17,Math.min(1,alpha*3)*visibility,false);
+    }
+  }
   line([[17,365],[743,365]],grid,1);
   txt("实部  Re X = "+num(re,3),20,385,reColor,18,"left",650);
   txt("虚部  Im X = "+num(im,3),273,385,imColor,18,"left",650);
@@ -5766,7 +5822,7 @@ window.spatialSum=function(g,s,cam){
   const n=Math.max(0,Math.min(4,Math.round(s.n))),x=[1,2,3],h=[1,-1,.5];
   const rows=x.map((v,k)=>list(5,i=>v*(h[i-k]??0)));
   rows.push(list(5,i=>rows.reduce((a,r)=>a+r[i],0)));
-  const degrees=Math.PI/180,Y=cam.yaw*degrees,P=cam.pitch*degrees;
+  const degrees=Math.PI/180,Y=(cam.yaw%360)*degrees,P=cam.pitch*degrees;
   const C=Math.cos(Y),S=Math.sin(Y),U=Math.sin(P),V=Math.cos(P);
   // Orthographic projection. x = output index, z = contribution layer, y = sample value.
   const z=[3.45,2.45,1.45,0],dx=106,dz=110,dy=16;
@@ -5807,7 +5863,8 @@ window.spatialSum=function(g,s,cam){
   line([...section,section[0]],"#edaa81",1.1,[5,4]);
   line([pt(n,0),pt(n,3)],orange,1.6,[4,4]);
   const colors=["#225add","#194de3","#1343bc",ink];
-  for(let k=0;k<4;k++){
+  for(let layer=0;layer<4;layer++){
+    const k=C<0?3-layer:layer;
     const row=rows[k],col=colors[k];
     const ridge=d=>row.map((v,i)=>pt(i,k,v,d));
     // Fine blue guide lines follow the discrete samples. Only the stems are sample values.
@@ -5825,10 +5882,44 @@ window.spatialSum=function(g,s,cam){
       line([p,q],color,i===n?3.8:2);
       dot(...p,2.3,color);
       dot(...q,i===n?5.7:3.8,color);
-      if(k===3)txt(String(i),q[0],Math.max(p[1],q[1])+20,i===n?accent:ink,18,"center",700);
     }
-    const first=pt(0,k);
-    txt(k<3?"k="+k:"y",first[0]-12,first[1],col,17,"right",600);
+  }
+  // Keep captions outside their projected rows. At an edge-on angle several
+  // indices may have the same projection. The full list remains in the key.
+  const fade=v=>Math.min(1,Math.max(0,v));
+  const tags=[];
+  function caption(str,x,y,w,col,alpha,size=17){
+    x=Math.max(10+w/2,Math.min(519-w/2,x));y=Math.max(59,Math.min(355,y));
+    for(const t of tags){
+      const clearance=Math.max(Math.abs(t.x-x)-(t.w+w)/2,Math.abs(t.y-y)-18);
+      alpha=Math.min(alpha,fade(clearance/5));
+    }
+    if(alpha<=0)return;
+    tags.push({x,y,w});
+    c.save();c.globalAlpha*=alpha;
+    c.font="650 "+size+"px Arial, 'Microsoft YaHei', sans-serif";c.textAlign="center";c.textBaseline="middle";
+    c.lineWidth=4;c.strokeStyle="#fafbfe";c.strokeText(str,x,y);
+    txt(str,x,y,col,size,"center",650);c.restore();
+  }
+  const end=C<0?4:0,dxRow=dz*S*sx,dyRow=dz*C*U*sy;
+  const rowOpacity=fade((Math.max(Math.abs(dxRow)/36,Math.abs(dyRow)/21)-1)*3);
+  const sideFade=fade((Math.abs(C)-.01)/.1);
+  for(let k=0;k<4;k++){
+    const [u,v]=pt(end,k);
+    caption(k<3?"k="+k:"y",u-(k<3?28:18),v,k<3?34:12,colors[k],(k===3?1:rowOpacity)*sideFade);
+  }
+  // On the far side the output faces upwards. Near a side-on view move the
+  // sample numbers horizontally away from the layers instead of stacking them.
+  const side=fade((.5-Math.abs(C))/.42);
+  const horizontal=-Math.sign(S)*side;
+  const vertical=(C*U<0?-1:1)*Math.sqrt(1-side*side);
+  const tickOpacity=fade((Math.max(Math.abs(dx*C*sx)/16,Math.abs(dx*S*U*sy)/24)-1)*2);
+  for(let i=0;i<5;i++){
+    const [u,v]=pt(i,3),[,w]=pt(i,3,rows[3][i]);
+    const y0=vertical>0?Math.max(v,w):Math.min(v,w);
+    const origin=side*v+(1-side)*y0;
+    const flipFade=side+(1-side)*fade(Math.abs(C*U)*14);
+    caption(String(i),u+horizontal*20,origin+vertical*20,13,i===n?accent:ink,tickOpacity*flipFade,18);
   }
   for(let k=0;k<4;k++){
     const q=pt(n,k,rows[k][n]);
@@ -5858,22 +5949,23 @@ window.spatialSum=function(g,s,cam){
 window.spatialZ = function(g,s,cam){
   const {c,line,txt,dot,arrow}=g;
   const a=+s.a, inside=+s.side===1, ok=inside?a>1:a<1;
-  const angle=cam.yaw*Math.PI/180, tilt=cam.pitch*Math.PI/180;
+  const angle=(cam.yaw%360)*Math.PI/180, tilt=cam.pitch*Math.PI/180;
   const C=Math.cos(angle),S=Math.sin(angle),P=Math.sin(tilt),Q=Math.cos(tilt);
   const A=+a.toFixed(3),radius=2.2,cap=4;
   const navy="#11264a",azure="#174ee5",hot="#d24d17",quiet="#526887";
   const accent=ok?"#007764":"#a04725";
   // Orthographic camera. The vertical axis has 0.43 times the plane's scale.
-  const height=(x,y)=>Math.hypot(x,y)/Math.hypot(x-a,y);
+  const height=(x,y)=>Math.hypot(x,y)/Math.max(Number.EPSILON,Math.hypot(x-a,y));
   const raw=(x,y,h=0)=>[C*x+S*y,(S*x-C*y)*P-.43*Q*h];
-  const lower=2.4*P;
-  let upper=-2.4*P;
+  // Above and below the plane, the projected disk spans ±r |sin(pitch)|.
+  const lower=2.4*Math.abs(P);
+  let upper=-lower;
   for(let i=0;i<128;i++){
     const t=i*Math.PI/64,x=radius*Math.cos(t),y=radius*Math.sin(t);
     upper=Math.min(upper,raw(x,y,Math.min(cap,height(x,y)))[1],
       raw((16+4*Math.cos(t))*a/15,4*a*Math.sin(t)/15,cap)[1]);
   }
-  const scale=Math.min(105,346/(lower-upper)),cx=268,cy=205-(lower+upper)*scale/2;
+  const scale=Math.min(105,346/Math.max(1e-6,lower-upper)),cx=268,cy=205-(lower+upper)*scale/2;
   const point=(x,y,h=0)=>{const [u,v]=raw(x,y,h);return [cx+scale*u,cy+scale*v]};
   const circle=(r,z=0,xc=0)=>Array.from({length:161},(_,i)=>point(xc+r*Math.cos(i*Math.PI/80),r*Math.sin(i*Math.PI/80),z));
   const boundary=circle(a),rim=circle(radius),unit=circle(1);
@@ -5933,12 +6025,18 @@ window.spatialZ = function(g,s,cam){
   }
   // Exact intersection of |z| = 4|z−a| with the clipping plane.
   line(circle(4*a/15,cap,16*a/15),hot,1.7);
+  const labels=[];
   const axis=function(x,y,name){
     const tip=point(2.32*x,2.32*y);
-    arrow(...point(-2.25*x,-2.25*y),...tip,navy,1.25);
-    const tx=Math.max(29,Math.min(501,tip[0])),ty=tip[1]+(tip[1]>cy?13:-13);
-    c.lineWidth=4;c.strokeStyle="#f8faff";c.font="600 17px Arial, 'Microsoft YaHei', sans-serif";c.textAlign="center";c.textBaseline="middle";
-    c.strokeText(name,tx,ty);txt(name,tx,ty,navy,17,"center",600);
+    const root=point(-2.25*x,-2.25*y);
+    const alpha=Math.max(0,Math.min(1,(Math.hypot(root[0]-tip[0],root[1]-tip[1])-10)/36));
+    if(!alpha)return;
+    c.save();c.globalAlpha*=alpha;
+    arrow(...root,...tip,navy,1.25);
+    c.restore();
+    const tx=Math.max(29,Math.min(500,tip[0]));
+    // The two positive axes can coincide when the camera is edge-on.
+    labels.push({name,tx,ty:tip[1],alpha});
   };
   axis(1,0,"实轴");axis(0,1,"虚轴");
   line(unit,"white",4);
@@ -5960,6 +6058,18 @@ window.spatialZ = function(g,s,cam){
   line([[u,v],point(a,0,cap)],hot,1.7,[4,4]);
   dot(u,v,8,"white");
   for(const dir of [-1,1])line([[u-5,v+5*dir],[u+5,v-5*dir]],hot,3);
+  if(labels.length===2){
+    const [a,b]=labels;
+    const clearance=Math.max(Math.abs(a.tx-b.tx)-42,Math.abs(a.ty-b.ty)-24);
+    b.alpha*=Math.min(1,Math.max(0,clearance/14));
+  }
+  for(const {name,tx,ty,alpha} of labels){
+    const labelY=Math.min(388,Math.max(22,ty+13*Math.max(-1,Math.min(1,(ty-cy)/12))));
+    c.save();c.globalAlpha*=alpha;
+    c.lineWidth=4;c.strokeStyle="#f8faff";c.font="600 17px Arial, 'Microsoft YaHei', sans-serif";c.textAlign="center";c.textBaseline="middle";
+    c.strokeText(name,tx,labelY);txt(name,tx,labelY,navy,17,"center",600);
+    c.restore();
+  }
   const left=535;
   const label=(t,y,color=navy,size=18,weight=500)=>txt(t,left,y,color,size,"left",weight);
   label("曲面高度",45,quiet);
@@ -6003,41 +6113,127 @@ function renderSpace(g,s,cam,id){
 function startCam(id){
  return {yaw:id==="response"?19:id==="bins"?18:22,pitch:id==="response"?28:id==="noise"?30:24};
 }
+// The gallery and its corresponding lesson share a viewing angle, never the data or the hit map.
+const viewingAngles=new Map();
+function cameraFor(id){
+ return {...(viewingAngles.get(id)||startCam(id))};
+}
+function bindRotation(canvas,id,cam,refresh,{enabled=()=>true,stop=()=>{},tap,resetButton,link}={}){
+ const home=startCam(id);
+ let drag=null,tapReady=false;
+ function sync(){
+   const changed=Math.abs(cam.yaw-home.yaw)>.001||Math.abs(cam.pitch-home.pitch)>.001;
+   if(changed)viewingAngles.set(id,{yaw:cam.yaw,pitch:cam.pitch});
+   else viewingAngles.delete(id);
+   if(resetButton)resetButton.hidden=!changed;
+ }
+ function turn(y,p){
+   cam.yaw=y-360*Math.floor((y+180)/360);
+   cam.pitch=Math.max(-89,Math.min(89,p));
+   sync();refresh();
+ }
+ function reset(){stop();turn(home.yaw,home.pitch)}
+ function release(){
+   const key=drag?.id;
+   drag=null;
+   canvas.classList.remove("turning");
+   if(key!=null&&canvas.hasPointerCapture(key))canvas.releasePointerCapture(key);
+ }
+ function cancel(){tapReady=false;release()}
+ function move(e){
+   if(!drag||drag.id!==e.pointerId)return;
+   const x=e.clientX,y=e.clientY,dx=x-drag.x,dy=y-drag.y;
+   if((dx===0&&dy===0)||(!drag.moved&&Math.hypot(dx,dy)<drag.threshold))return;
+   drag.moved=true;
+   // Incremental deltas let a finger reverse direction immediately at an elevation limit.
+   drag.x=x;drag.y=y;
+   turn(cam.yaw-dx*270/drag.w,cam.pitch+dy*145/drag.h);
+ }
+ canvas.addEventListener("pointerdown",e=>{
+   if(!enabled())return;
+   e.stopImmediatePropagation();
+   tapReady=false;
+   if(!e.isPrimary||drag){if(drag)drag.multi=true;return}
+   if(e.button!==0)return;
+   stop();
+   const {width:w,height:h}=canvas.getBoundingClientRect();
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY,w,h,threshold:e.pointerType==="touch"?5:3,moved:false,multi:false};
+   canvas.setPointerCapture(e.pointerId);
+   canvas.classList.add("turning");
+ },true);
+ canvas.addEventListener("pointermove",e=>{
+   if(!enabled())return;
+   e.stopImmediatePropagation();
+   move(e);
+ },true);
+ canvas.addEventListener("pointerup",e=>{
+   if(!enabled()||drag?.id!==e.pointerId)return;
+   e.stopImmediatePropagation();move(e);
+   tapReady=!drag.moved&&!drag.multi;
+   release();
+   if(tapReady&&tap)tap(e);
+ },true);
+ for(const name of ["lostpointercapture","pointercancel"])canvas.addEventListener(name,e=>{
+   if(e.pointerId===drag?.id)cancel();
+ });
+ canvas.addEventListener("dragstart",e=>{if(enabled())e.preventDefault()});
+ canvas.addEventListener("contextmenu",e=>{if(enabled())e.preventDefault()});
+ window.addEventListener("blur",cancel);
+ if(link){
+   canvas.addEventListener("click",e=>{
+     if(tapReady)link.click();
+     tapReady=false;
+   });
+ }else{
+   canvas.addEventListener("dblclick",()=>{if(enabled()&&tapReady)reset()});
+ }
+ canvas.addEventListener("keydown",e=>{
+   if(!enabled())return;
+   if(link&&e.key==="Enter"){e.preventDefault();link.click();return}
+   if(e.key==="Home"){e.preventDefault();reset();return}
+   const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+   if(!d)return;
+   e.preventDefault();stop();
+   const step=e.shiftKey?15:5;
+   turn(cam.yaw+step*d[0],cam.pitch+step*d[1]);
+ });
+ if(resetButton)resetButton.onclick=reset;
+ sync();
+ return {reset,turn,cancel,destroy(){cancel();window.removeEventListener("blur",cancel)}};
+}
 function spatialPage(){
  const order=Object.keys(spaceViews);
  main.innerHTML='<div class="frame atl"><div class="crumbs"><a href="#home">'+icon("back")+'学习路线</a></div>'+
   '<div class="atlHead"><h1>三维实验</h1></div>'+
-  '<div class="atlasGrid">'+order.map((id,i)=>{
-   const [name,note]=spaceViews[id];
-   return '<a href="'+sceneLink(id)+'" class="spread" data-world="'+id+'"><div class="plotTop"><span>DAY 0'+(dayOf(id)+1)+'　/　'+fmt(indexOf(id)+1)+'</span><b>'+titles[id]+'</b>'+icon("diag")+'</div><canvas width="760" height="410" aria-hidden="true"></canvas><h2>'+name+'</h2><p>'+note+'</p></a>'
+  '<div class="atlasGrid">'+order.map(id=>{
+   const [name,note]=spaceViews[id],url=sceneLink(id);
+   return '<article class="spread" data-world="'+id+'"><div class="plotTop">'+
+    '<a class="plotOpen" href="'+url+'"><span>DAY 0'+(dayOf(id)+1)+'　/　'+fmt(indexOf(id)+1)+'</span><b>'+titles[id]+'</b>'+icon("diag")+'</a>'+
+    '<button type="button" class="resetAngle" hidden aria-label="恢复'+name+'的初始视角" title="恢复视角">'+icon("undo")+'</button></div>'+
+    '<canvas tabindex="0" role="img" aria-label="'+name+'。拖动或使用方向键旋转，Home 键复位。" width="760" height="410" draggable="false"></canvas>'+
+    '<a class="plotDetail" href="'+url+'"><h2>'+name+'</h2><p>'+note+'</p></a></article>';
   }).join("")+'</div></div>';
- let cleanup=[];
+ const cleanup=[];
  main.querySelectorAll(".spread").forEach(el=>{
    const id=el.dataset.world,canvas=el.querySelector("canvas");
    const s=Object.fromEntries(Object.entries(experiments[id].controls).map(([k,v])=>[k,v.value]));
    if(id==="bins")s.l=1;
    if(id==="noise")s.a=0;
    if(id==="fir")s.win=1;
-   const home=startCam(id),cam={...home};
+   const cam=cameraFor(id);
    let handle=0;
    const draw=()=>{const g=surface(canvas,760,410);if(g)renderSpace(g,s,cam,id)};
-   function request(yaw,pitch){
-     cam.yaw=yaw;cam.pitch=pitch;
+   function request(){
      if(!handle)handle=requestAnimationFrame(()=>{handle=0;if(el.isConnected)draw()});
    }
-   canvas.onpointermove=e=>{
-     if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-     const r=canvas.getBoundingClientRect();
-     request(home.yaw+((e.clientX-r.left)/r.width-.5)*21,home.pitch+((e.clientY-r.top)/r.height-.5)*10);
-   };
-   canvas.onpointerleave=()=>request(home.yaw,home.pitch);
+   const rotation=bindRotation(canvas,id,cam,request,{link:el.querySelector(".plotOpen"),resetButton:el.querySelector(".resetAngle")});
    draw();
    const obs=new ResizeObserver(([entry])=>{
      const ratio=Math.min(2.5,devicePixelRatio||1);
-     if(canvas.width!==Math.round(entry.contentRect.width*ratio)||canvas.height!==Math.round(entry.contentRect.height*ratio))request(cam.yaw,cam.pitch);
+     if(canvas.width!==Math.round(entry.contentRect.width*ratio)||canvas.height!==Math.round(entry.contentRect.height*ratio))request();
    });
    obs.observe(canvas);
-   cleanup.push(()=>{obs.disconnect();cancelAnimationFrame(handle)});
+   cleanup.push(()=>{rotation.destroy();obs.disconnect();cancelAnimationFrame(handle)});
  });
  closeView=()=>cleanup.forEach(fn=>fn());
 }
@@ -6045,7 +6241,7 @@ function connectSpace(id,host,canvas,st,update){
  if(!spaceViews[id])return null;
  const $s=sel=>host.querySelector(sel);
  const mode=location.hash.split("/")[3];
- const home=startCam(id),cam={...home};
+ const cam=cameraFor(id);
  let active=mode==="3d"||mode!=="2d"&&["bins","response","fir","noise","butter","zroc"].includes(id);
  const control=document.createElement("div");
  control.className="depthSwitch";
@@ -6057,7 +6253,7 @@ function connectSpace(id,host,canvas,st,update){
  const info=$s(".instruction");
  $s(".seeKey").after(control);$s(".tools").prepend(label);
  const normalLabel=canvas.getAttribute('aria-label');
- let frame=0,animation=0,spinning=false,drag=null,last=0;
+ let frame=0,animation=0,spinning=false,last=0;
  function setView(){
    host.classList.toggle("volume",active);
    control.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.view==="3d")===active)));
@@ -6083,24 +6279,18 @@ function connectSpace(id,host,canvas,st,update){
  function refresh(){
    if(!frame)frame=requestAnimationFrame(()=>{frame=0;if(active)showCam()});
  }
- function homePose(){stop();Object.assign(cam,home);refresh()}
- function turn(y,p){
-   cam.yaw=Math.max(-42,Math.min(58,y));cam.pitch=Math.max(10,Math.min(58,p));refresh();
- }
+ const rotation=bindRotation(canvas,id,cam,refresh,{enabled:()=>active,stop,tap:pick});
  label.onclick=()=>{
    if(spinning)return stop();
    spinning=true;label.setAttribute("aria-pressed","true");label.querySelector('span').textContent="停转";label.setAttribute("aria-label","停止转动视角");
-   const from={...cam};let phase=0;
+   const from=cam.yaw;let phase=0;
    last=performance.now();
    function move(now){
      if(!spinning||!active||!host.isConnected)return;
      if(now-last>33){
        if(!document.hidden&&canvas.getBoundingClientRect().bottom>0){
          phase+=Math.min(60,now-last)/1000;
-         const r=Math.min(1,phase/1.3);
-         cam.yaw=from.yaw*(1-r)+(14+30*Math.sin(phase*.48))*r;
-         cam.pitch=from.pitch*(1-r)+(27+10*Math.sin(phase*.73))*r;
-         showCam();
+         rotation.turn(from+phase*17,cam.pitch);
        }
        last=now;
      }
@@ -6115,24 +6305,9 @@ function connectSpace(id,host,canvas,st,update){
  control.querySelectorAll("button").forEach(btn=>btn.onclick=()=>{
    const use=btn.dataset.view==="3d";
    if(use===active)return;
-   stop();active=use;setView();update();syncLink();
+   stop();rotation.cancel();active=use;setView();update();syncLink();
  });
- $s("#reset").addEventListener("click",()=>{if(active){homePose();setView()}});
- canvas.addEventListener("pointerdown",e=>{
-   if(!active||!e.isPrimary||e.button!==0)return;
-   e.stopImmediatePropagation();stop();canvas.setPointerCapture(e.pointerId);
-   drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:cam.yaw,pitch:cam.pitch,moved:false};
- },true);
- canvas.addEventListener("pointermove",e=>{
-   if(!active)return;
-   e.stopImmediatePropagation();
-   if(!drag||drag.id!==e.pointerId)return;
-   const rect=canvas.getBoundingClientRect();
-   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   if(!drag.moved&&Math.hypot(dx,dy)<3)return;
-   drag.moved=true;
-   turn(drag.yaw+dx*100/rect.width,drag.pitch-dy*58/rect.height);
- },true);
+ $s("#reset").addEventListener("click",()=>{if(active){rotation.reset();setView()}});
  function pick(e){
    if(!cam.hit)return;
    const r=canvas.getBoundingClientRect(),i=cam.hit((e.clientX-r.left)*760/r.width,(e.clientY-r.top)*410/r.height);
@@ -6142,24 +6317,11 @@ function connectSpace(id,host,canvas,st,update){
      const el=$s('[data-param="'+prop[0]+'"]');el.value=+prop[1].toFixed(3);el.dispatchEvent(new Event("input",{bubbles:true}));
    }
  }
- canvas.addEventListener("pointerup",e=>{
-   if(!active||!drag||drag.id!==e.pointerId)return;
-   if(!drag.moved)pick(e);drag=null;
- });
- canvas.addEventListener('lostpointercapture',()=>{drag=null});
- canvas.addEventListener("dblclick",()=>{if(active)homePose()});
- canvas.addEventListener('keydown',e=>{
-   if(!active)return;
-   const d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,5],ArrowDown:[0,-5]}[e.key];
-   if(e.key==="Home")homePose();
-   if(!d)return;
-   e.preventDefault();stop();turn(cam.yaw+d[0],cam.pitch+d[1]);
- });
  setView();
  return {
    get active(){return active},
    draw(){if(active)showCam()},
-   destroy(){stop();cancelAnimationFrame(frame)}
+   destroy(){stop();rotation.destroy();cancelAnimationFrame(frame)}
  };
 }
 function spaceCaption(id,p,plain,s){
