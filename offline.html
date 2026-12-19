@@ -626,6 +626,117 @@ footer a{color:var(--blue)}
  .studio:not(.expanded):has(.depthSwitch) .tools .ic{display:inline-block}
 }
 </style>
+<style>.dspnote{color:#192f49;font:20px/1.6 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;text-align:left;overflow-wrap:break-word;letter-spacing:0}
+.dspnote *{box-sizing:border-box}
+.dspnote h1,.dspnote h2,.dspnote p,.dspnote figure,.dspnote table,.dspnote figure svg{padding:0;margin:0}
+.dspnote .wavehead{display:flex;justify-content:space-between;gap:.4em;align-items:center;margin:0 0 .64em}
+.dspnote h1{font-size:1.61em;font-weight:800;line-height:1.34;color:#12294a;letter-spacing:-.025em}
+.dspnote .wavehead em{color:#156953;font-size:.8em;white-space:nowrap;font-style:normal;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.dspnote h2{font-size:1.05em;font-weight:700;line-height:1.5;margin:.76em 0 .3em;color:#114cb3;letter-spacing:0}
+.dspnote p{line-height:var(--lead,1.59);margin:.36em 0;font-size:1em;color:#192f49}
+.dspnote p.cue,.dspnote p.check{background:#eef4ff;border-left:.19em solid #2052bd;padding:.46em .74em;color:#163963;font-size:.97em}
+.dspnote p.check{background:#e9f6f2;border-color:#138276;color:#155248;margin:.7em 0 0}
+.dspnote p{text-wrap:pretty}.dspnote .math{color:inherit}.dspnote span.math{white-space:nowrap}.dspnote .katex{font-size:1.055em;text-indent:0;line-height:1.24}
+.dspnote .display{display:block;margin:.5em auto;padding:.08em 0;text-align:center;color:#112953}
+.dspnote .display .katex{font-size:1.085em}
+.dspnote .katex-display{padding:0;margin:0;line-height:1.25}
+.dspnote table{border-collapse:collapse;font-size:.93em;line-height:1.44;width:100%;font-variant-numeric:tabular-nums}
+.dspnote td,.dspnote th{padding:.35em .56em;border:none;border-bottom:1px solid #d1dce9;vertical-align:middle;text-align:left;background:none}
+.dspnote tbody tr:nth-child(even){background:#f3f6fa}
+.dspnote th{font-size:.98em;color:#134660;background:#e1edf6;font-weight:700}
+.dspnote strong{color:#0c625d;font-weight:700}
+.dspnote .btwrap,.dspnote figure{margin:.55em 0}
+.dspnote figure svg{display:block;width:100%;background:#f6f9ff}
+.dspnote>:last-child{margin-bottom:0}
+</style>
+<style>.boostshell{width:min(920px,94vw);margin:0 auto;padding-bottom:4em}
+.boostbar,.boostsource,.boostpager,.booststage .btitle,.booststage .bpills,.boostbar>div{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.boostbar{position:relative;margin:10px 0 0;border-bottom:2px solid #124fb5;font-size:16px;font-weight:650;color:#3b506d}
+.boostbar>div{gap:clamp(12px,3vw,33px)}
+.boostbar a,.boostbar summary,.boostpager a,.boosttarget,.boostanswers summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer}
+.boostbar [aria-current],.boostbar summary,.boostsource a,.boostpager a,.boostanswers summary{color:#144abd;font-weight:700}
+.boostbar details{margin:0;padding:0;border:0;background:none}
+.boostbar summary:before,.boostbar summary:after{content:none}
+.boostbar summary:after{content:"⌄";margin-left:7px}
+.boostbar details[open] summary:after{content:"⌃"}
+.boostindex{background:white;position:absolute;z-index:6;right:0;top:100%;max-height:65vh;overflow:auto;width:min(430px,92vw);padding:8px 18px;box-shadow:0 12px 30px #0f2b4b26;border:1px solid #c7d9ef}
+.boostindex a{display:flex;gap:12px;border-bottom:1px solid #d3e1ec}
+.boostindex small{color:#0b776b;font:500 14px Consolas,monospace}
+.boostpage{width:100%;padding:0 clamp(0px,2.4vw,28px)}
+.boostsource{font-size:14px;color:#5b6d86;padding:8px 0;gap:4px}
+.boostpager{border-top:1px solid #adc3df;color:#536580;margin-top:1.6em;padding-top:.5em}
+.boostshell .dspnote{font-size:clamp(16px,1.9vw,20px);--lead:1.74}
+.boostshell .dspnote h1{font-family:inherit}
+.boostshell .dspnote .display,.boostshell .btwrap,.boostshell .booststage .eq,.boostshell p:not(.cue):not(.check){max-width:100%;overflow-x:auto;overflow-y:hidden;padding-top:.16em;padding-bottom:.16em}
+.boostshell .dspnote .display .katex-display,.boostshell .booststage .eq .katex-display{min-width:min-content;width:auto;overflow:visible;margin:0}
+.boostshell .dspnote table{min-width:fit-content;white-space:normal}
+.boostshell .dspnote tr>*{min-width:2.3em}
+.boostshell .katex{font-synthesis:weight style}
+.boostshell .dspnote .check,.boostshell .dspnote .cue{overflow:auto}
+.boostshell .booststage{padding:16px 20px 14px;border:1px solid #b5cbe5;background:#fff;margin:1em 0;font-size:.95em}
+.booststage .btitle{font-size:.95em;color:#102f61}
+.booststage .btitle span,.booststage .btitle output{font-size:.9em;color:#0c766e;font-weight:650}
+.booststage input[type=range]{width:100%;height:38px;accent-color:#1853c5;margin:0;cursor:pointer}
+.booststage .bpills{display:flex;gap:4px;flex-wrap:nowrap;margin:.55em 0}
+.booststage .bpills button{background:#eff4fd;min-height:44px;flex:1;font-weight:650;justify-content:center;text-align:center;display:flex;align-items:center}
+.booststage .bpills [aria-pressed=true]{background:#144dbd;color:white}
+.booststage .eq,.booststage .bsum{margin:.4em auto;border:0;padding:.36em 0;background:white;text-align:center;color:#19479b;font-size:1.05em;box-shadow:none}
+.booststage .bprodtable td,.booststage .bprodtable th{text-align:center;padding:.24em;border:2px solid white;font-variant-numeric:tabular-nums}
+.booststage .bprodtable td{background:#f2f6fb;color:#5e7086}
+.booststage .bprodtable .joined{background:#d2f1eb;color:#075e57;font-weight:700}
+.booststage .bprodtable small{display:block;font-size:.76em;color:#0a615a}
+.booststage p{font-size:.9em!important;margin:.2em 0!important}
+.booststage #bnoise th,.booststage #bnoise td{text-align:center}
+.boostanswers{margin:1em 0;border:1px solid #c7d9ef;padding:0 .7em}
+#choosepair{color:#1749a8;border:1px solid #b4c4df;background:white;padding:5px 8px;min-height:40px;font-size:.9em}#sequences{padding:.45em 0 .2em;overflow:auto;text-align:center}
+.boostref{font-size:14px;color:#126b63;display:block;margin:.35em 0 0}
+@media(max-width:850px){
+  .boostshell{width:94vw}.boostpage{padding:0}.boostbar{font-size:15px;margin-top:4px}
+  .nav nav{gap:clamp(7px,1.8vw,16px)!important}.nav nav a{white-space:nowrap;font-size:14px}
+  .boostshell .dspnote .display{font-size:.96em}.boostsource{padding:4px 0}.booststage .btitle{gap:5px}
+}
+@media(max-width:610px){
+  .boostbar{flex-wrap:nowrap;gap:8px;font-size:13px}.boostbar>div{gap:11px;justify-content:start;flex-wrap:nowrap;overflow-x:auto}
+  .boostbar a,.boostbar summary{white-space:nowrap}
+  .boostbar>div a:nth-child(n+4){display:none}.boostsource{font-size:12px}
+  .boostshell .dspnote h1{font-size:1.29em}.boostshell .wavehead em{display:none}
+  .boostshell .booststage{padding:12px 8px}
+  .nav nav{gap:11px!important;overflow-x:auto;max-width:94vw}
+  .nav nav a{font-size:12.3px}
+  .boostshell .btwrap table{min-width:490px}.boostshell .bprodtable td,.boostshell .bprodtable th{font-size:13px;min-width:10px;padding:4px 1px}
+  .boostshell .booststage .bsum{font-size:.9em}
+}
+@media(max-height:520px) and (orientation:landscape){.nav nav{gap:1.9vw!important}.nav nav a{font-size:clamp(11px,1.75vw,14px)}.boostbar{margin-top:0}.boostsource{padding:0}.boostshell .dspnote{font-size:16px}.boostshell .dspnote .wavehead{margin:.1em 0 .4em}.boostshell .dspnote h1{font-size:1.46em}}
+
+.rapidbar{display:flex;gap:26px;align-items:center;border-block:1px solid #ccd6e4;line-height:1.4;padding:7px 0;margin:28px 0 8px;font-size:15px}
+.rapidbar.homebonus{margin:0 0 clamp(24px,3vw,45px);border-top:2px solid #184dc5}
+.rapidbar b{font-size:16px;color:#152e55;flex-shrink:0}
+.rapidbar div{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(14px,3vw,48px)}
+.rapidbar a,.rapidcrumb a,.quickinexam a,.rapidpast a{display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;min-height:42px;color:#164abe;font-weight:600}
+.rapidbar .ic,.rapidcrumb .ic,.rapidpast .ic,.quickinexam .ic{width:14px;height:14px}
+.rapidcrumb{font-size:14px;margin:-10px 0 3px}
+.quickinexam{margin-inline-start:1.15em}
+.rapidpast{font-size:15px;margin-bottom:.25em}
+@media (max-width:850px){
+ .rapidbar{gap:14px;font-size:14px}
+ .rapidbar b{font-size:14px}
+ .rapidbar div{gap:0 16px}
+}
+@media(max-width:650px){
+ .rapidbar{display:block;padding:.4em 0}
+ .rapidbar div{gap:0 1em}
+ .rapidbar b{display:block;margin:.45em 0 .05em}
+ .rapidcrumb{margin:-4px 0 0}
+ .rapidbar a{min-height:40px}
+ .quickinexam{display:block;margin-left:0}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .rapidbar{display:flex;font-size:13px}
+ .rapidbar div{gap:0 13px}
+ .rapidbar.homebonus{padding:0;margin-bottom:17px}
+ .rapidbar .ic{display:none}
+}
+</style>
 </head>
 <body>
 <header id="head"></header>
@@ -927,38 +1038,134 @@ window.course.push(
       checkpoints:["时域取共轭的 DFT","实部与虚部的变换","实偶序列证明","右移的相位因子","Parseval 等式"]
     },
     {
-      id:"circular",title:"循环卷积的尾巴加到了哪一格",minutes: 24,chapter:4,
-      refs:"第四章课件 53–80、100 页，第五章课件 63–64 页",
-      goal:"在纸上同时算出线性卷积和循环卷积，判断应补多少零，再把方法用到长信号上。",
-      terms:[
-        ["线性卷积",t`两个有限长序列在区间外补零，按普通整数下标滑动相乘后求和。因果 LTI 系统的零状态输出就用这种卷积。`],
-        ["循环卷积",t`先选周期 $N$，按模 $N$ 读取数组。下标 $-1$ 会回到 $N-1$，写到下标 $N$ 的项会加回下标 $0$。`],
-        ["快速卷积",t`两组有效样本各自补到相同长度，FFT 后频谱逐点相乘，再做 IFFT。如果点数容得下整个线性结果，就能一格不漏地恢复它。`]
-      ],
-      steps:[
-        ["沿真实下标写线性结果",t`取 $x=[1,2,3]$，$h=[1,1]$，首项下标都为 $0$。由于 $h$ 只有两项，输出简化为 $y[n]=x[n]+x[n-1]$。`,t`y_{\rm lin}[n]=\sum_m x[m]h[n-m]`,t`依次相加是 $1+0,\,2+1,\,3+2,\,0+3$，得到 $[1,3,5,3]$。最后的 $3$ 落在从零数起的第 $3$ 格。`],
-        ["缩成三个格子，看超出的项",t`若改算三点循环卷积，只有下标 $0,1,2$。线性结果中所有余数相同的下标必须在同一格相加。`,t`y_N[n]=\sum_r y_{\rm lin}[n+rN],\qquad 0\le n<N`,t`下标 $3$ 与 $0$ 同余，所以第零格变成 $1+3=4$，其余是 $3,5$。也可直接算第零格 $1\cdot1+2\cdot0+3\cdot1=4$。`],
-        ["让频谱乘法给出线性卷积",t`有效长度分别为 $L,M$ 时，最大输出下标是 $(L-1)+(M-1)$。把零号算进去，装下结果一般需 $L+M-1$ 格。`,t`y_N=\operatorname{IDFT}_N\{X_N[k]H_N[k]\},\qquad N\ge L+M-1`,t`本例取 $N=4$，两输入补为 $[1,2,3,0]$ 和 $[1,1,0,0]$。变换、逐点乘、逆变换，刚好给 $[1,3,5,3]$。这个点数条件用来避免时域回卷。`],
-        ["长输入可以拆成独立小段",t`重叠相加法先把输入拆成彼此相邻、互不重叠的短段。每段独立做线性卷积，将结果放回该段在时间轴上的起点。`,t`N\ge B+M-1`,t`滤波器长 $M=3$，每段取 $B=6$ 个新样本，可用八点 FFT。第一段输出占下标 $0$ 到 $7$，第二段占 $6$ 到 $13$，在 $6,7$ 两格相加。`],
-        ["或者让输入段预先重叠",t`重叠保留法让长度为 $N$ 的输入块带上前一段末尾 $M-1$ 个样本。每块算循环卷积，丢掉最前面会受回卷影响的部分，剩下的输出按顺序拼接。`,t`\text{每块有效输出数}=N-M+1`,t`仍取 $N=8,M=3$。第一块以前两个零代表起始前的输入，后跟六个新样本。每次丢最前两项，把后六项接在上一块之后。计算完整有限卷积时，末端要续零以产生滤波尾部。`]
-      ],
-      example:{
-        q:t`往年题同型。给定 $x=[4,3,2,1]$，首项下标为 $0$。求自身的线性卷积和四点循环卷积。若想用基二 FFT 完整算出线性结果，最短选多少点？`,
-        work:[
-          t`输出最大下标为 $3+3=6$，共七格。对于 $n=0,1,2$，分别得 $4^2=16$、$4\cdot3+3\cdot4=24$、$4\cdot2+3^2+2\cdot4=25$。`,
-          t`中间格 $n=3$ 有四对，$4\cdot1+3\cdot2+2\cdot3+1\cdot4=20$。接下来 $n=4,5,6$ 的和分别为 $3\cdot1+2^2+1\cdot3=10$、$2\cdot1+1\cdot2=4$、$1^2=1$。`,
-          t`按模四折叠。下标 $4,5,6$ 分别回到 $0,1,2$，所以前三格依次为 $16+10,\,24+4,\,25+1$。下标 $3$ 没有与它重合的非零项。`,
-          t`一般 DFT 有七点就足够；若指定基二，取不小于七的最小二次幂，得到八点。`
+      "id": "circular",
+      "title": "循环卷积的下标与分段计算",
+      "minutes": 24,
+      "chapter": 4,
+      "refs": "第四章课件 53–80、100 页，第五章课件 63–64 页",
+      "goal": "用下标和找出参与相乘的样本，把线性卷积折回指定点数，再做分段计算。",
+      "terms": [
+        [
+          "线性卷积",
+          "两个有限长序列在区间外补零，按普通整数下标滑动相乘后求和。因果 LTI 系统的零状态输出就用这种卷积。"
         ],
-        answer:t`线性卷积为 $[16,24,25,20,10,4,1]$，四点循环卷积为 $[26,28,26,20]$，完整线性结果可用八点基二 FFT 实现。`,
-        trap:t`两输入中较长者能装入数组，只保证输入装得下。要完整输出，还得检查 $L+M-1$。`
-      },
-      quiz:[
-        {q:t`两段有效长度分别为 $64$、$128$，要求基二 FFT 计算完整线性卷积。最短的 FFT 长度为多少？`,choices:[t`$128$`,t`$191$`,t`$256$`],correct:2,why:t`线性输出长度为 $64+128-1=191$。允许任意点数的 DFT 可取 $191$；指定基二则要向上取二次幂，故取 $256$。`},
-        {q:t`线性卷积结果为 $[2,0,5,7,3]$。以四点为周期折叠后，第零格是什么？`,choices:[t`$2$`,t`$5$`,t`$7$`],correct:1,why:t`第零格收集下标 $0,4,8,\ldots$。这里有效的是 $0$ 和 $4$，相加得到 $2+3=5$。`},
-        {q:t`重叠保留法中，FFT 长度为 $16$、滤波器长为 $5$。每块如何处理输出？`,choices:["丢前四项，保留后十二项","保留前十二项，丢后四项","把全部十六项接在上一块后"],correct:0,why:t`前 $M-1=4$ 个循环卷积结果可能受到块末端回卷污染，从下标 $4$ 开始的 $16-4=12$ 个结果有效。`}
+        [
+          "循环卷积",
+          "第 $i$ 个输入值和第 $j$ 个系数相乘，先找 $i+j$，再把它除以 $N$ 的余数作为输出下标。同一格的乘积相加。"
+        ],
+        [
+          "快速卷积",
+          "两组有效样本各自补到相同长度，FFT 后频谱逐点相乘，再做 IFFT。如果点数容得下整个线性结果，就能一格不漏地恢复它。"
+        ]
       ],
-      checkpoints:["卷积和的下标","周期折叠","最小补零点数","快速卷积","重叠相加与重叠保留"]
+      "steps": [
+        [
+          "沿真实下标写线性结果",
+          "取 $x=[1,2,3]$，$h=[1,1]$，首项下标都为 $0$。由于 $h$ 只有两项，输出简化为 $y(n)=x(n)+x(n-1)$。",
+          "y_{\\rm lin}(n)=\\sum_m x[m]h[n-m]",
+          "依次相加是 $1+0,\\,2+1,\\,3+2,\\,0+3$，得到 $[1,3,5,3]$。最后的 $3$ 落在从零数起的第 $3$ 格。"
+        ],
+        [
+          "只算一个点就找下标和",
+          "从 $x(i)h(n-i)$ 出发。若把第二个下标记作 $j=n-i$，则 $i+j=n$。四点循环卷积只保留余数为 $n$ 的乘积。比如第 $1$ 格收下标和为 $1$ 或 $5$ 的项。",
+          "y_c(1)=x(0)h(1)+x(1)h(0)+x(2)h(3)+x(3)h(2)",
+          "若 $x=h=(4,3,2,1)$，上式给出 $12+12+2+2=28$。已经算过线性卷积时，取它的第 $1$ 格与第 $5$ 格相加，仍得 $24+4=28$。"
+        ],
+        [
+          "缩成三个格子，看超出的项",
+          "若改算三点循环卷积，只有下标 $0,1,2$。线性结果中所有余数相同的下标必须在同一格相加。",
+          "y_N(n)=\\sum_r y_{\\rm lin}[n+rN],\\qquad 0\\le n<N",
+          "下标 $3$ 与 $0$ 同余，所以第零格变成 $1+3=4$，其余是 $3,5$。也可直接算第零格 $1\\cdot1+2\\cdot0+3\\cdot1=4$。"
+        ],
+        [
+          "让频谱乘法给出线性卷积",
+          "有效长度分别为 $L,M$ 时，最大输出下标是 $(L-1)+(M-1)$。把零号算进去，装下结果一般需 $L+M-1$ 格。",
+          "y_N=\\operatorname{IDFT}_N\\{X_N[k]H_N[k]\\},\\qquad N\\ge L+M-1",
+          "本例取 $N=4$，两输入补为 $[1,2,3,0]$ 和 $[1,1,0,0]$。变换、逐点乘、逆变换，刚好给 $[1,3,5,3]$。这个点数条件用来避免时域回卷。"
+        ],
+        [
+          "长输入可以拆成独立小段",
+          "重叠相加法先把输入拆成彼此相邻、互不重叠的短段。每段独立做线性卷积，将结果放回该段在时间轴上的起点。",
+          "N\\ge N_1+M-1",
+          "滤波器长 $M=3$，每段取 $N_1=6$ 个新样本，可用八点 FFT。第一段输出占下标 $0$ 到 $7$，第二段占 $6$ 到 $13$，在 $6,7$ 两格相加。"
+        ],
+        [
+          "或者让输入段预先重叠",
+          "重叠保留法让长度为 $N$ 的输入块带上前一段末尾 $M-1$ 个样本。每块算循环卷积，丢掉最前面会受回卷影响的部分，剩下的输出按顺序拼接。",
+          "\\text{每块有效输出数}=N-M+1",
+          "仍取 $N=8,M=3$。第一块以前两个零代表起始前的输入，后跟六个新样本。每次丢最前两项，把后六项接在上一块之后。计算完整有限卷积时，末端要续零以产生滤波尾部。"
+        ]
+      ],
+      "example": {
+        "q": "往年题同型。给定 $x=[4,3,2,1]$，首项下标为 $0$。求自身的线性卷积和四点循环卷积。若想用基二 FFT 完整算出线性结果，最短选多少点？",
+        "work": [
+          "输出最大下标为 $3+3=6$，共七格。对于 $n=0,1,2$，分别得 $4^2=16$、$4\\cdot3+3\\cdot4=24$、$4\\cdot2+3^2+2\\cdot4=25$。",
+          "中间格 $n=3$ 有四对，$4\\cdot1+3\\cdot2+2\\cdot3+1\\cdot4=20$。接下来 $n=4,5,6$ 的和分别为 $3\\cdot1+2^2+1\\cdot3=10$、$2\\cdot1+1\\cdot2=4$、$1^2=1$。",
+          "按模四折叠。下标 $4,5,6$ 分别回到 $0,1,2$，所以前三格依次为 $16+10,\\,24+4,\\,25+1$。下标 $3$ 没有与它重合的非零项。",
+          "一般 DFT 有七点就足够；若指定基二，取不小于七的最小二次幂，得到八点。"
+        ],
+        "answer": "线性卷积为 $[16,24,25,20,10,4,1]$，四点循环卷积为 $[26,28,26,20]$，完整线性结果可用八点基二 FFT 实现。",
+        "trap": "两输入中较长者能装入数组，只保证输入装得下。要完整输出，还得检查 $L+M-1$。"
+      },
+      "quiz": [
+        {
+          "q": "两段有效长度分别为 $64$、$128$，要求基二 FFT 计算完整线性卷积。最短的 FFT 长度为多少？",
+          "choices": [
+            "$128$",
+            "$191$",
+            "$256$"
+          ],
+          "correct": 2,
+          "why": "线性输出长度为 $64+128-1=191$。允许任意点数的 DFT 可取 $191$；指定基二则要向上取二次幂，故取 $256$。"
+        },
+        {
+          "q": "线性卷积结果为 $[2,0,5,7,3]$。以四点为周期折叠后，第零格是什么？",
+          "choices": [
+            "$2$",
+            "$5$",
+            "$7$"
+          ],
+          "correct": 1,
+          "why": "第零格收集下标 $0,4,8,\\ldots$。这里有效的是 $0$ 和 $4$，相加得到 $2+3=5$。"
+        },
+        {
+          "q": "重叠保留法中，FFT 长度为 $16$、滤波器长为 $5$。每块如何处理输出？",
+          "choices": [
+            "丢前四项，保留后十二项",
+            "保留前十二项，丢后四项",
+            "把全部十六项接在上一块后"
+          ],
+          "correct": 0,
+          "why": "前 $M-1=4$ 个循环卷积结果可能受到块末端回卷污染，从下标 $4$ 开始的 $16-4=12$ 个结果有效。"
+        },
+        {
+          "q": "$x=(2,1,-1,3)$，$h=(1,0,0,2)$。四点循环卷积的 $y_c(0)$ 为多少？",
+          "choices": [
+            "2",
+            "4",
+            "8"
+          ],
+          "correct": 1,
+          "why": "只需 $h(0)$ 和 $h(3)$ 两项。$0+0=0$，$1+3=4$，故 $y_c(0)=2\\times1+1\\times2=4$。"
+        },
+        {
+          "q": "重叠相加法中，输入 $(1,2,3,4)$ 每块取 2 点，滤波器为 $(1,2,1)$。设两块的卷积依次为 $(1,4,5,2)$、$(3,10,11,4)$。完整输出的第 2、3 格为多少？",
+          "choices": [
+            "5，2",
+            "3，10",
+            "8，12"
+          ],
+          "correct": 2,
+          "why": "第二块从第 2 格开始，$5+3=8$，$2+10=12$。完整结果为 $(1,4,8,12,11,4)$。"
+        }
+      ],
+      "checkpoints": [
+        "卷积和的下标",
+        "周期折叠",
+        "最小补零点数",
+        "快速卷积",
+        "重叠相加与重叠保留"
+      ]
     },
     // The remaining chapters follow the same frequency grid into analysis and design.
   );
@@ -1323,53 +1530,132 @@ window.course.push(
       checkpoints: ["归一化原型","高通倒数代换","带通带阻与几何中心","阻带边缘换算","数字域全通代换"]
     },
     {
-      id: "noise", title: "从白噪声算到输出自相关和功率谱", minutes: 18, chapter: 10,
-      refs: "第十章课件 4–8、11–28、33–39 页，课堂题整理第七题",
-      goal: "区分均值、方差和功率，用共同输入求自相关，再用频率响应核对功率谱。",
-      terms: [
-        ["白噪声", r`本课取零均值实白噪声。不同时间的两个样本乘积的期望为零，同一时刻的平方期望为 $\sigma_x^2$。功率谱平坦。`],
-        ["自相关", r`将序列与错开 $m$ 拍的自身相乘后取期望，$R_x[m]=E\{x[n]x[n-m]\}$。其中 $R_x[0]$ 是平均功率。`],
-        ["随机过程", r`每秒抛一次硬币，正面记 $1$，反面记 $-1$。一次实验得到一条样本序列，所有可能的序列及其概率构成这个随机过程。`],
-        ["功率谱密度", r`描述功率在各个频率上的分布。一个周期内的谱面积除以 $2\pi$，得到平均功率。`]
-      ],
-      steps: [
-        ["先算均值、均方值和方差", r`若每次独立抛一枚均匀硬币，$1$ 和 $-1$ 各占一半。均值为 $0$，而平方永远为 $1$，所以均方值为 $1$。`,
-          r`\mu_x=E\{x[n]\},\qquad \sigma_x^2=E\{x^2[n]\}-\mu_x^2`,
-          r`若改为等概率取 $0$ 和 $2$，均值为 $1$，均方值为 $2$，方差为 $2-1^2=1$。只有零均值时，方差才等于平均功率。`],
-        ["判断平稳时，看统计量随什么变", r`宽平稳要求二阶矩有限，均值不随时刻改变，两时刻的相关只与间隔有关。严平稳要求任意一组时刻同时平移后，联合分布保持不变。`,
-          r`E\{x[n]\}=\mu_x,\qquad E\{x[n]x[k]\}=R_x[n-k]`,
-          r`宽平稳时，$E\{x[5]x[3]\}=E\{x[9]x[7]\}=R_x[2]$。若还想用一条长记录的时间平均代替集合平均，要检查相应统计量的各态历经性。`],
-        ["把相关函数换成功率谱", r`独立、零均值的硬币序列只有 $m=0$ 这一项相关非零。一般零均值白噪声有 $R_x[m]=\sigma_x^2\delta[m]$。对自相关作离散时间傅里叶变换，得到功率谱。`,
-          r`\begin{aligned}S_x(\omega)&=\sum_{m=-\infty}^{\infty}R_x[m]e^{-j\omega m}\\ R_x[m]&=\frac1{2\pi}\int_{-\pi}^{\pi}S_x(\omega)e^{j\omega m}\,\mathrm d\omega\end{aligned}`,
-          r`单位冲激的变换为 $1$，所以白噪声的谱为常数 $\sigma_x^2$。对实平稳序列有 $R_x[-m]=R_x[m]$，对应的正负频率谱值也相等。`],
-        ["经过系统后，功率乘幅度平方", r`平稳输入经过稳定的线性时不变系统。频率响应把一个频率上的幅度放大两倍时，该处的功率谱密度放大四倍。`,
-          r`S_y(\omega)=|H(e^{j\omega})|^2 S_x(\omega)`,
-          r`对实系数系统，令 $R_{yx}[m]=E\{y[n]x[n-m]\}$，则 $R_{yx}=h*R_x$。对白噪声输入，$R_{yx}[m]=\sigma_x^2h[m]$，输出自相关还要再与 $h[-m]$ 卷积。`],
-        ["用共同输入直接算相关", r`将两个输出都展开为输入的加权和。零均值白噪声在不同时刻互不相关，所以只保留输入下标相同的乘积。`,
-          r`R_y[m]=\sigma_x^2\sum_k h[k]h[k-m],\qquad R_y[0]=\sigma_x^2\sum_k h^2[k]`,
-          r`例如系数为 $(1,1/2)$，方差为 $1$。零延迟得到 $1^2+(1/2)^2=1.25$。错开一拍时只剩一对 $1\times1/2$，相关为 $0.5$。`],
-        ["一阶反馈会保留更多旧样本", r`若 $y[n]=x[n]+ay[n-1]$ 且 $|a|<1$，逐次展开可得 $h[k]=a^ku[k]$。对零均值白噪声，输出功率中的平方项形成等比级数。`,
-          r`R_y[0]=\frac{\sigma_x^2}{1-a^2},\qquad R_y[m]=a^{|m|}R_y[0]`,
-          r`若 $a=1/2$、$\sigma_x^2=1$，输出功率为 $4/3$，隔两拍相关仍有 $1/3$。对应的谱为 $\sigma_x^2/(1+a^2-2a\cos\omega)$。`]
-      ],
-      example: {
-        q: r`零均值实白噪声 $x[n]$ 的方差为 $\sigma_x^2$。已知 $y[n]=x[n]+ax[n-1]$，$a$ 为实数。求完整的输出自相关和功率谱，再代 $a=0.5$、$\sigma_x^2=1$ 检查。`,
-        work: [
-          r`先看同一拍。展开 $y^2[n]$，交叉项 $2ax[n]x[n-1]$ 的期望为零，另两项给出 $R_y[0]=(1+a^2)\sigma_x^2$。`,
-          r`再看相邻两拍。$y[n-1]=x[n-1]+ax[n-2]$，与 $y[n]$ 共用 $x[n-1]$。两处系数分别为 $1$ 与 $a$，所以 $R_y[1]=a\sigma_x^2$。`,
-          r`实序列的自相关是偶函数，故 $R_y[-1]=a\sigma_x^2$。当 $|m|\ge2$，两个输出没有共同输入，$R_y[m]=0$。`,
-          r`对这三项作傅里叶变换，$S_y(\omega)=\sigma_x^2(1+a^2+ae^{-j\omega}+ae^{j\omega})$。合并后得到 $\sigma_x^2(1+a^2+2a\cos\omega)$。`,
-          r`独立验算。$H(e^{j\omega})=1+ae^{-j\omega}$，乘以共轭再乘 $S_x=\sigma_x^2$，得到同一结果。`
+      "id": "noise",
+      "title": "从白噪声算到输出自相关和功率谱",
+      "minutes": 18,
+      "chapter": 10,
+      "refs": "第十章课件 4–8、11–28、33–39 页，课堂题整理第七题",
+      "goal": "用功率谱做逆 DTFT，分别判断输入延迟和输出反馈对自相关的影响。",
+      "terms": [
+        [
+          "白噪声",
+          "本课取零均值实白噪声。不同时间的两个样本乘积的期望为零，同一时刻的平方期望为 $\\sigma_x^2$。功率谱平坦。"
         ],
-        answer: r`$R_y[m]=\sigma_x^2[(1+a^2)\delta[m]+a\delta[m-1]+a\delta[m+1]]$。代入给定数值，$R_y[0]=1.25$，$R_y[\pm1]=0.5$，其余为零。$S_y(\omega)=1.25+\cos\omega$。`,
-        trap: r`先圈出延时项中的字母。$ax[n-1]$ 只引入一拍旧输入，$ay[n-1]$ 会通过反馈带来更早的输入。`
-      },
-      quiz: [
-        {q: r`实宽平稳序列均值为 $2$，方差为 $3$。$R_x[0]$ 是多少？`, choices: [r`$3$`,r`$5$`,r`$7$`], correct: 2, why: r`零延迟自相关等于均方值，$R_x[0]=\sigma_x^2+\mu_x^2=3+4=7$。`},
-        {q: r`方差为 $2$ 的零均值白噪声经过 $y[n]=x[n]-x[n-1]$，$R_y[1]$ 为多少？`, choices: [r`$-2$`,r`$0$`,r`$4$`], correct: 0, why: r`两拍共用 $x[n-1]$，在 $y[n]$ 中系数为 $-1$，在 $y[n-1]$ 中为 $1$。相关值为 $(-1)\times1\times2=-2$。`},
-        {q: r`单位方差零均值白噪声进入稳定网络 $y[n]=x[n]+0.5y[n-1]$，稳态输出功率是多少？`, choices: [r`$5/4$`,r`$4/3$`,r`$2$`], correct: 1, why: r`这里存在反馈，功率为 $1+1/4+1/16+\cdots=1/(1-1/4)=4/3$。`}
+        [
+          "自相关",
+          "本课实序列取 $\\varphi_{xx}(m)=E[x(n)x(n+m)]$。$m$ 为时延，$\\varphi_{xx}(0)=\\sigma_x^2+m_x^2$ 是平均功率。"
+        ],
+        [
+          "随机过程",
+          "每秒抛一次硬币，正面记 $1$，反面记 $-1$。一次实验得到一条样本序列，所有可能的序列及其概率构成这个随机过程。"
+        ],
+        [
+          "功率谱密度",
+          "描述功率在各个频率上的分布。一个周期内的谱面积除以 $2\\pi$，得到平均功率。"
+        ]
       ],
-      checkpoints: ["宽平稳与各态历经","均方值和方差","自相关与功率谱","输入输出互相关","白噪声通过 FIR 与 IIR"]
+      "steps": [
+        [
+          "先算均值、均方值和方差",
+          "若每次独立抛一枚均匀硬币，$1$ 和 $-1$ 各占一半。均值为 $0$，而平方永远为 $1$，所以均方值为 $1$。",
+          "m_x=E\\{x(n)\\},\\qquad \\sigma_x^2=E\\{x^2(n)\\}-m_x^2",
+          "若改为等概率取 $0$ 和 $2$，均值为 $1$，均方值为 $2$，方差为 $2-1^2=1$。只有零均值时，方差才等于平均功率。"
+        ],
+        [
+          "判断平稳时，看统计量随什么变",
+          "宽平稳要求二阶矩有限，均值不随时刻改变，两时刻的相关只与间隔有关。严平稳要求任意一组时刻同时平移后，联合分布保持不变。",
+          "E[x(n)]=m_x,\\qquad E[x(n)x(n+m)]=\\varphi_{xx}(m)",
+          "宽平稳时，$E\\{x(3)x(5)\\}=E\\{x(7)x(9)\\}=\\varphi_{xx}(2)$。若还想用一条长记录的时间平均代替集合平均，要检查相应统计量的各态历经性。"
+        ],
+        [
+          "把相关函数换成功率谱",
+          "独立、零均值的硬币序列只有 $m=0$ 这一项相关非零。一般零均值白噪声有 $\\varphi_{xx}(m)=\\sigma_x^2\\delta(m)$。对自相关作离散时间傅里叶变换，得到功率谱。",
+          "\\begin{aligned}P_{xx}(e^{j\\omega})&=\\sum_{m=-\\infty}^{\\infty}\\varphi_{xx}(m)e^{-j\\omega m}\\\\ \\varphi_{xx}(m)&=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}P_{xx}(e^{j\\omega})e^{j\\omega m}\\,\\mathrm d\\omega\\end{aligned}",
+          "单位冲激的变换为 $1$，所以白噪声的谱为常数 $\\sigma_x^2$。对实平稳序列有 $\\varphi_{xx}(-m)=\\varphi_{xx}(m)$，对应的正负频率谱值也相等。"
+        ],
+        [
+          "经过系统后，功率乘幅度平方",
+          "平稳输入经过稳定的线性时不变系统。频率响应把一个频率上的幅度放大两倍时，该处的功率谱密度放大四倍。",
+          "P_{yy}(e^{j\\omega})=|H(e^{j\\omega})|^2 P_{xx}(e^{j\\omega})",
+          "按课件令 $\\varphi_{xy}(m)=E[x(n)y(n+m)]$。输入输出互相关满足 $P_{xy}=HP_{xx}$。若输入为零均值白噪声，则 $\\varphi_{xy}(m)=\\sigma_x^2 h(m)$。"
+        ],
+        [
+          "逆 DTFT 求输出自相关",
+          "第十章第 22 页的逆变换。设固定延迟是 $\\ell$。谱中的 $e^{-j\\omega\\ell}$ 再乘 $e^{j\\omega m}$，只有 $m=\\ell$ 时会留下常数 1。",
+          "\\frac1{2\\pi}\\int_{-\\pi}^{\\pi} e^{j\\omega(m-\\ell)}d\\omega=\\delta(m-\\ell)",
+          "因此常数 $C$ 对应 $C\\delta(m)$，而 $C\\cos(2\\omega)$ 对应 $\\tfrac C2[\\delta(m-2)+\\delta(m+2)]$。小心余弦系数要分给两端。"
+        ],
+        [
+          "一个冲激只给一个指数",
+          "对 $\\delta(n-m)$ 作 DTFT，求和中只有 $n=m$ 项非零，所以得到 $e^{-j\\omega m}$。另一边的 $\\delta(n+m)$ 才产生 $e^{j\\omega m}$。",
+          "\\delta(n-m)+\\delta(n+m)\\ \\longleftrightarrow\\ 2\\cos(\\omega m)",
+          "实平稳序列的自相关是偶函数，常把正负时延成对写出。单独一项不具备这个对称性。"
+        ],
+        [
+          "用共同输入直接算相关",
+          "将两个输出都展开为输入的加权和。零均值白噪声在不同时刻互不相关，所以只保留输入下标相同的乘积。",
+          "\\varphi_{yy}(m)=\\sigma_x^2\\sum_k h(k)h(k+m),\\qquad \\varphi_{yy}(0)=\\sigma_x^2\\sum_k h^2(k)",
+          "例如系数为 $(1,1/2)$，方差为 $1$。零延迟得到 $1^2+(1/2)^2=1.25$。错开一拍时只剩一对 $1\\times1/2$，相关为 $0.5$。"
+        ],
+        [
+          "一阶反馈会保留更多旧样本",
+          "若 $y(n)=x(n)+ay(n-1)$ 且 $|a|<1$，逐次展开可得 $h(k)=a^ku(k)$。对零均值白噪声，输出功率中的平方项形成等比级数。",
+          "\\varphi_{yy}(0)=\\frac{\\sigma_x^2}{1-a^2},\\qquad \\varphi_{yy}(m)=a^{|m|}\\varphi_{yy}(0)",
+          "若 $a=1/2$、$\\sigma_x^2=1$，输出功率为 $4/3$，隔两拍相关仍有 $1/3$。对应的谱为 $\\sigma_x^2/(1+a^2-2a\\cos\\omega)$。"
+        ]
+      ],
+      "example": {
+        "q": "零均值实白噪声 $x(n)$ 的方差为 $\\sigma_x^2$。网络 $y(n)=x(n)+ax(n-1)$ 中 $a$ 为实数。先求输出功率谱，再用逆 DTFT 求完整自相关。代入 $a=0.5$、$\\sigma_x^2=1$ 验算。",
+        "work": [
+          "零均值白噪声有 $\\varphi_{xx}(m)=\\sigma_x^2\\delta(m)$，所以 $P_{xx}(e^{j\\omega})=\\sigma_x^2$。旧输入晚一拍，故 $H(e^{j\\omega})=1+ae^{-j\\omega}$。",
+          "按第 27 页，$P_{yy}=|H|^2P_{xx}=\\sigma_x^2(1+ae^{-j\\omega})(1+ae^{j\\omega})$。展开为 $\\sigma_x^2(1+a^2+ae^{-j\\omega}+ae^{j\\omega})$。",
+          "一对复指数的和为 $2\\cos\\omega$，所以功率谱是 $\\sigma_x^2(1+a^2+2a\\cos\\omega)$。",
+          "按第 22 页做逆 DTFT。常数 $(1+a^2)\\sigma_x^2$ 只在 $m=0$ 留下。$a\\sigma_x^2 e^{-j\\omega}$ 只在 $m=1$ 留下。$a\\sigma_x^2 e^{j\\omega}$ 只在 $m=-1$ 留下。",
+          "因此 $\\varphi_{yy}(0)=(1+a^2)\\sigma_x^2$，$\\varphi_{yy}(\\pm1)=a\\sigma_x^2$，$|m|\\ge2$ 时为零。这与课件例 2 的两个抽头情形一致。",
+          "代入 $a=0.5$、$\\sigma_x^2=1$，得 $P_{yy}=1.25+\\cos\\omega$，$\\varphi_{yy}(0)=1.25$，$\\varphi_{yy}(\\pm1)=0.5$。"
+        ],
+        "answer": "$\\varphi_{yy}(m)=\\sigma_x^2[(1+a^2)\\delta(m)+a\\delta(m-1)+a\\delta(m+1)]$。代入给定数值，$\\varphi_{yy}(0)=1.25$，$\\varphi_{yy}(\\pm1)=0.5$，其余为零。$P_{yy}(e^{j\\omega})=1.25+\\cos\\omega$。",
+        "trap": "先圈出延时项中的字母。$ax(n-1)$ 只引入一拍旧输入，$ay(n-1)$ 会通过反馈带来更早的输入。"
+      },
+      "quiz": [
+        {
+          "q": "实宽平稳序列均值为 $2$，方差为 $3$。$\\varphi_{xx}(0)$ 是多少？",
+          "choices": [
+            "$3$",
+            "$5$",
+            "$7$"
+          ],
+          "correct": 2,
+          "why": "零延迟自相关等于均方值，$\\varphi_{xx}(0)=\\sigma_x^2+m_x^2=3+4=7$。"
+        },
+        {
+          "q": "方差为 $2$ 的零均值白噪声经过 $y(n)=x(n)-x(n-1)$，$\\varphi_{yy}(1)$ 为多少？",
+          "choices": [
+            "$-2$",
+            "$0$",
+            "$4$"
+          ],
+          "correct": 0,
+          "why": "$P_{yy}=2(1-e^{-j\\omega})(1-e^{j\\omega})=4-2e^{-j\\omega}-2e^{j\\omega}$。延迟 $1$ 对应 $e^{-j\\omega}$ 前的系数 $-2$。"
+        },
+        {
+          "q": "单位方差零均值白噪声进入稳定网络 $y(n)=x(n)+0.5y(n-1)$，稳态输出功率是多少？",
+          "choices": [
+            "$5/4$",
+            "$4/3$",
+            "$2$"
+          ],
+          "correct": 1,
+          "why": "这里存在反馈，功率为 $1+1/4+1/16+\\cdots=1/(1-1/4)=4/3$。"
+        }
+      ],
+      "checkpoints": [
+        "宽平稳与各态历经",
+        "均方值和方差",
+        "自相关与功率谱",
+        "输入输出互相关",
+        "白噪声通过 FIR 与 IIR"
+      ]
     },
     {
       id: "quant", title: "有限字长、量化噪声与零输入极限环", minutes: 17, chapter: 11,
@@ -1443,277 +1729,312 @@ window.course.push(
 </script>
 <script>
 "use strict";
-
-{
-  const r = String.raw;
-  const lowpass = r`用双线性变换设计数字低通。采样周期 $T=2\,\mathrm{s}$，直流增益为 $1$，通带与阻带均单调、无波纹。半功率点为 $\omega_p=\pi/3$，从 $\omega_s=2\pi/3$ 起衰减至少 $18\,\mathrm{dB}$。`;
-  const taps = r`实 FIR 的单位脉冲响应为 $h[0\!:\!7]=(2,3,5,7,7,5,3,2)$，其余为零。`;
-  const random = r`零均值实白噪声 $x[n]$ 的方差为 $4$，通过网络 $y[n]=x[n]-\tfrac12 x[n-1]$。`;
-
-  window.paper = [
-    {
-      title: "简答",
-      parts: [
-        {
-          id: "lti", score: 5,
-          q: r`什么是因果系统？写出离散 LTI 系统因果的充要条件，并判断 $h[n]=\delta[n+1]+\tfrac12\delta[n-2]$ 对应的系统是否因果。`,
-          hint: r`先看 $\delta[n+1]$ 在哪个下标取 $1$。`,
-          work: [
-            r`若截至时刻 $n$ 两个输入完全相同，输出在该时刻也必相同，系统就具有因果性。`,
-            r`卷积和 $y[n]=\sum_k h[k]x[n-k]$ 中，只有 $k<0$ 才会用到未来的输入。因此充要条件是所有 $k<0$ 都有 $h[k]=0$。`,
-            r`题中 $h[-1]=1$。代入卷积得 $y[n]=x[n+1]+\tfrac12 x[n-2]$，当前输出随下一拍输入变化。`
-          ],
-          answer: r`因果系统的当前输出只依赖当前与过去的输入。离散 LTI 系统因果当且仅当 $h[n]=0\ (n<0)$。本题系统非因果。`,
-          rubric: "因果定义 1 分，充要条件 2 分，指出负下标非零或含未来输入 1 分，判断 1 分。"
-        },
-        {
-          id: "dtft", score: 5,
-          q: r`已知 $x[0\!:\!2]=(1,2,-1)$，其余为零。写出它的 Z 变换，说明怎样从中得到 DTFT 和 6 点 DFT，并求 $X_6[3]$。`,
-          hint: r`把三个非零样本依次乘 $1,z^{-1},z^{-2}$ 后相加。`,
-          work: [
-            r`按定义 $X(z)=1+2z^{-1}-z^{-2}$，其收敛域包含单位圆。`,
-            r`在单位圆上令 $z=e^{j\omega}$，得 $X(e^{j\omega})=1+2e^{-j\omega}-e^{-j2\omega}$。`,
-            r`时域末尾补三个零，取 $\omega_k=2\pi k/6$，$k=0,\ldots,5$。这六个 DTFT 样值就是 $X_6[k]$。`,
-            r`当 $k=3$ 时 $\omega_3=\pi$，故 $X_6[3]=1+2(-1)-1=-2$。`
-          ],
-          answer: r`$X(z)=1+2z^{-1}-z^{-2}$。在单位圆上取值得到 DTFT，再等间隔取六点得到 DFT，$X_6[3]=-2$。`,
-          rubric: "Z 变换 1 分，单位圆取值 1 分，补零和取样频率各 1 分，数值 1 分。"
-        },
-        {
-          id: "iir", score: 5,
-          q: r`因果系统甲为 $y[n]=2x[n]+2x[n-1]$，乙为 $y[n]=x[n]+\tfrac34 y[n-1]$，均为初始静止。根据冲激响应判别 FIR 或 IIR，比较稳定性，并指出哪一个具有严格的广义线性相位。`,
-          hint: r`将输入换成 $\delta[n]$，依次算两系统的前几拍输出。`,
-          work: [
-            r`甲有 $h_1[n]=2\delta[n]+2\delta[n-1]$，只持续两拍，属于 FIR。乙的冲激响应为 $1,\tfrac34,\tfrac9{16},\ldots$，即 $h_2[n]=(\tfrac34)^n u[n]$，属于 IIR。`,
-            r`甲的冲激响应绝对值之和为 $2+2=4$。乙为 $\sum_{n=0}^\infty(\tfrac34)^n=4$。两者都有限，所以都满足有界输入有界输出稳定性。`,
-            r`甲有 $H_1(e^{j\omega})=4e^{-j\omega/2}\cos(\omega/2)$，相位斜率为 $-1/2$。乙有 $H_2(e^{j\omega})=1/(1-\tfrac34e^{-j\omega})$，在 $0$ 和 $\pi$ 处相位均为零，在 $\pi/2$ 处为 $-\arctan(3/4)$，相位不随频率线性变化。`
-          ],
-          answer: r`甲是稳定的对称 FIR，具有广义线性相位，群时延为半拍。乙是稳定的 IIR，相位非线性。`,
-          rubric: "两组冲激响应及分类各 1 分，两组稳定性依据各 1 分，相位比较 1 分。"
-        },
-        {
-          id: "quant", score: 5,
-          q: r`一阶递归网络的输入从 $n=0$ 起为零，此后 $y[n]=Q(-0.75y[n-1])$。已知 $y[-1]=1$，$Q$ 为四舍五入到最近整数，无溢出。求前四拍输出，解释极限环产生的原因。`,
-          hint: r`第一拍先算 $-0.75y[-1]$，再对乘积取整。`,
-          work: [
-            r`$y[0]=Q(-0.75)=-1$，下一拍用已经量化的值反馈，$y[1]=Q(0.75)=1$。`,
-            r`状态回到初始值，故 $y[2]=-1$，$y[3]=1$。后续每两拍重复一次。`,
-            r`若不量化，$y[n]=(-0.75)^{n+1}$ 的幅度会逐拍衰减。这里每次取整都把幅度从 $0.75$ 拉回 $1$，反馈使这一误差持续出现。`
-          ],
-          answer: r`$y[0\!:\!3]=(-1,1,-1,1)$。有限字长舍入与反馈共同形成周期为 $2$ 的零输入极限环。`,
-          rubric: "前两拍各 1 分，后两拍及周期 1 分，解释舍入和反馈各 1 分。"
-        }
-      ]
-    },
-    {
-      title: "Z 变换与 DFT",
-      parts: [
-        {
-          id: "zroc", score: 5,
-          q: r`设 $u[n]$ 为单位阶跃，$u[0]=1$。求 $x[n]=(n+1)(\tfrac13)^n u[n]$ 的双边 Z 变换及收敛域。`,
-          hint: r`令 $r=\tfrac13z^{-1}$，先写 $\sum_{n=0}^\infty r^{n+1}$ 的和。`,
-          work: [
-            r`由于 $n<0$ 时序列为零，$X(z)=\sum_{n=0}^\infty(n+1)r^n$，其中 $r=\tfrac13z^{-1}$。`,
-            r`当 $|r|<1$ 时，$\sum_{n=0}^\infty r^{n+1}=r/(1-r)$。两边对 $r$ 求导，得 $\sum_{n=0}^\infty(n+1)r^n=1/(1-r)^2$。`,
-            r`代回 $r$。条件 $|r|<1$ 等价于 $|z|>1/3$，边界上通项的模为 $n+1$，级数发散。`
-          ],
-          answer: r`$X(z)=\dfrac{1}{(1-\tfrac13z^{-1})^2}$，收敛域为 $|z|>1/3$。`,
-          rubric: "写出级数 1 分，几何级数求和 1 分，求导 1 分，变换式和收敛域各 1 分。"
-        },
-        {
-          id: "inverse", score: 5,
-          q: r`已知 $X(z)=\dfrac{8z^3-2z^2+9z+1}{8z^3-2z^2-z}$，收敛域为 $|z|>1/2$。求 $x[n]$。`,
-          hint: r`分子、分母同阶，先做长除法分出常数项。`,
-          work: [
-            r`记分母为 $D(z)=8z(z-\tfrac12)(z+\tfrac14)$。分子减去分母得 $10z+1$，所以 $X(z)=1+(10z+1)/D(z)$。`,
-            r`将余式展开为 $A/z+B/(z-\tfrac12)+C/(z+\tfrac14)$。分别乘对应的分母因子，再代入该极点，得 $A=1/(-1)=-1$，$B=6/3=2$，$C=(-1.5)/1.5=-1$。`,
-            r`收敛域在最外极点之外，取右边序列。因 $1/(z-a)=z^{-1}/(1-az^{-1})$，对应 $a^{n-1}u[n-1]$。`,
-            r`常数 $1$ 对应 $\delta[n]$，$-1/z$ 对应 $-\delta[n-1]$。另外两项从 $n=1$ 开始，合并可检查 $x[0]=1$、$x[1]=-1+2-1=0$。`
-          ],
-          answer: r`$x[n]=\delta[n]-\delta[n-1]+g[n]$，其中 $g[n]=[2(\tfrac12)^{n-1}-(-\tfrac14)^{n-1}]u[n-1]$。`,
-          rubric: "长除及因式分解 1 分，部分分式系数 2 分，按收敛域选方向 1 分，冲激项和时移正确 1 分。"
-        },
-        {
-          id: "dft", score: 5,
-          q: r`设 $N$ 为正整数，$x[n]=(-\tfrac12)^n$（$0\le n<N$），其余为零。求 $N$ 点 DFT 的闭式，再求 $N=4$ 时的 $X_4[2]$。`,
-          hint: r`把 $(-\tfrac12)^n$ 与 DFT 的复指数合并成同一个公比的 $n$ 次方。`,
-          work: [
-            r`令 $q=-\tfrac12 e^{-j2\pi k/N}$，则 $X_N[k]=\sum_{n=0}^{N-1}q^n$。因 $|q|=1/2$，可直接用 $(1-q^N)/(1-q)$。`,
-            r`整数 $k$ 满足 $e^{-j2\pi k}=1$，故 $q^N=(-\tfrac12)^N$。分母为 $1+\tfrac12e^{-j2\pi k/N}$。`,
-            r`当 $N=4,k=2$ 时，$q=1/2$，所以 $X_4[2]=1+\tfrac12+\tfrac14+\tfrac18=\tfrac{15}{8}$。`
-          ],
-          answer: r`$X_N[k]=\dfrac{1-(-1/2)^N}{1+\tfrac12 e^{-j2\pi k/N}}$，$k=0,\ldots,N-1$。$X_4[2]=15/8$。`,
-          rubric: "代入 DFT 定义 1 分，找公比 1 分，等比求和 1 分，化简闭式并注明下标范围 1 分，特例 1 分。"
-        }
-      ]
-    },
-    {
-      title: "DFT 对称性证明",
-      parts: [
-        {
-          id: "symmetry", score: 10,
-          q: r`设 $x[n]$ 是长度为 $N$ 的实序列，满足 $x[(-n)\bmod N]=x[n]$。从 DFT 定义证明 $X[k]$ 是实数，且 $X[(-k)\bmod N]=X[k]$。说明配对时哪些下标需要单独考虑。`,
-          hint: r`将 DFT 的复指数写成余弦项与正弦项，观察 $n$ 与 $N-n$ 的贡献。`,
-          work: [
-            r`令 $\theta_n=2\pi kn/N$。由定义，$X[k]=\sum_{n=0}^{N-1}x[n](\cos\theta_n-j\sin\theta_n)$。`,
-            r`当 $1\le n<N/2$ 时，与它配对的是 $N-n$。因 $\theta_{N-n}=2\pi k-\theta_n$，两项余弦相同、正弦互为相反数。`,
-            r`又因 $x[N-n]=x[n]$ 且均为实数，每对的和为 $2x[n]\cos\theta_n$，虚部为零。`,
-            r`下标 $0$ 自成一项，贡献 $x[0]$。若 $N$ 为偶数，还有 $N/2$ 自成一项，贡献 $x[N/2](-1)^k$。二者均为实数，所以 $X[k]$ 为实数。`,
-            r`把 $k$ 改为 $-k$，余弦项和单独两项的值均不变，故 $X[-k]=X[k]$。DFT 对 $k$ 以 $N$ 为周期，可以将负下标按 $N$ 取模。`
-          ],
-          answer: r`$X[k]\in\mathbb R$ 且 $X[(-k)\bmod N]=X[k]$。下标 $0$ 以及偶数长度时的 $N/2$ 单独计算。`,
-          rubric: "DFT 定义及展开 2 分，配对及三角关系 2 分，证明每对虚部相消 2 分，单独下标各 1 分，证明频域循环偶对称 2 分。"
-        }
-      ]
-    },
-    {
-      title: "基 2 按时间抽取 FFT",
-      parts: [
-        {
-          id: "fft", score: 5,
-          q: r`画 4 点基 2 按时间抽取 FFT 流图，输入按位倒序，输出按自然序。标明输入下标、两级蝶形的加减关系及旋转因子，采用 $W_N=e^{-j2\pi/N}$。`,
-          hint: r`将 $0,1,2,3$ 写成两位二进制，再各自颠倒位序。`,
-          work: [
-            r`位倒序为 $00,10,01,11$，输入从上到下排成 $x[0],x[2],x[1],x[3]$。`,
-            r`第一级每两行做一次和、差。偶支路为 $E_0=x[0]+x[2]$、$E_1=x[0]-x[2]$，奇支路为 $O_0=x[1]+x[3]$、$O_1=x[1]-x[3]$。`,
-            r`第二级让 $E_k$ 与 $W_4^k O_k$ 相加、相减。$W_4^0=1$，$W_4^1=-j$，所以只需给 $O_1$ 支路乘 $-j$。`
-          ],
-          answer: r`按自然序输出 $X[0]=E_0+O_0$，$X[1]=E_1-jO_1$，$X[2]=E_0-O_0$，$X[3]=E_1+jO_1$。`,
-          rubric: "输入位倒序 1 分，第一级偶、奇两支路各 1 分，第二级旋转因子 1 分，加减连接与输出顺序 1 分。"
-        },
-        {
-          id: "fft", score: 5,
-          q: r`用 4 点基 2 按时间抽取 FFT 计算 $x_1[0\!:\!3]=(3,2,1,0)$ 的 DFT。写出第一级蝶形结果，按自然序列出频谱。`,
-          hint: r`先将偶下标的两个样本 $3,1$ 送进同一只蝶形。`,
-          work: [
-            r`按位倒序输入 $(3,1,2,0)$。偶支路给出 $(E_0,E_1)=(3+1,3-1)=(4,2)$，奇支路给出 $(O_0,O_1)=(2+0,2-0)=(2,2)$。`,
-            r`第一对无需旋转，$X_1[0]=4+2=6$，$X_1[2]=4-2=2$。`,
-            r`第二对先算 $W_4O_1=-2j$，再合并得 $X_1[1]=2-2j$，$X_1[3]=2+2j$。实输入对应的这两个频点互为共轭。`
-          ],
-          answer: r`第一级为 $(4,2,2,2)$，最终 $X_1[0\!:\!3]=(6,2-2j,2,2+2j)$。`,
-          rubric: "第一级两支路各 1 分，直流与第 2 号频点 1 分，旋转及另两个频点 1 分，输出顺序 1 分。"
-        },
-        {
-          id: "fft", score: 5,
-          q: r`用按时间抽取的思路求 $x_2[0\!:\!7]=(0,2,0,2,0,2,0,2)$ 的 8 点 DFT。写出两组 4 点子变换，并说明 $X_2[4]$ 的符号。`,
-          hint: r`把偶下标和奇下标的样本各取出来，分成两条长度为 $4$ 的序列。`,
-          work: [
-            r`偶支路为 $(0,0,0,0)$，故 $E=(0,0,0,0)$。奇支路为常数序列 $(2,2,2,2)$，直流为 $8$，其余频点相消，故 $O=(8,0,0,0)$。`,
-            r`当 $0\le k<4$，$X_2[k]=E_k+W_8^k O_k$，$X_2[k+4]=E_k-W_8^k O_k$。只有 $k=0$ 时奇支路非零。`,
-            r`得 $X_2[0]=0+8=8$，$X_2[4]=0-8=-8$。也可用 $e^{-j\pi n}=(-1)^n$ 核对，第 4 号频点处四个非零样本都乘以 $-1$。`
-          ],
-          answer: r`$X_2[0\!:\!7]=(8,0,0,0,-8,0,0,0)$。`,
-          rubric: "两组子变换各 1 分，合并公式 1 分，第 4 号频点负号的依据 1 分，完整频谱 1 分。"
-        }
-      ]
-    },
-    {
-      title: "双线性变换设计数字低通",
-      parts: [
-        {
-          id: "mapping", score: 4,
-          q: lowpass + " 在巴特沃思和切比雪夫Ⅰ型之间选择原型，说明理由，并求预畸变后的两个模拟边缘频率。",
-          hint: r`先看题目是否允许通带有波纹。`,
-          work: [
-            r`切比雪夫Ⅰ型的典型特征是通带等波纹。要求通阻带都单调，选择巴特沃思低通。`,
-            r`由双线性变换的频率关系 $\Omega=(2/T)\tan(\omega/2)$，取 $T=2\,\mathrm{s}$ 后，系数 $2/T$ 的数值为 $1$。`,
-            r`通带边缘为 $\Omega_p=\tan(\pi/6)=1/\sqrt3$，阻带边缘为 $\Omega_s=\tan(\pi/3)=\sqrt3$，二者之比 $\Omega_s/\Omega_p=3$。`
-          ],
-          answer: r`选巴特沃思低通。$\Omega_p=1/\sqrt3\,\mathrm{rad/s}$，$\Omega_s=\sqrt3\,\mathrm{rad/s}$。`,
-          rubric: "原型选择及理由 1 分，预畸变公式 1 分，两个模拟边缘频率各 1 分。"
-        },
-        {
-          id: "butter", score: 5,
-          q: lowpass + " 求满足指标的最小阶数，写出稳定的模拟低通系统函数，并核算阻带边缘衰减。",
-          hint: r`巴特沃思低通在半功率点满足 $|H_a(j\Omega_p)|^2=1/2$，先由此确定截止频率。`,
-          work: [
-            r`平方幅度为 $|H_a(j\Omega)|^2=1/[1+(\Omega/\Omega_c)^{2N}]$。半功率点给出 $\Omega_c=\Omega_p=1/\sqrt3$，预畸变后 $\Omega_s/\Omega_c=3$。`,
-            r`阻带要求 $10\log_{10}(1+3^{2N})\ge18$，即 $N\ge\dfrac{\log_{10}(10^{1.8}-1)}{2\log_{10}3}\approx1.879$。向上取整得 $N=2$。`,
-            r`稳定的二阶巴特沃思低通为 $H_a(s)=\dfrac{\Omega_c^2}{s^2+\sqrt2\Omega_c s+\Omega_c^2}$。代入 $\Omega_c=1/\sqrt3$，分子、分母同乘 $3$。`,
-            r`校验阻带边缘的衰减为 $10\log_{10}(1+3^4)=10\log_{10}82\approx19.14\,\mathrm{dB}$，达到要求。`
-          ],
-          answer: r`最小阶数 $N=2$，$H_a(s)=\dfrac{1}{3s^2+\sqrt6s+1}$，阻带边缘衰减约 $19.14\,\mathrm{dB}$。`,
-          rubric: "截止频率和边缘比 1 分，阻带不等式 1 分，最小阶数 1 分，模拟系统函数 1 分，衰减核算 1 分。"
-        },
-        {
-          id: "iir", score: 6,
-          q: lowpass + r` 用最小阶巴特沃思原型求数字系统函数 $H(z)$。画规范型（直接Ⅱ型）结构，标出前馈、反馈系数和延迟单元。`,
-          hint: r`先记 $q=z^{-1}$，将双线性变换写成 $q$ 的有理式。`,
-          work: [
-            r`预畸变后 $\Omega_c=1/\sqrt3$，$\Omega_s/\Omega_c=3$。最小阶数为 $2$，模拟系统为 $H_a(s)=1/(3s^2+\sqrt6s+1)$。取 $q=z^{-1}$，代入 $s=(1-q)/(1+q)$。`,
-            r`分子、分母同乘 $(1+q)^2$，分子成为 $(1+q)^2$。分母为 $3(1-q)^2+\sqrt6(1-q^2)+(1+q)^2$，合并得 $(4+\sqrt6)-4q+(4-\sqrt6)q^2$。`,
-            r`分子、分母同除以 $4+\sqrt6$。令 $b=1/(4+\sqrt6)\approx0.155051$，$c=(4-\sqrt6)/(4+\sqrt6)\approx0.240408$。`,
-            r`用两级串联延迟依次产生 $w[n-1]$、$w[n-2]$。将分母中的延迟项移到等号右边，得 $w[n]=x[n]+4b\,w[n-1]-c\,w[n-2]$。`,
-            r`三个抽头共用这条延迟线，输出为 $y[n]=b(w[n]+2w[n-1]+w[n-2])$。令 $q=1$，分子和分母同为 $4$（归一化前），直流增益为 $1$。`
-          ],
-          answer: r`$H(z)=\dfrac{(1+q)^2}{4+\sqrt6-4q+(4-\sqrt6)q^2}$，$q=z^{-1}$。共用两个延迟单元。前馈依次为 $0.155051,0.310102,0.155051$，反馈依次为 $+0.620204,-0.240408$。`,
-          rubric: "双线性代换 1 分，分子与分母展开各 1 分，归一化系数 1 分，共用两级延迟 1 分，前馈和反馈连接及符号 1 分。"
-        }
-      ]
-    },
-    {
-      title: "对称 FIR 的幅相响应与结构",
-      parts: [
-        {
-          id: "linear", score: 8,
-          q: taps + r` 用余弦和表示幅频响应，给出相频响应及群时延，并判断线性相位类型。`,
-          hint: r`先求首末两个非零抽头的下标平均值，再将这两个抽头配成一对。`,
-          work: [
-            r`长度为 $8$，系数满足 $h[n]=h[7-n]$，所以属于Ⅱ型，对称中心为 $(0+7)/2=3.5$。`,
-            r`由 $H(e^{j\omega})=\sum_{n=0}^7 h[n]e^{-j\omega n}$，首尾两项合并为 $2(1+e^{-j7\omega})=4e^{-j3.5\omega}\cos(3.5\omega)$。`,
-            r`其余三对距中心 $2.5,1.5,0.5$ 拍。令 $A(\omega)=4\cos(3.5\omega)+6\cos(2.5\omega)+10\cos(1.5\omega)+14\cos(0.5\omega)$，则 $H(e^{j\omega})=e^{-j3.5\omega}A(\omega)$。`,
-            r`指数因子模为 $1$，所以幅度取 $|A(\omega)|$。实函数 $A$ 为负时相位多出 $\pi$，为零时相位无定义。`,
-            r`在相位可微的频段，$\tau_g=-\mathrm d\phi/\mathrm d\omega=3.5$。代入端点验证，$A(0)=34$ 等于抽头之和，$A(\pi)=0$ 符合Ⅱ型特征。`
-          ],
-          answer: r`Ⅱ型 FIR，幅频响应为 $|A(\omega)|$。$A>0$ 时 $\phi=-3.5\omega$，$A<0$ 时 $\phi=-3.5\omega+\pi$（模 $2\pi$），$A=0$ 处相位无定义。群时延为 $3.5$ 拍（零点除外）。`,
-          rubric: "类型与对称中心 1 分，提取公共相位 1 分，余弦和系数与角度各 1 分，幅度绝对值 1 分，正负分段和零点处理各 1 分，群时延 1 分。"
-        },
-        {
-          id: "linear", score: 7,
-          q: taps + " 分别画直接型和线性相位折叠型结构。按每个加权支路用一个乘法器计算，比较两种结构的乘法器和单位延迟单元数量。",
-          hint: r`先画出从 $x[n]$ 到 $x[n-7]$ 的抽头延迟线。`,
-          work: [
-            r`记 $d_k=x[n-k]$。直接型从输入端开始，用 $7$ 个 $z^{-1}$ 串接得到 $d_0$ 到 $d_7$ 共八个抽头。`,
-            r`各抽头依次乘 $2,3,5,7,7,5,3,2$，再送入求和器，得到 $y[n]=\sum_{k=0}^7 h[k]d_k$。`,
-            r`折叠时保留原延迟线。前置加法器分别计算 $d_0+d_7$、$d_1+d_6$、$d_2+d_5$、$d_3+d_4$。`,
-            r`四个和分别乘 $2,3,5,7$ 后相加，得到 $y[n]=2(d_0+d_7)+3(d_1+d_6)+5(d_2+d_5)+7(d_3+d_4)$。最远的抽头仍是 $d_7$。`
-          ],
-          answer: r`直接型用 $8$ 个乘法器，折叠型用 $4$ 个。两者都用 $7$ 个单位延迟单元。`,
-          rubric: "直接型延迟线 1 分，八个权重及求和 1 分，折叠配对 2 分，先加后乘并求和 1 分，乘法器与延迟单元数量各 1 分。"
-        }
-      ]
-    },
-    {
-      title: "白噪声通过一阶网络",
-      parts: [
-        {
-          id: "noise", score: 5,
-          q: random + r` 采用 $S_x(e^{j\omega})=\sum_m R_x[m]e^{-j\omega m}$，求输出功率谱密度，并比较 $\omega=0$ 和 $\omega=\pi$ 处的谱值。`,
-          hint: r`先把延迟一拍的输入写成频域中的乘子 $e^{-j\omega}$。`,
-          work: [
-            r`由网络方程得 $H(e^{j\omega})=1-\tfrac12e^{-j\omega}$。实白噪声的自相关为 $R_x[m]=4\delta[m]$，所以 $S_x(e^{j\omega})=4$。`,
-            r`输出谱满足 $S_y=|H|^2S_x$。将 $H$ 与其共轭相乘，得 $|H|^2=1+\tfrac14-\tfrac12(e^{j\omega}+e^{-j\omega})=\tfrac54-\cos\omega$。`,
-            r`乘输入谱 $4$ 得 $S_y=5-4\cos\omega$。在 $0$ 和 $\pi$ 处余弦分别是 $1$ 和 $-1$，对应谱值分别为 $1$ 和 $9$。`
-          ],
-          answer: r`$S_y(e^{j\omega})=5-4\cos\omega$。$\omega=\pi$ 处的谱值是 $\omega=0$ 处的 $9$ 倍。`,
-          rubric: "频响 1 分，输入白噪声谱 1 分，输出谱关系 1 分，模平方及谱表达式 1 分，两端点比较 1 分。"
-        },
-        {
-          id: "noise", score: 5,
-          q: random + r` 按 $R_y[m]=E\{y[n]y[n-m]\}$ 求所有整数时延的输出自相关函数，并求输出平均功率。`,
-          hint: r`先写 $y[n-m]=x[n-m]-\tfrac12x[n-m-1]$，再展开乘积。`,
-          work: [
-            r`由 $R_x[m]=4\delta[m]$，两个同类乘积分别贡献 $R_x[m]$ 和 $\tfrac14 R_x[m]$，合计 $5\delta[m]$。`,
-            r`交叉项 $-\tfrac12 E\{x[n]x[n-m-1]\}$ 对应 $-\tfrac12 R_x[m+1]=-2\delta[m+1]$。另一交叉项对应 $-\tfrac12 R_x[m-1]=-2\delta[m-1]$。`,
-            r`三项相加，得 $R_y[m]=5\delta[m]-2\delta[m-1]-2\delta[m+1]$。平均功率为零时延自相关 $P_y=R_y[0]=5$。`
-          ],
-          answer: r`$R_y[0]=5$，$R_y[1]=R_y[-1]=-2$，其余时延的自相关为零。输出平均功率为 $5$。`,
-          rubric: "白噪声自相关 1 分，零时延项 1 分，两项交叉相关各 1 分，平均功率 1 分。"
-        }
-      ]
-    }
-  ];
-}
+window.paper = [
+  {
+    "title": "简答",
+    "parts": [
+      {
+        "id": "lti",
+        "score": 5,
+        "q": "什么是因果系统？写出离散 LTI 系统因果的充要条件，并判断 $h(n)=\\delta(n+1)+\\tfrac12\\delta(n-2)$ 对应的系统是否因果。",
+        "hint": "先看 $\\delta(n+1)$ 在哪个下标取 $1$。",
+        "work": [
+          "若截至时刻 $n$ 两个输入完全相同，输出在该时刻也必相同，系统就具有因果性。",
+          "卷积和 $y(n)=\\sum_k h(k)x(n-k)$ 中，只有 $k<0$ 才会用到未来的输入。因此充要条件是所有 $k<0$ 都有 $h(k)=0$。",
+          "题中 $h(-1)=1$。代入卷积得 $y(n)=x(n+1)+\\tfrac12 x(n-2)$，当前输出随下一拍输入变化。"
+        ],
+        "answer": "因果系统的当前输出只依赖当前与过去的输入。离散 LTI 系统因果当且仅当 $h(n)=0\\ (n<0)$。本题系统非因果。",
+        "rubric": "因果定义 1 分，充要条件 2 分，指出负下标非零或含未来输入 1 分，判断 1 分。",
+        "ref": "第 2 章 35–48 页"
+      },
+      {
+        "id": "dtft",
+        "score": 5,
+        "q": "已知 $(x(0),\\ldots,x(2))=(1,2,-1)$，其余为零。写出它的 Z 变换，说明怎样从中得到 DTFT 和 6 点 DFT，并求 $X_6(3)$。",
+        "hint": "把三个非零样本依次乘 $1,z^{-1},z^{-2}$ 后相加。",
+        "work": [
+          "按定义 $X(z)=1+2z^{-1}-z^{-2}$，其收敛域包含单位圆。",
+          "在单位圆上令 $z=e^{j\\omega}$，得 $X(e^{j\\omega})=1+2e^{-j\\omega}-e^{-j2\\omega}$。",
+          "时域末尾补三个零，取 $\\omega_k=2\\pi k/6$，$k=0,\\ldots,5$。这六个 DTFT 样值就是 $X_6(k)$。",
+          "当 $k=3$ 时 $\\omega_3=\\pi$，故 $X_6(3)=1+2(-1)-1=-2$。"
+        ],
+        "answer": "$X(z)=1+2z^{-1}-z^{-2}$。在单位圆上取值得到 DTFT，再等间隔取六点得到 DFT，$X_6(3)=-2$。",
+        "rubric": "Z 变换 1 分，单位圆取值 1 分，补零和取样频率各 1 分，数值 1 分。",
+        "ref": "第 2 章 22–28 页，第 4 章 38–40 页"
+      },
+      {
+        "id": "iir",
+        "score": 5,
+        "q": "因果系统甲为 $y(n)=2x(n)+2x(n-1)$，乙为 $y(n)=x(n)+\\tfrac34 y(n-1)$，均为初始静止。根据冲激响应判别 FIR 或 IIR，比较稳定性，并指出哪一个具有严格的广义线性相位。",
+        "hint": "将输入换成 $\\delta(n)$，依次算两系统的前几拍输出。",
+        "work": [
+          "甲有 $h_1(n)=2\\delta(n)+2\\delta(n-1)$，只持续两拍，属于 FIR。乙的冲激响应为 $1,\\tfrac34,\\tfrac9{16},\\ldots$，即 $h_2(n)=(\\tfrac34)^n u(n)$，属于 IIR。",
+          "甲的冲激响应绝对值之和为 $2+2=4$。乙为 $\\sum_{n=0}^\\infty(\\tfrac34)^n=4$。两者都有限，所以都满足有界输入有界输出稳定性。",
+          "甲有 $H_1(e^{j\\omega})=4e^{-j\\omega/2}\\cos(\\omega/2)$，相位斜率为 $-1/2$。乙有 $H_2(e^{j\\omega})=1/(1-\\tfrac34e^{-j\\omega})$，在 $0$ 和 $\\pi$ 处相位均为零，在 $\\pi/2$ 处为 $-\\arctan(3/4)$，相位不随频率线性变化。"
+        ],
+        "answer": "甲是稳定的对称 FIR，具有广义线性相位，群时延为半拍。乙是稳定的 IIR，相位非线性。",
+        "rubric": "两组冲激响应及分类各 1 分，两组稳定性依据各 1 分，相位比较 1 分。",
+        "ref": "第 2 章 46–61 页，第 6 章 19–41 页"
+      },
+      {
+        "id": "quant",
+        "score": 5,
+        "q": "一阶递归网络的输入从 $n=0$ 起为零，此后 $y(n)=Q(-0.75y(n-1))$。已知 $y(-1)=1$，$Q$ 为四舍五入到最近整数，无溢出。求前四拍输出，解释极限环产生的原因。",
+        "hint": "第一拍先算 $-0.75y(-1)$，再对乘积取整。",
+        "work": [
+          "$y(0)=Q(-0.75)=-1$，下一拍用已经量化的值反馈，$y(1)=Q(0.75)=1$。",
+          "状态回到初始值，故 $y(2)=-1$，$y(3)=1$。后续每两拍重复一次。",
+          "若不量化，$y(n)=(-0.75)^{n+1}$ 的幅度会逐拍衰减。这里每次取整都把幅度从 $0.75$ 拉回 $1$，反馈使这一误差持续出现。"
+        ],
+        "answer": "$(y(0),\\ldots,y(3))=(-1,1,-1,1)$。有限字长舍入与反馈共同形成周期为 $2$ 的零输入极限环。",
+        "rubric": "前两拍各 1 分，后两拍及周期 1 分，解释舍入和反馈各 1 分。",
+        "ref": "第 11 章 81–90 页"
+      }
+    ]
+  },
+  {
+    "title": "Z 变换与 DFT",
+    "parts": [
+      {
+        "id": "zroc",
+        "score": 5,
+        "q": "设 $u(n)$ 为单位阶跃，$u(0)=1$。求 $x(n)=(n+1)(\\tfrac13)^n u(n)$ 的双边 Z 变换及收敛域。",
+        "hint": "令 $r=\\tfrac13z^{-1}$，先写 $\\sum_{n=0}^\\infty r^{n+1}$ 的和。",
+        "work": [
+          "由于 $n<0$ 时序列为零，$X(z)=\\sum_{n=0}^\\infty(n+1)r^n$，其中 $r=\\tfrac13z^{-1}$。",
+          "当 $|r|<1$ 时，$\\sum_{n=0}^\\infty r^{n+1}=r/(1-r)$。两边对 $r$ 求导，得 $\\sum_{n=0}^\\infty(n+1)r^n=1/(1-r)^2$。",
+          "代回 $r$。条件 $|r|<1$ 等价于 $|z|>1/3$，边界上通项的模为 $n+1$，级数发散。"
+        ],
+        "answer": "$X(z)=\\dfrac{1}{(1-\\tfrac13z^{-1})^2}$，收敛域为 $|z|>1/3$。",
+        "rubric": "写出级数 1 分，几何级数求和 1 分，求导 1 分，变换式和收敛域各 1 分。",
+        "ref": "第 3 章 4–22 页"
+      },
+      {
+        "id": "inverse",
+        "score": 5,
+        "q": "已知 $X(z)=\\dfrac{8z^3-2z^2+9z+1}{8z^3-2z^2-z}$，收敛域为 $|z|>1/2$。求 $x(n)$。",
+        "hint": "分子、分母同阶，先做长除法分出常数项。",
+        "work": [
+          "记分母为 $D(z)=8z(z-\\tfrac12)(z+\\tfrac14)$。分子减去分母得 $10z+1$，所以 $X(z)=1+(10z+1)/D(z)$。",
+          "将余式展开为 $A/z+B/(z-\\tfrac12)+C/(z+\\tfrac14)$。分别乘对应的分母因子，再代入该极点，得 $A=1/(-1)=-1$，$B=6/3=2$，$C=(-1.5)/1.5=-1$。",
+          "收敛域在最外极点之外，取右边序列。因 $1/(z-a)=z^{-1}/(1-az^{-1})$，对应 $a^{n-1}u(n-1)$。",
+          "常数 $1$ 对应 $\\delta(n)$，$-1/z$ 对应 $-\\delta(n-1)$。另外两项从 $n=1$ 开始，合并可检查 $x(0)=1$、$x(1)=-1+2-1=0$。"
+        ],
+        "answer": "$x(n)=\\delta(n)-\\delta(n-1)+g(n)$，其中 $g(n)=[2(\\tfrac12)^{n-1}-(-\\tfrac14)^{n-1}]u(n-1)$。",
+        "rubric": "长除及因式分解 1 分，部分分式系数 2 分，按收敛域选方向 1 分，冲激项和时移正确 1 分。",
+        "ref": "第 3 章 32–40 页"
+      },
+      {
+        "id": "dft",
+        "score": 5,
+        "q": "设 $N$ 为正整数，$x(n)=(-\\tfrac12)^n$（$0\\le n<N$），其余为零。求 $N$ 点 DFT 的闭式，再求 $N=4$ 时的 $X_4(2)$。",
+        "hint": "把 $(-\\tfrac12)^n$ 与 DFT 的复指数合并成同一个公比的 $n$ 次方。",
+        "work": [
+          "令 $q=-\\tfrac12 e^{-j2\\pi k/N}$，则 $X_N(k)=\\sum_{n=0}^{N-1}q^n$。因 $|q|=1/2$，可直接用 $(1-q^N)/(1-q)$。",
+          "整数 $k$ 满足 $e^{-j2\\pi k}=1$，故 $q^N=(-\\tfrac12)^N$。分母为 $1+\\tfrac12e^{-j2\\pi k/N}$。",
+          "当 $N=4,k=2$ 时，$q=1/2$，所以 $X_4(2)=1+\\tfrac12+\\tfrac14+\\tfrac18=\\tfrac{15}{8}$。"
+        ],
+        "answer": "$X_N(k)=\\dfrac{1-(-1/2)^N}{1+\\tfrac12 e^{-j2\\pi k/N}}$，$k=0,\\ldots,N-1$。$X_4(2)=15/8$。",
+        "rubric": "代入 DFT 定义 1 分，找公比 1 分，等比求和 1 分，化简闭式并注明下标范围 1 分，特例 1 分。",
+        "ref": "第 4 章 38–45 页"
+      }
+    ]
+  },
+  {
+    "title": "DFT 对称性证明",
+    "parts": [
+      {
+        "id": "symmetry",
+        "score": 10,
+        "q": "设 $x(n)$ 是长度为 $N$ 的实序列，满足 $x((-n)\\bmod N)=x(n)$。从 DFT 定义证明 $X(k)$ 是实数，且 $X((-k)\\bmod N)=X(k)$。说明配对时哪些下标需要单独考虑。",
+        "hint": "将 DFT 的复指数写成余弦项与正弦项，观察 $n$ 与 $N-n$ 的贡献。",
+        "work": [
+          "令 $\\theta_n=2\\pi kn/N$。由定义，$X(k)=\\sum_{n=0}^{N-1}x(n)(\\cos\\theta_n-j\\sin\\theta_n)$。",
+          "当 $1\\le n<N/2$ 时，与它配对的是 $N-n$。因 $\\theta_{N-n}=2\\pi k-\\theta_n$，两项余弦相同、正弦互为相反数。",
+          "又因 $x(N-n)=x(n)$ 且均为实数，每对的和为 $2x(n)\\cos\\theta_n$，虚部为零。",
+          "下标 $0$ 自成一项，贡献 $x(0)$。若 $N$ 为偶数，还有 $N/2$ 自成一项，贡献 $x(N/2)(-1)^k$。二者均为实数，所以 $X(k)$ 为实数。",
+          "把 $k$ 改为 $-k$，余弦项和单独两项的值均不变，故 $X(-k)=X(k)$。DFT 对 $k$ 以 $N$ 为周期，可以将负下标按 $N$ 取模。"
+        ],
+        "answer": "$X(k)\\in\\mathbb R$ 且 $X((-k)\\bmod N)=X(k)$。下标 $0$ 以及偶数长度时的 $N/2$ 单独计算。",
+        "rubric": "DFT 定义及展开 2 分，配对及三角关系 2 分，证明每对虚部相消 2 分，单独下标各 1 分，证明频域循环偶对称 2 分。",
+        "ref": "第 4 章 45–56 页"
+      }
+    ]
+  },
+  {
+    "title": "基 2 按时间抽取 FFT",
+    "parts": [
+      {
+        "id": "fft",
+        "score": 5,
+        "q": "画 4 点基 2 按时间抽取 FFT 流图，输入按位倒序，输出按自然序。标明输入下标、两级蝶形的加减关系及旋转因子，采用 $W_N=e^{-j2\\pi/N}$。",
+        "hint": "将 $0,1,2,3$ 写成两位二进制，再各自颠倒位序。",
+        "work": [
+          "位倒序为 $00,10,01,11$，输入从上到下排成 $x(0),x(2),x(1),x(3)$。",
+          "第一级每两行做一次和、差。偶支路为 $E_0=x(0)+x(2)$、$E_1=x(0)-x(2)$，奇支路为 $O_0=x(1)+x(3)$、$O_1=x(1)-x(3)$。",
+          "第二级让 $E_k$ 与 $W_4^k O_k$ 相加、相减。$W_4^0=1$，$W_4^1=-j$，所以只需给 $O_1$ 支路乘 $-j$。"
+        ],
+        "answer": "按自然序输出 $X(0)=E_0+O_0$，$X(1)=E_1-jO_1$，$X(2)=E_0-O_0$，$X(3)=E_1+jO_1$。",
+        "rubric": "输入位倒序 1 分，第一级偶、奇两支路各 1 分，第二级旋转因子 1 分，加减连接与输出顺序 1 分。",
+        "ref": "第 5 章 18–38 页"
+      },
+      {
+        "id": "fft",
+        "score": 5,
+        "q": "用 4 点基 2 按时间抽取 FFT 计算 $(x_1(0),\\ldots,x_1(3))=(3,2,1,0)$ 的 DFT。写出第一级蝶形结果，按自然序列出频谱。",
+        "hint": "先将偶下标的两个样本 $3,1$ 送进同一只蝶形。",
+        "work": [
+          "按位倒序输入 $(3,1,2,0)$。偶支路给出 $(E_0,E_1)=(3+1,3-1)=(4,2)$，奇支路给出 $(O_0,O_1)=(2+0,2-0)=(2,2)$。",
+          "第一对无需旋转，$X_1(0)=4+2=6$，$X_1(2)=4-2=2$。",
+          "第二对先算 $W_4O_1=-2j$，再合并得 $X_1(1)=2-2j$，$X_1(3)=2+2j$。实输入对应的这两个频点互为共轭。"
+        ],
+        "answer": "第一级为 $(4,2,2,2)$，最终 $(X_1(0),\\ldots,X_1(3))=(6,2-2j,2,2+2j)$。",
+        "rubric": "第一级两支路各 1 分，直流与第 2 号频点 1 分，旋转及另两个频点 1 分，输出顺序 1 分。",
+        "ref": "第 5 章 18–38 页"
+      },
+      {
+        "id": "fft",
+        "score": 5,
+        "q": "用按时间抽取的思路求 $(x_2(0),\\ldots,x_2(7))=(0,2,0,2,0,2,0,2)$ 的 8 点 DFT。写出两组 4 点子变换，并说明 $X_2(4)$ 的符号。",
+        "hint": "把偶下标和奇下标的样本各取出来，分成两条长度为 $4$ 的序列。",
+        "work": [
+          "偶支路为 $(0,0,0,0)$，故 $E=(0,0,0,0)$。奇支路为常数序列 $(2,2,2,2)$，直流为 $8$，其余频点相消，故 $O=(8,0,0,0)$。",
+          "当 $0\\le k<4$，$X_2(k)=E_k+W_8^k O_k$，$X_2(k+4)=E_k-W_8^k O_k$。只有 $k=0$ 时奇支路非零。",
+          "得 $X_2(0)=0+8=8$，$X_2(4)=0-8=-8$。也可用 $e^{-j\\pi n}=(-1)^n$ 核对，第 4 号频点处四个非零样本都乘以 $-1$。"
+        ],
+        "answer": "$(X_2(0),\\ldots,X_2(7))=(8,0,0,0,-8,0,0,0)$。",
+        "rubric": "两组子变换各 1 分，合并公式 1 分，第 4 号频点负号的依据 1 分，完整频谱 1 分。",
+        "ref": "第 5 章 18–38 页"
+      }
+    ]
+  },
+  {
+    "title": "双线性变换设计数字低通",
+    "parts": [
+      {
+        "id": "mapping",
+        "score": 4,
+        "q": "用双线性变换设计数字低通。采样周期 $T=2\\,\\mathrm{s}$，直流增益为 $1$，通带与阻带均单调、无波纹。半功率点为 $\\omega_p=\\pi/3$，从 $\\omega_s=2\\pi/3$ 起衰减至少 $18\\,\\mathrm{dB}$。 在巴特沃思和切比雪夫Ⅰ型之间选择原型，说明理由，并求预畸变后的两个模拟边缘频率。",
+        "hint": "先看题目是否允许通带有波纹。",
+        "work": [
+          "切比雪夫Ⅰ型的典型特征是通带等波纹。要求通阻带都单调，选择巴特沃思低通。",
+          "由双线性变换的频率关系 $\\Omega=(2/T)\\tan(\\omega/2)$，取 $T=2\\,\\mathrm{s}$ 后，系数 $2/T$ 的数值为 $1$。",
+          "通带边缘为 $\\Omega_p=\\tan(\\pi/6)=1/\\sqrt3$，阻带边缘为 $\\Omega_s=\\tan(\\pi/3)=\\sqrt3$，二者之比 $\\Omega_s/\\Omega_p=3$。"
+        ],
+        "answer": "选巴特沃思低通。$\\Omega_p=1/\\sqrt3\\,\\mathrm{rad/s}$，$\\Omega_s=\\sqrt3\\,\\mathrm{rad/s}$。",
+        "rubric": "原型选择及理由 1 分，预畸变公式 1 分，两个模拟边缘频率各 1 分。",
+        "ref": "第 8 章 42–44 页"
+      },
+      {
+        "id": "butter",
+        "score": 5,
+        "q": "用双线性变换设计数字低通。采样周期 $T=2\\,\\mathrm{s}$，直流增益为 $1$，通带与阻带均单调、无波纹。半功率点为 $\\omega_p=\\pi/3$，从 $\\omega_s=2\\pi/3$ 起衰减至少 $18\\,\\mathrm{dB}$。 求满足指标的最小阶数，写出稳定的模拟低通系统函数，并核算阻带边缘衰减。",
+        "hint": "巴特沃思低通在半功率点满足 $|H_a(j\\Omega_p)|^2=1/2$，先由此确定截止频率。",
+        "work": [
+          "平方幅度为 $|H_a(j\\Omega)|^2=1/[1+(\\Omega/\\Omega_c)^{2N}]$。半功率点给出 $\\Omega_c=\\Omega_p=1/\\sqrt3$，预畸变后 $\\Omega_s/\\Omega_c=3$。",
+          "照课件写正的衰减量 $\\delta_1=10\\lg 2$、$\\delta_2=18$。$\\lambda_{sp}=\\Omega_s/\\Omega_p=3$，$k_{sp}=\\sqrt{(10^{0.1\\delta_1}-1)/(10^{0.1\\delta_2}-1)}=1/\\sqrt{10^{1.8}-1}$。",
+          "$N\\ge-\\lg k_{sp}/\\lg\\lambda_{sp}\\approx1.879$，向上取整得 $N=2$。这是把 $10\\lg(1+3^{2N})\\ge18$ 中的 $N$ 解出来。",
+          "单位截止原型为 $H_0(p)=1/(p^2+\\sqrt2p+1)$。去归一化时令 $p=s/\\Omega_c=\\sqrt3s$。",
+          "稳定的二阶巴特沃思低通为 $H_a(s)=\\dfrac{\\Omega_c^2}{s^2+\\sqrt2\\Omega_c s+\\Omega_c^2}$。代入 $\\Omega_c=1/\\sqrt3$，分子、分母同乘 $3$。",
+          "校验阻带边缘的衰减为 $10\\log_{10}(1+3^4)=10\\log_{10}82\\approx19.14\\,\\mathrm{dB}$，达到要求。"
+        ],
+        "answer": "最小阶数 $N=2$，$H_a(s)=\\dfrac{1}{3s^2+\\sqrt6s+1}$，阻带边缘衰减约 $19.14\\,\\mathrm{dB}$。",
+        "rubric": "截止频率和边缘比 1 分，阻带不等式 1 分，最小阶数 1 分，模拟系统函数 1 分，衰减核算 1 分。",
+        "ref": "第 8 章 57–60 页"
+      },
+      {
+        "id": "iir",
+        "score": 6,
+        "q": "用双线性变换设计数字低通。采样周期 $T=2\\,\\mathrm{s}$，直流增益为 $1$，通带与阻带均单调、无波纹。半功率点为 $\\omega_p=\\pi/3$，从 $\\omega_s=2\\pi/3$ 起衰减至少 $18\\,\\mathrm{dB}$。 用最小阶巴特沃思原型求数字系统函数 $H(z)$。画规范型（直接Ⅱ型）结构，标出前馈、反馈系数和延迟单元。",
+        "hint": "先记 $q=z^{-1}$，将双线性变换写成 $q$ 的有理式。",
+        "work": [
+          "预畸变后 $\\Omega_c=1/\\sqrt3$，$\\Omega_s/\\Omega_c=3$。最小阶数为 $2$，模拟系统为 $H_a(s)=1/(3s^2+\\sqrt6s+1)$。取 $q=z^{-1}$，代入 $s=(1-q)/(1+q)$。",
+          "分子、分母同乘 $(1+q)^2$，分子成为 $(1+q)^2$。分母为 $3(1-q)^2+\\sqrt6(1-q^2)+(1+q)^2$，合并得 $(4+\\sqrt6)-4q+(4-\\sqrt6)q^2$。",
+          "分子、分母同除以 $4+\\sqrt6$。令 $b=1/(4+\\sqrt6)\\approx0.155051$，$c=(4-\\sqrt6)/(4+\\sqrt6)\\approx0.240408$。",
+          "用两级串联延迟依次产生 $w(n-1)$、$w(n-2)$。将分母中的延迟项移到等号右边，得 $w(n)=x(n)+4b\\,w(n-1)-c\\,w(n-2)$。",
+          "三个抽头共用这条延迟线，输出为 $y(n)=b(w(n)+2w(n-1)+w(n-2))$。令 $q=1$，分子和分母同为 $4$（归一化前），直流增益为 $1$。"
+        ],
+        "answer": "$H(z)=\\dfrac{(1+q)^2}{4+\\sqrt6-4q+(4-\\sqrt6)q^2}$，$q=z^{-1}$。共用两个延迟单元。前馈依次为 $0.155051,0.310102,0.155051$，反馈依次为 $+0.620204,-0.240408$。",
+        "rubric": "双线性代换 1 分，分子与分母展开各 1 分，归一化系数 1 分，共用两级延迟 1 分，前馈和反馈连接及符号 1 分。",
+        "ref": "第 8 章 42–44、57–60 页"
+      }
+    ]
+  },
+  {
+    "title": "对称 FIR 的幅相响应与结构",
+    "parts": [
+      {
+        "id": "linear",
+        "score": 8,
+        "q": "实 FIR 的单位脉冲响应为 $(h(0),\\ldots,h(7))=(2,3,5,7,7,5,3,2)$，其余为零。 用余弦和表示幅频响应，给出相频响应及群时延，并判断线性相位类型。",
+        "hint": "先求首末两个非零抽头的下标平均值，再将这两个抽头配成一对。",
+        "work": [
+          "长度为 $8$，系数满足 $h(n)=h(7-n)$，所以属于Ⅱ型，对称中心为 $(0+7)/2=3.5$。",
+          "由 $H(e^{j\\omega})=\\sum_{n=0}^7 h(n)e^{-j\\omega n}$，首尾两项合并为 $2(1+e^{-j7\\omega})=4e^{-j3.5\\omega}\\cos(3.5\\omega)$。",
+          "其余三对距中心 $2.5,1.5,0.5$ 拍。令 $A(\\omega)=4\\cos(3.5\\omega)+6\\cos(2.5\\omega)+10\\cos(1.5\\omega)+14\\cos(0.5\\omega)$，则 $H(e^{j\\omega})=e^{-j3.5\\omega}A(\\omega)$。",
+          "指数因子模为 $1$，所以幅度取 $|A(\\omega)|$。实函数 $A$ 为负时相位多出 $\\pi$，为零时相位无定义。",
+          "在相位可微的频段，$\\tau_g=-\\mathrm d\\phi/\\mathrm d\\omega=3.5$。代入端点验证，$A(0)=34$ 等于抽头之和，$A(\\pi)=0$ 符合Ⅱ型特征。"
+        ],
+        "answer": "Ⅱ型 FIR，幅频响应为 $|A(\\omega)|$。$A>0$ 时 $\\phi=-3.5\\omega$，$A<0$ 时 $\\phi=-3.5\\omega+\\pi$（模 $2\\pi$），$A=0$ 处相位无定义。群时延为 $3.5$ 拍（零点除外）。",
+        "rubric": "类型与对称中心 1 分，提取公共相位 1 分，余弦和系数与角度各 1 分，幅度绝对值 1 分，正负分段和零点处理各 1 分，群时延 1 分。",
+        "ref": "第 6 章 19–41 页"
+      },
+      {
+        "id": "linear",
+        "score": 7,
+        "q": "实 FIR 的单位脉冲响应为 $(h(0),\\ldots,h(7))=(2,3,5,7,7,5,3,2)$，其余为零。 分别画直接型和线性相位折叠型结构。按每个加权支路用一个乘法器计算，比较两种结构的乘法器和单位延迟单元数量。",
+        "hint": "先画出从 $x(n)$ 到 $x(n-7)$ 的抽头延迟线。",
+        "work": [
+          "记 $d_k=x(n-k)$。直接型从输入端开始，用 $7$ 个 $z^{-1}$ 串接得到 $d_0$ 到 $d_7$ 共八个抽头。",
+          "各抽头依次乘 $2,3,5,7,7,5,3,2$，再送入求和器，得到 $y(n)=\\sum_{k=0}^7 h(k)d_k$。",
+          "折叠时保留原延迟线。前置加法器分别计算 $d_0+d_7$、$d_1+d_6$、$d_2+d_5$、$d_3+d_4$。",
+          "四个和分别乘 $2,3,5,7$ 后相加，得到 $y(n)=2(d_0+d_7)+3(d_1+d_6)+5(d_2+d_5)+7(d_3+d_4)$。最远的抽头仍是 $d_7$。"
+        ],
+        "answer": "直接型用 $8$ 个乘法器，折叠型用 $4$ 个。两者都用 $7$ 个单位延迟单元。",
+        "rubric": "直接型延迟线 1 分，八个权重及求和 1 分，折叠配对 2 分，先加后乘并求和 1 分，乘法器与延迟单元数量各 1 分。",
+        "ref": "第 6 章 19–41 页"
+      }
+    ]
+  },
+  {
+    "title": "白噪声通过一阶网络",
+    "parts": [
+      {
+        "id": "noise",
+        "score": 5,
+        "q": "零均值实白噪声 $x(n)$ 的方差为 $4$。网络满足 $y(n)=x(n)-\\tfrac12x(n-1)$。求输出功率谱密度 $P_{yy}(e^{j\\omega})$，比较 $\\omega=0$ 和 $\\omega=\\pi$ 处的谱值。",
+        "hint": "按第十章第 27 页，输出谱等于输入谱乘频率响应的模平方。",
+        "work": [
+          "零均值白噪声的自相关为 $\\varphi_{xx}(m)=4\\delta(m)$。对它作 DTFT，只有 $m=0$ 一项留下来，故 $P_{xx}(e^{j\\omega})=4$。",
+          "当前输入的系数为 $1$，晚一拍的输入系数为 $-1/2$。所以 $H(e^{j\\omega})=1-\\tfrac12 e^{-j\\omega}$。",
+          "用 $P_{yy}=|H|^2P_{xx}$。将 $H$ 与它的共轭相乘，得 $P_{yy}=4(1-\\tfrac12 e^{-j\\omega})(1-\\tfrac12 e^{j\\omega})$。",
+          "常数部分是 $4(1+1/4)=5$，另两项是 $-2e^{-j\\omega}-2e^{j\\omega}$。用 $e^{j\\omega}+e^{-j\\omega}=2\\cos\\omega$，得到 $5-4\\cos\\omega$。",
+          "$\\cos 0=1$，$\\cos\\pi=-1$，所以零频与 $\\pi$ 处的谱值依次为 $1$ 和 $9$。"
+        ],
+        "answer": "$P_{yy}(e^{j\\omega})=5-4\\cos\\omega$。$\\omega=\\pi$ 处的谱值是零频处的 $9$ 倍。",
+        "rubric": "频响 1 分，输入白噪声谱 1 分，输出谱关系 1 分，模平方及谱表达式 1 分，两端点比较 1 分。",
+        "ref": "第 10 章 21–27、33–35 页"
+      },
+      {
+        "id": "noise",
+        "score": 5,
+        "q": "零均值实白噪声 $x(n)$ 的方差为 $4$。网络满足 $y(n)=x(n)-\\tfrac12x(n-1)$。按 $\\varphi_{yy}(m)=E[y(n)y(n+m)]$ 求所有整数 $m$ 的自相关及输出平均功率。",
+        "hint": "课件第 22 页。把功率谱拆成常数项和两个指数项，逐项做逆 DTFT。",
+        "work": [
+          "从第（1）问的输出功率谱出发。按课件，$\\varphi_{yy}(m)=\\dfrac1{2\\pi}\\int_{-\\pi}^{\\pi}P_{yy}(e^{j\\omega})e^{j\\omega m}\\,d\\omega$。这里 $m$ 是相隔几拍。",
+          "把余弦拆开。$5-4\\cos\\omega=5-2e^{-j\\omega}-2e^{j\\omega}$。每个指数项各占余弦系数的一半。",
+          "整数 $r=0$ 时，$e^{j\\omega r}$ 恒为 1，整周期平均为 1。若 $r\\ne0$，平均值为 $\\sin(\\pi r)/(\\pi r)=0$。据此只要找指数里的系数何时等于零。",
+          "常数 $5$ 乘 $e^{j\\omega m}$ 后，只有 $m=0$ 时积分的平均值为 $5$，得到 $5\\delta(m)$。",
+          "负指数项变为 $-2e^{j\\omega(m-1)}$。令 $m-1=0$，得到 $-2\\delta(m-1)$。正指数项同理得到 $-2\\delta(m+1)$。",
+          "三项相加即得完整的自相关。令 $m=0$，平均功率为 $\\varphi_{yy}(0)=5$。第（1）问的零频谱值 $1$ 只代表一个频率处的高度。"
+        ],
+        "answer": "$\\varphi_{yy}(m)=5\\delta(m)-2\\delta(m-1)-2\\delta(m+1)$。隔 $0$ 拍为 $5$，隔 $\\pm1$ 拍为 $-2$，其余为 $0$。输出平均功率为 $5$。",
+        "rubric": "参考自评。逆变换公式 1 分，常数项 1 分，两个延迟项各 1 分，平均功率 1 分。",
+        "ref": "第 10 章 21–27、33–35 页"
+      }
+    ]
+  }
+];
 
 </script>
 <script>
@@ -2254,7 +2575,7 @@ const experiments={
     controls:{n:slider("循环长度 N",3,7,1,4)},
     draw(g,s){
       const a=[1,2,3,2,1],b=list(s.n,i=>a.reduce((sum,v,j)=>sum+(j%s.n===i?v:0),0));
-      stemPair(g,a,b,"线性卷积 yₗᵢₙ[n]  ·  横轴 n","循环卷积 yɴ[n]  ·  横轴 n",(i,k)=>k?i<5-s.n:i>=s.n);
+      stemPair(g,a,b,"线性卷积 yₗᵢₙ(n)  ·  横轴 n","循环卷积 yɴ(n)  ·  横轴 n",(i,k)=>k?i<5-s.n:i>=s.n);
       return '线性卷积长 3 + 3 − 1 = <b>5</b>。当前结果是 <b>['+b.join(", ")+']</b>。'+(s.n<5?'尾项折回到开头。':'没有尾部折回。');
     }
   },
@@ -2367,10 +2688,10 @@ const experiments={
     controls:{a:slider("延迟项系数 a",-1,1,.05,.5),v:slider("白噪声方差",.25,2,.25,1)},
     draw(g,s){
       const v=s.v,a=s.a,r=v*(1+a*a),f=w=>r+2*v*a*cos(w*pi);
-      const p=plot(g,rectA,[0,2],[0,4.1*v],"输出功率谱 Sᵧ(ω)  ·  横轴 ω",freqTicks,[0,2*v,4*v]);p.curve(f);
-      const q=plot(g,rectB,[-2,2],[-v*1.1,2.2*v],"自相关 Rᵧ[m]  ·  横轴 m 是错开的拍数",bins(5,-2));
+      const p=plot(g,rectA,[0,2],[0,4.1*v],"输出功率谱 Pᵧᵧ(ω)  ·  横轴 ω",freqTicks,[0,2*v,4*v]);p.curve(f);
+      const q=plot(g,rectB,[-2,2],[-v*1.1,2.2*v],"自相关 φᵧᵧ(m)  ·  横轴 m 是错开的拍数",bins(5,-2));
       [0,a*v,r,a*v,0].forEach((u,i)=>q.stem(i-2,u,i===2?blue:orange,5));
-      return '输出功率 Rᵧ[0] = <b>'+num(r,3)+'</b>。相隔一格的相关值为 <b>'+num(a*v,3)+'</b>，隔两格就没有共同输入。';
+      return '输出功率 φᵧᵧ(0) = <b>'+num(r,3)+'</b>。相隔一格的相关值为 <b>'+num(a*v,3)+'</b>，隔两格就没有共同输入。';
     }
   },
   quant:{
@@ -2712,7 +3033,7 @@ function examPage(segment){
       return '<section class="paper-part"><p><b>（'+(j+1)+'）</b>'+rich(part.q)+' <small>〔'+part.score+' 分〕</small></p>'+
         '<textarea rows="2" data-draft="'+key+'" placeholder="答案或草稿" aria-label="第 '+(j+1)+' 小问作答">'+esc(test.notes[key])+'</textarea>'+
         '<details><summary>提示</summary><p>'+rich(part.hint)+'</p></details>'+
-        '<details class="solution"><summary>分步解答与自评</summary><div class="analysis">'+part.work.map((v,k)=>'<div class="solution-line"><span>'+fmt(k+1)+'</span><p>'+rich(v)+'</p></div>').join("")+
+        '<details class="solution"><summary>分步解答与自评</summary><div class="analysis"><b class="boostref">'+esc(part.ref)+quickSolution(part.id,index)+'</b>'+part.work.map((v,k)=>'<div class="solution-line"><span>'+fmt(k+1)+'</span><p>'+rich(v)+'</p></div>').join("")+
         '<div class="table-scroll">'+examFigure(index,j)+'</div><p class="verdict">'+rich(part.answer)+'</p><p>'+rich(part.rubric)+'</p>'+
         '<div class="scorehead"><label>自评分数　<select data-mark="'+key+'"><option value="">待评</option>'+list(part.score+1,m=>'<option value="'+m+'" '+(test.marks[key]===m?"selected":"")+'>'+m+' 分</option>').join("")+'</select></label><a class="go" href="'+lessonLink(part.id,1)+'">回看推导'+icon("diag")+'</a></div></div></details></section>';
     }).join("")+
@@ -2748,7 +3069,7 @@ const daily=[
     ["linear","实对称 FIR 共有 8 个抽头。在幅度非零处，群延迟为多少个样本？","个样本",3.5,"首尾下标为 0 和 7，对称中心在 3.5。"],
     ["butter","半功率点为 0.5π，0.75π 至少衰减 15 dB。双线性变换设计巴特沃思低通，最少几阶？","阶",2,"预畸变后的频率比为 2.414。阶数下限约 1.94，向上取整得到 2。"],
     ["mapping","模拟带通的两个边界为 2 和 8 rad/s。中心角频率是多少？","rad/s",4,"取几何平均，2 × 8 的平方根等于 4。"],
-    ["noise","零均值白噪声方差为 4。令 y[n] = x[n] + 0.5x[n−1]，输出功率是多少？","",5,"不同时刻不相关，方差按系数平方相加。4 × (1 + 0.5²) = 5。"],
+    ["noise","零均值白噪声方差为 4。令 y(n) = x(n) + 0.5x(n−1)，输出功率是多少？","",5,"功率谱为 5 + 4 cos ω。余弦的整周期平均为 0，常数项 5 就是零时延自相关。"],
     ["quant","只留 3 位二进制小数，1/8 每次乘 0.5。中点向远离零的方向舍入，最终停在几？","",.125,"1/16 处在 0 与 1/8 正中间，每次舍入都回到 1/8。"]
   ]
 ];
@@ -2968,8 +3289,8 @@ window.past.push(...[
     "id": "1-19",
     "q": "分别判断两句话。① 因果线性时不变系统的单位冲激响应未必是正半轴序列。② 线性常系数差分方程无论初始状态如何，总是代表线性时不变系统。",
     "steps": [
-      "① 原卷的正半轴指 $n\\ge 0$。因果系统受到位于 $n=0$ 的冲激前不能先响应，因此 $n<0$ 时必须有 $h[n]=0$。注意原句含“未必”。",
-      "② 举例取 $y[n]=0.5y[n-1]+x[n]$，固定 $y[-1]=1$。即使 $x[n]$ 全零，仍有 $y[0]=0.5$，违反线性。"
+      "① 原卷的正半轴指 $n\\ge 0$。因果系统受到位于 $n=0$ 的冲激前不能先响应，因此 $n<0$ 时必须有 $h(n)=0$。注意原句含“未必”。",
+      "② 举例取 $y(n)=0.5y(n-1)+x(n)$，固定 $y(-1)=1$。即使 $x(n)$ 全零，仍有 $y(0)=0.5$，违反线性。"
     ],
     "a": "① 错。② 错。讨论差分方程对应的线性时不变系统时通常取初始静止。"
   },
@@ -3139,8 +3460,9 @@ window.past.push(...[
   },
   {
     "id": "2-05",
-    "q": "求复指数序列 $x[n]=e^{j0.5n}$（$-\\infty<n<\\infty$）的离散时间傅里叶变换。",
+    "q": "求复指数序列 $x(n)=e^{j0.5n}$（$-\\infty<n<\\infty$）的离散时间傅里叶变换。",
     "steps": [
+      "指数是 $j0.5n$，所以 $\\omega_0=0.5$ rad/样本。没有 $\\pi$，也没有矩形窗。主周期内只有 $\\omega=0.5$ 处的一根谱线。",
       "这个无限序列在每个样本都前进 $0.5$ 弧度，始终只含一个频率。它不衰减，频谱要用冲激表示。",
       "设主周期内在 $\\omega=0.5$ 有一根权重 $A$ 的冲激。代入逆 DTFT，得到 $\\frac{A}{2\\pi}e^{j0.5n}$。要还原原序列，必须取 $A=2\\pi$。",
       "DTFT 每隔 $2\\pi$ 重复，所以在 $0.5+2\\pi k$ 处都要放一根相同的冲激。"
@@ -3160,9 +3482,9 @@ window.past.push(...[
     "id": "2-07",
     "q": "分别判断两句话。① 任何信号通过线性时不变离散时间系统，不可能产生比输入信号本身更多的频率分量。② 线性时不变离散时间系统存在系统函数，则频率响应必然存在且连续。",
     "steps": [
-      "① 设 $h[n]$ 是单位冲激输入时的输出，$H(e^{j\\omega})$ 是它的 DTFT。零状态且频谱存在时，$Y(e^{j\\omega})=H(e^{j\\omega})X(e^{j\\omega})$。输入在某频率为零，乘完仍为零。",
-      "② 系统函数 $H(z)$ 是 $h[n]$ 的 Z 变换。要在单位圆上得到通常的频率响应，须能在 $z=e^{j\\omega}$ 处求和。",
-      "例如 $h[n]=2^nu[n]$ 有 $H(z)=1/(1-2z^{-1})$，但只在 $|z|>2$ 收敛，单位圆上级数发散。"
+      "① 设 $h(n)$ 是单位冲激输入时的输出，$H(e^{j\\omega})$ 是它的 DTFT。零状态且频谱存在时，$Y(e^{j\\omega})=H(e^{j\\omega})X(e^{j\\omega})$。输入在某频率为零，乘完仍为零。",
+      "② 系统函数 $H(z)$ 是 $h(n)$ 的 Z 变换。要在单位圆上得到通常的频率响应，须能在 $z=e^{j\\omega}$ 处求和。",
+      "例如 $h(n)=2^nu(n)$ 有 $H(z)=1/(1-2z^{-1})$，但只在 $|z|>2$ 收敛，单位圆上级数发散。"
     ],
     "a": "① 对，按零状态频域分析的通常条件。② 错，系统函数存在不保证单位圆位于收敛域内。"
   },
@@ -3406,14 +3728,15 @@ window.pastPlot123=id=>{
 <script>
 window.past.push(...[
  {
-  "id": "4-01",
-  "q": "实连续信号 $x_c(t)$ 在 $|\\Omega|\\ge 2\\pi\\cdot5000$ 时频谱为零。每秒采样 $10000$ 次，所得 $x[n]=x_c(nT)$ 长度为 $1000$。记其 $1000$ 点 DFT 为 $X[k]$。若 $X[400]=1+j$，填出满足 $X[\\square]=1-j$ 的共轭频点，并求 $k=400$ 对应的模拟角频率 $\\Omega_k$ 及 $X_c(j\\Omega_k)$。",
-  "steps": [
-   "实信号的正负频率互为共轭。下标 $-400$ 绕回一圈是 $1000-400=600$，所以 $X[600]=1-j$。",
-   "一格代表 $f_s/N=10\\,\\mathrm{Hz}$。第 $400$ 格对应 $4000\\,\\mathrm{Hz}$，乘 $2\\pi$ 才是角频率。",
-   "按原题把这段样本当作全部有效样本。无混叠时采样谱放大了 $1/T$ 倍，换回连续谱要乘 $T=10^{-4}\\,\\mathrm{s}$。一般只截取一段记录时，无法由它精确还原整段连续信号的频谱。"
-  ],
-  "a": "$k'=600$，$\\Omega_{400}=8000\\pi\\,\\mathrm{rad/s}$，$X_c(j\\Omega_{400})=10^{-4}(1+j)$。"
+   "id": "4-01",
+   "q": "实连续信号 $x_c(t)$ 在 $|\\Omega|\\ge 2\\pi\\cdot5000$ 时频谱为零。每秒采样 $10000$ 次，所得 $x(n)=x_c(nT)$ 长度为 $1000$。记其 $1000$ 点 DFT 为 $X(k)$。若 $X(400)=1+j$，填出满足 $X(\\square)=1-j$ 的共轭频点，并求 $k=400$ 对应的模拟角频率 $\\Omega_k$ 及 $X_c(j\\Omega_k)$。",
+   "steps": [
+     "实信号的正负频率互为共轭。下标 $-400$ 绕回一圈是 $1000-400=600$，所以 $X(600)=1-j$。",
+     "用 $\\omega_k=2\\pi k/N$ 得 $\\omega_{400}=0.8\\pi$ rad/样本。乘每秒的采样次数 $10000$ 得 $\\Omega_{400}=8000\\pi$ rad/s。",
+     "一格代表 $f_s/N=10\\,\\mathrm{Hz}$。第 $400$ 格对应 $4000\\,\\mathrm{Hz}$，乘 $2\\pi$ 才是角频率。",
+     "按原题把这段样本当作全部有效样本。无混叠时采样谱放大了 $1/T$ 倍，换回连续谱要乘 $T=10^{-4}\\,\\mathrm{s}$。一般只截取一段记录时，无法由它精确还原整段连续信号的频谱。"
+   ],
+   "a": "$k'=600$，$\\Omega_{400}=8000\\pi\\,\\mathrm{rad/s}$，$X_c(j\\Omega_{400})=10^{-4}(1+j)$。"
  },
  {
   "id": "4-02",
@@ -3506,14 +3829,16 @@ window.past.push(...[
   "a": "① 在一个 $2\\pi$ 周期内作 $N$ 点等间隔采样。② 主值区间截取、周期延拓。"
  },
  {
-  "id": "4-12",
-  "q": "已知 $x[n]=4\\delta[n]+3\\delta[n-1]+2\\delta[n-2]+\\delta[n-3]$，其 $6$ 点 DFT 为 $X[k]$。\n① 长度为 $6$ 的 $y[n]$ 满足 $Y[k]=W_6^{4k}X[k]$，求 $y[n]$。\n② 求 $x[n]$ 与自身的线性卷积。\n③ 求二者的 $4$ 点循环卷积。",
-  "steps": [
-   "写成六个样本是 $(4,3,2,1,0,0)$。因 $W_6=e^{-j2\\pi/6}$，乘 $W_6^{4k}$ 表示右移 $4$ 位。依次读原下标 $2,3,4,5,0,1$。",
-   "线性卷积为 $s[n]=4x[n]+3x[n-1]+2x[n-2]+x[n-3]$。例如 $s[2]=4\\cdot2+3\\cdot3+2\\cdot4=25$，共 $4+4-1=7$ 项。",
-   "四点循环卷积把下标相差 $4$ 的项相加。前三格为 $16+10,24+4,25+1$，第四格保留 $20$。"
-  ],
-  "a": "① $(2,1,0,0,4,3)$。② $(16,24,25,20,10,4,1)$。③ $(26,28,26,20)$。"
+   "id": "4-12",
+   "q": "已知 $x(n)=4\\delta(n)+3\\delta(n-1)+2\\delta(n-2)+\\delta(n-3)$，其 $6$ 点 DFT 为 $X(k)$。\n① 长度为 $6$ 的 $y(n)$ 满足 $Y(k)=W_6^{4k}X(k)$，求 $y(n)$。\n② 求 $x(n)$ 与自身的线性卷积。\n③ 求二者的 $4$ 点循环卷积。",
+   "steps": [
+     "写成六个样本是 $(4,3,2,1,0,0)$。因 $W_6=e^{-j2\\pi/6}$，乘 $W_6^{4k}$ 表示右移 $4$ 位。依次读原下标 $2,3,4,5,0,1$。",
+     "线性卷积为 $s[n]=4x(n)+3x(n-1)+2x(n-2)+x(n-3)$。例如 $s[2]=4\\cdot2+3\\cdot3+2\\cdot4=25$，共 $4+4-1=7$ 项。",
+     "先看 $x(i)h(n-i)$，令 $j=n-i$ 则 $i+j=n$。本题 $h=x$，因此 $x(i)x(j)$ 放到第 $i+j$ 格。四点循环卷积只有四格，下标 $4,5,6$ 又回到 $0,1,2$。所以先把线性结果中的 $10,4,1$ 依次加回前三格。",
+     "若只求第 $0$ 格，直接列 $i+j=0$ 或 $4$ 的组合。$(0,0),(1,3),(2,2),(3,1)$ 给出 $4\\cdot4+3\\cdot1+2\\cdot2+1\\cdot3=26$。",
+     "其余三格分别为 $24+4=28$、$25+1=26$、$20$。全部相加应为 $(4+3+2+1)^2=100$。"
+   ],
+   "a": "① $(2,1,0,0,4,3)$。② $(16,24,25,20,10,4,1)$。③ $(26,28,26,20)$。"
  },
  {
   "id": "4-13",
@@ -4548,11 +4873,14 @@ const originals=[
  t`取出公共延时 $H(e^{j\omega})=e^{-j7\omega/2}A(\omega)$。实幅度函数 $A(\omega)=2[\cos(7\omega/2)+3\cos(5\omega/2)+5\cos(3\omega/2)+6\cos(\omega/2)]$。`,
  t`指数的模为 1。实因子是负数时，相当于再乘 $e^{j\pi}$。自查 $H(1)=30$，$H(e^{j\pi})=0$。`);
  item(6,'linear',h+'画出该滤波器的直接结构和线性相位结构形式流图。','两种结构均需 7 个延时。按每个系数计一个乘法支路，折叠后从 8 路减为 4 路。',t`令 $d_k=x[n-k]$。直接型从 $d_0$ 到 $d_7$ 依次乘 $1,3,5,6,6,5,3,1$ 后相加。`,t`折叠型先把系数相同的两项加起来。$y[n]=(d_0+d_7)+3(d_1+d_6)+5(d_2+d_5)+6(d_3+d_4)$。系数为 1 的乘法可用导线代替。`);
- item(7,'noise',t`设实平稳白噪声 $x[n]$ 的方差为 $\sigma_x^2$，均值为零。它通过差分方程 $y[n]=x[n]+ax[n-1]$ 所描述的网络，$a$ 是实数。求输出功率谱和自相关函数。`,
- t`$S_y(e^{j\omega})=\sigma_x^2(1+a^2+2a\cos\omega)$。$R_y[m]=\sigma_x^2[(1+a^2)\delta[m]+a\delta[m-1]+a\delta[m+1]]$。`,
- t`白噪声的 $R_x[m]=\sigma_x^2\delta[m]$，所以 $S_x(e^{j\omega})=\sigma_x^2$。该系统的频响为 $H(e^{j\omega})=1+ae^{-j\omega}$。`,
- t`由 $S_y=|H|^2 S_x$，展开 $(1+ae^{-j\omega})(1+ae^{j\omega})$。两项交叉项合成 $2a\cos\omega$。`,
- t`把余弦拆成正负两个指数再逆变换。常数对应零延迟，两个指数对应延迟 $\pm1$。可验证输出功率 $R_y[0]=(1+a^2)\sigma_x^2$。`);
+ item(7,'noise',"设实平稳白噪声 $x(n)$ 的方差为 $\\sigma_x^2$，均值为零。它通过差分方程 $y(n)=x(n)+ax(n-1)$ 所描述的网络，$a$ 是实数。求输出功率谱和自相关函数。（按旧转录的输入延迟版作答，投影中的延迟字母较模糊，详解附反馈版。）",
+ "$P_{yy}(e^{j\\omega})=\\sigma_x^2(1+a^2+2a\\cos\\omega)$。$\\varphi_{yy}(m)=\\sigma_x^2[(1+a^2)\\delta(m)+a\\delta(m-1)+a\\delta(m+1)]$。",
+ "零均值白噪声有 $\\varphi_{xx}(m)=\\sigma_x^2\\delta(m)$，所以 $P_{xx}(e^{j\\omega})=\\sigma_x^2$。旧输入晚一拍，故 $H(e^{j\\omega})=1+ae^{-j\\omega}$。",
+ "按第 27 页，$P_{yy}=|H|^2P_{xx}=\\sigma_x^2(1+ae^{-j\\omega})(1+ae^{j\\omega})$。展开为 $\\sigma_x^2(1+a^2+ae^{-j\\omega}+ae^{j\\omega})$。",
+ "一对复指数的和为 $2\\cos\\omega$，所以功率谱是 $\\sigma_x^2(1+a^2+2a\\cos\\omega)$。",
+ "按第 22 页做逆 DTFT。常数 $(1+a^2)\\sigma_x^2$ 只在 $m=0$ 留下。$a\\sigma_x^2 e^{-j\\omega}$ 只在 $m=1$ 留下。$a\\sigma_x^2 e^{j\\omega}$ 只在 $m=-1$ 留下。",
+ "因此 $\\varphi_{yy}(0)=(1+a^2)\\sigma_x^2$，$\\varphi_{yy}(\\pm1)=a\\sigma_x^2$，$|m|\\ge2$ 时为零。这与课件例 2 的两个抽头情形一致。",
+ "核对课堂投影时留意延迟项的字母。若原式为 $ay(n-1)$，按例 3 处理。在 $|a|<1$ 下，$H(z)=1/(1-az^{-1})$，于是 $P_{yy}=\\sigma_x^2/(1+a^2-2a\\cos\\omega)$，$\\varphi_{yy}(m)=\\sigma_x^2a^{|m|}/(1-a^2)$。");
 }
 
 </script>
@@ -4756,12 +5084,12 @@ function lowpassBridge(){
 "use strict";
 Object.assign(studyIntro,{
  samples:"序列 $x[n]$ 的下标 $n$ 表示采样时刻。移位只改变出现的时间，反折还会颠倒先后顺序。",
- alias:"信号频率 $f$ 表示每秒振动几次，采样率 $f_s$ 表示每秒取几个样本。不同频率产生相同样本时，就发生了混叠。",
+ alias:"$f$ 是每秒振动次数，$\\Omega=2\\pi f$ 是每秒相位变化。以 $f_s$ 采样后，每个样本的相位增量为 $\\omega=\\Omega/f_s$。数字角频率相差 $2\\pi$ 的整数倍时，复指数样本完全相同。",
  zroc:"DTFT 只在单位圆上看频谱。Z 变换还允许改变半径，但求和要能收敛。使求和绝对收敛的那片区域叫收敛域，缩写为 ROC。这里研究 $H(z)=z/(z-a)$。",
  inverse:"正变换把每个样本放在一个不同的幂次上。读回样本时，找出它对应的系数即可。例如 $3z^{-1}$ 对应第 1 拍的 3。围线积分能在更复杂的式子里挑出同样的系数。",
  dft:"沿用第一天的 $[1,2,0,0]$。DTFT 画出整条频谱，DFT 沿着它均匀取值。$k$ 是从 0 数起的格号，$N$ 是一圈里的总格数，每格间隔 $2\\pi/N$。",
  symmetry:"把 $[1,2,0,0]$ 补零到 8 点。时域样本都是实数，所以频谱中两侧的值成对出现。配对频点的实部相等、虚部互为相反数。",
- circular:"把两个 $[1,1,1]$ 做线性卷积会得到 5 个数。用 DFT 相乘再反变换，输出只有 $N$ 个位置。装不下的部分会折回开头，与同一格原有的数相加。",
+ circular:"$x(i)h(j)$ 在线性卷积里放到第 $i+j$ 格。四点循环卷积只有 0 到 3 四格，所以下标和为 4 的乘积要加回第 0 格，和为 5 的要加回第 1 格。",
  bins:"输入是 8 Hz 与 10 Hz 两个音的和，每秒采样 64 次。多记一段声音能获得新信息。给旧记录补零只能加密频谱上的取样点。",
  fft:"FFT 是快速计算 DFT 的算法。对 $[1,2,0,0]$，先分别处理偶数位和奇数位，再一对一对合并。同一对输入算出一个和、一个差，图上交叉的连线就叫蝶形。",
  response:"系统对单位脉冲的响应是 $h[n]$，它的频谱 $H(e^{j\\omega})$ 记录每个频率经过系统后会放大多少、相位改变多少。这里每一级都把当前值与前一拍取平均。",
@@ -4770,7 +5098,7 @@ Object.assign(studyIntro,{
  iir:"IIR 常借助过去的输出形成反馈，响应可以一直延续。设计时先选一个已知的模拟滤波器，再把它变成数字滤波器。双线性变换会压缩高频，冲激响应不变法可能引入混叠。",
  butter:"巴特沃思低通的幅度随频率单调下降。题目给出必须保留的频率和必须压低的频率。两者越接近，曲线就要降得越快，通常需要更高的阶数。",
  mapping:"低通保留低频，高通保留高频。带通只让中间一段通过，带阻则压低这一段。四种滤波器可由同一低通原型经频带变换得到。",
- noise:"给系统输入均值为零的白噪声。每一拍的输出是 $y[n]=x[n]+ax[n-1]$。相邻两次输出都含有 $x[n-1]$，所以当 $a\\ne 0$ 时，相邻输出相关。",
+ noise:"$y(n)=x(n)+ax(n-1)$，输入为零均值白噪声。功率谱的常数项给出 $\\varphi_{yy}(0)$，余弦项的系数平分给 $\\varphi_{yy}(1)$ 和 $\\varphi_{yy}(-1)$。",
  quant:"从 $7/8$ 出发，每一步都把上一步的结果乘以系数。计算机能保存的小数位数有限，每一步的取整结果还会带入下一步。"
 });
 const bandExercise=()=>{
@@ -4908,9 +5236,9 @@ experiments.inverse.hint="逆 Z 变换取出 z 的 −k 次幂的系数 x[k]。"
     }
     if(id==="circular"){
       const N=s.n,a=[1,2,3,2,1];
-      return [pair(t`y_N[n]&=\sum_r y_{\rm lin}[n+rN]`,
-        t`y_{${N}}[0]&=y_{\rm lin}[0]+y_{\rm lin}[${N}]=1+${a[N]||0}=${1+(a[N]||0)}`),
-        t`上图是 $[1,1,1]$ 与自身的线性卷积 $y_{\rm lin}$。下图第 $n$ 格加上每隔 $N$ 格的值，$r$ 表示跨过的圈数。`+
+      return [pair(t`y_N(n)&=\sum_r y_{\rm lin}(n+rN)`,
+        t`y_{${N}}(0)&=y_{\rm lin}(0)+y_{\rm lin}(${N})=1+${a[N]||0}=${1+(a[N]||0)}`),
+        t`上图是 $[1,1,1]$ 与自身的线性卷积 $y_{\rm lin}$。下图第 $n$ 格是上图第 $n,n+N,n+2N,\ldots$ 格的和，$r$ 表示跨过的圈数。`+
         (N===3?t`第 $4$ 格还会回到第 $1$ 格，得到 $2+1=3$。`:N===4?t`只有第 $4$ 格折回第 $0$ 格。`:t`上图只到第 $4$ 格，后面都按 $0$ 算。`)];
     }
     if(id==="bins"){
@@ -4988,9 +5316,10 @@ experiments.inverse.hint="逆 Z 变换取出 z 的 −k 次幂的系数 x[k]。"
   }
   if(id==="noise"){
    const a=s.a,v=s.v;
-   return [r`\begin{aligned}R_y[0]&=\sigma_x^2(1+a^2)=${fmt(v*(1+a*a),6)}\\
-   R_y[1]&=a\sigma_x^2=${fmt(a*v,6)}\end{aligned}`,
-   r`输入为零均值白噪声。$y[n]=x[n]+ax[n-1]$，下图横轴是错开的拍数。上图功率谱 $S_y(\omega)=R_y[0]+2R_y[1]\cos\omega$。`];
+   return [r`\begin{aligned}P_{yy}(e^{j\omega})&=\sigma_x^2(1+a^2+2a\cos\omega)\\
+    \varphi_{yy}(0)&=\sigma_x^2(1+a^2)=${fmt(v*(1+a*a),6)}\\
+    \varphi_{yy}(\pm1)&=a\sigma_x^2=${fmt(a*v,6)}\end{aligned}`,
+   r`$y(n)=x(n)+ax(n-1)$。谱的常数项给出零延迟自相关。余弦系数 $2a\sigma_x^2$ 平分给 $m=1$ 和 $m=-1$，其余时延为零。`];
   }
   if(id==="quant"){
    const a=s.a?-.5:.5,m=2**s.bits;
@@ -5097,7 +5426,7 @@ const keys={
  inverse:[["X(z)","把样本作为系数写成的式子。每一列对应其中一项。"],["k","希望取回的样本下标。"],["z^{k-1}","乘上这个因子，原来负 k 次幂的那一项会变成负一次幂。"],["\\oint,\\operatorname{coef}","沿收敛域内的圆逆时针积分，再除以 2πj，得到负一次幂的系数。"]],
  dft:[["N","一个周期内的频点数。补零后 N 增大，原有四项不变。"],["k,\\omega_k","k 是格子的编号，角度等于格号乘每格宽度。"],["X_N[k]","第 k 个频点的复数值。平面图显示它的模，三维图还显示实部和虚部。"]],
  symmetry:[["N,k","本例共 8 个频点，k 为频点下标。"],["q=(-k)_N","与 k 配对的下标。本例第 1 格对应第 7 格。"],["X^*[k]","右上角的星号表示共轭，实部不变，虚部变号。"]],
- circular:[["x[n],h[n]","两段输入都是连续的三个 1，从 0 开始。"],["N","循环卷积的点数。"],["y_{\\rm lin}[n],y_N[n]","线性卷积保持原有下标。循环卷积把相隔 N 的数叠加到同一位置。"]],
+ circular:[["x(n),h(n)","两段输入都是连续的三个 1，从 0 开始。"],["N","循环卷积的点数。"],["y_{\\rm lin}(n),y_N(n)","线性卷积保持原有下标。将线性卷积输出中下标相差 N 的整倍数的项相加。"]],
  bins:[["f_s","每秒采 64 个样本。"],["L","实际采样的点数。采样率固定时，L 决定记录时长。"],["N","补零后参与 DFT 的总点数。"],["\\Delta f","相邻 DFT 频点的间隔。可分辨的最小频差还取决于记录长度和窗型。"]],
  fft:[["E[k],O[k]","偶数位做一次短 DFT 得到 E，奇数位同理得到 O。"],["W_4^k","合并前给奇数组乘的旋转因子。k 取 0 和 1 时分别为 1、−j。"],["X[k], X[k+2]","同一对中间结果一加一减，同时得到两个输出。"]],
  response:[["\\omega","输入波的数字角频率。平面图中沿横轴变化，三维图中每层对应一个频率。"],["m","两点平均滤波器的串联级数。"],["|H(e^{j\\omega})|","输出幅度与输入幅度的比值。比值为 0.5 时该频率的振幅减半。"]],
@@ -5106,7 +5435,7 @@ const keys={
  iir:[["\\Omega,T","模拟角频率与采样间隔。两者相乘是一个采样间隔内的相位变化。"],["\\omega","数字角频率。纵轴用 π 作单位，读到 0.5 就是 π/2。"]],
  butter:[["\\omega_s,A_s","阻带起始角频率和阻带最小衰减，后者以分贝计。"],["r","预畸变后的阻带与截止角频率之比。"],["N","满足指标的最低阶数，向上取整。"]],
  mapping:[["s,p","s 是目标模拟滤波器的复频率，p 是代回低通原型的位置。"],["\\Omega_1,\\Omega_2","频带的两个边界。横轴单位是弧度每秒。"],["B,\\Omega_0","带宽为两边界之差，中心角频率是两边界的几何平均。"]],
- noise:[["a,\\sigma_x^2","前一拍的权重和输入白噪声的方差。"],["R_y[m]","输出与它错开 m 拍后的相关。零延迟时就是平均功率。"],["S_y(\\omega)","输出功率谱，是自相关序列的 DTFT。"]],
+ noise:[["a,\\sigma_x^2","前一拍的权重和输入白噪声的方差。"],["\\varphi_{yy}(m)","输出与它错开 m 拍后的相关。零延迟时就是平均功率。"],["P_{yy}(e^{j\\omega})","输出功率谱，是自相关序列的 DTFT。"]],
  quant:[["a","反馈系数，乘以上一次输出得到量化前的值。"],["b,\\Delta","二进制小数位数和相邻两级的间隔。每多一位，间隔减半。"],["Q","每次乘法后，按所选规则把结果放到可表示的格点。"]]
 };
 function initReading(id,host){
@@ -5188,7 +5517,7 @@ function notifyUser(s){$("#status").textContent=s;clearTimeout(noteTimer);noteTi
 const doneCount=arr=>arr.filter(id=>state.done[id]).length;
 function header(route){
   const current=route==="past"?"guide":["lesson","day",""].includes(route)?"home":route;
-  const links=[["home","学习路线"],["space","三维实验"],["guide","考点速查"],["exam","模拟卷"],["notes","错题本"]];
+  const links=[["home","学习路线"],["boost","快速补弱"],["space","三维实验"],["guide","考点速查"],["exam","模拟卷"],["notes","错题本"]];
   $("#head").innerHTML='<div class="frame nav"><a href="#home" class="brand" aria-label="知频首页"><svg viewBox="0 0 52 36" width="46" aria-hidden="true">'+
     [0,6,12].map(d=>'<path stroke="currentColor" stroke-width="3.2" fill="none" d="M1 '+(d+12)+'C9 '+(d+12)+' 10 '+d+' 17 '+d+' S28 '+(24+d)+' 35 '+(24+d)+' S44 '+(d+12)+' 51 '+(d+12)+'"/>').join("")+
     '</svg><strong>知频</strong><em>DSP</em></a><nav>'+links.map(([key,title])=>'<a href="#'+key+'" '+(current===key?'aria-current="page"':'')+'>'+title+'</a>').join("")+'</nav><button id="find" aria-label="搜索术语和考点">'+icon("search")+'<span>搜索术语</span><kbd>/</kbd></button></div>';
@@ -5223,7 +5552,7 @@ function home(day,anchor){
     '<div class="actions"><a class="primary" href="'+lessonLink(last)+'">'+(state.last?"继续学习":"开始第一课")+icon("arrow")+'</a><a class="plain" href="#day/'+(day+1)+'">'+icon("list")+'课程目录</a></div></div>'+
     '<div class="illustration"><canvas aria-label="三条正弦波叠成一个声音。拖动高音比例可以改变波形和音色。"></canvas>'+
     '<div class="art-controls"><button data-play></button><label>高音占比<input aria-label="高音混合量" type="range" min="0" max="100" value="76"><output></output></label><button data-listen>'+icon("sound")+'试听</button></div></div></section>'+
-    '<section id="plan"><div class="plan-title"><h2>学习路线</h2><span class="progress-text"><i><b style="width:'+5*doneCount(orderIds)+'%"></b></i>'+doneCount(orderIds)+' / 20 课</span></div>'+
+    quickBar('home')+'<section id="plan"><div class="plan-title"><h2>学习路线</h2><span class="progress-text"><i><b style="width:'+5*doneCount(orderIds)+'%"></b></i>'+doneCount(orderIds)+' / 20 课</span></div>'+
     '<div class="days">'+days.map((t,i)=>'<button data-day="'+i+'" aria-pressed="'+(day===i)+'"><span>DAY 0'+(i+1)+'</span><b>'+t+'</b>'+icon("diag")+'</button>').join("")+'</div><div id="lessons">'+dayRows(day)+'</div></section>'+
     '<footer><span>知频 · 数字信号处理三日课</span>'+(location.protocol.startsWith("http")?'<a href="offline.html" download="知频-数字信号处理三日课.html">下载离线版</a>':'')+'<button id="sources">课程依据与参考</button></footer></div>';
   closeView=frontArt($(".illustration"));
@@ -5253,7 +5582,7 @@ function search(){
   function results(){
     const q=input.value.trim().toLowerCase();
     const matches=orderIds.filter(id=>[titles[id],data[id].title,...data[id].terms.flat(),...data[id].checkpoints,...coverage.filter(c=>c[0]===id).map(c=>c[1]),...data[id].steps.map(v=>v[0])].join(" ").toLowerCase().includes(q));
-    d.querySelector(".inside").innerHTML=matches.map(id=>{
+    d.querySelector(".inside").innerHTML=quickSearch(q)+matches.map(id=>{
       const hit=data[id].terms.find(t=>t.join(" ").toLowerCase().includes(q));
       return '<a class="hit" href="'+lessonLink(id,1)+'"><b>'+titles[id]+'</b><small>'+(q&&hit?rich(hit[0])+'　'+rich(hit[1]):data[id].checkpoints.slice(0,4).map(rich).join("　"))+'</small></a>';
     }).join("")||'<p>无匹配结果</p>';
@@ -5267,9 +5596,9 @@ function lesson(id,tab){
   state.last=id;state.day=day;save();
   main.innerHTML='<div class="frame chapter"><div class="crumbs"><a href="#day/'+(day+1)+'">'+icon("back")+'第 '+(day+1)+' 天 · '+days[day]+'</a><span> / </span>第 '+(i+1)+' 课</div>'+
     '<div class="lesson-title"><h1>'+titles[id]+'</h1><div><button id="words">'+icon("book")+'术语</button><button id="write">'+icon("pencil")+'笔记</button></div></div>'+
-    (studyIntro[id]?'<div class="studyIntro">'+rich(studyIntro[id])+'</div>':'')+
+    quickCrumb(id)+(studyIntro[id]?'<div class="studyIntro">'+rich(studyIntro[id])+'</div>':'')+
     '<div class="desk"><section class="studio"></section><section class="workarea"><div class="tabs">'+["实验","推导","例题","自测"].map((label,k)=>'<button data-tab="'+k+'">'+label+'</button>').join("")+'</div><div id="study"></div></section></div>'+
-    bankLesson(id)+
+    quickBar(id)+bankLesson(id)+
     '<div class="pager">'+(i?'<a href="'+lessonLink(orderIds[i-1])+'">'+icon("back")+'上一课</a>':'<a href="#home">'+icon("back")+'首页</a>')+
     '<a id="completion" href="'+(i===19?"#exam":lessonLink(orderIds[i+1]))+'">'+(i===19?"进入模拟卷":'下一课　'+titles[orderIds[i+1]])+icon("arrow")+'</a></div></div>';
   closeView=studio(id,$(".studio"));
@@ -5378,7 +5707,7 @@ const tasks={
   inverse:["从围线积分取出一个系数","求 $x[1]$ 时乘 $z^{1-1}=1$。沿原点逆时针绕一周，只有 $3z^{-1}$ 的积分非零，等于 $3\\cdot 2\\pi j$。除以 $2\\pi j$ 得 $x[1]=3$。"],
   dft:["补零后，同一频率对应的新下标","取 $\\omega=\\pi/2$，由 $k=N\\omega/(2\\pi)$ 得 $k=N/4$。补零前后，频点编号从 1 变为 2，值仍为 $X_4[1]=X_8[2]=1-2j$。"],
   symmetry:["实序列的共轭配对","在 8 点 DFT 中，$k=1$ 对应 $\\pi/4$，$k=7$ 对应 $7\\pi/4$，等价于 $-\\pi/4$。余弦是偶函数，正弦是奇函数，所以两点实部相等、虚部反号，即 $X[7]=X^*[1]$。"],
-  circular:["4 点循环卷积的首项","两段 $[1,1,1]$ 的线性卷积为 $[1,2,3,2,1]$。取 $N=4$ 时，下标 4 与下标 0 对 4 取余都得到 0，因此 $y_4[0]=1+1=2$。"],
+  circular:["4 点循环卷积的首项","两段 $[1,1,1]$ 的线性卷积为 $[1,2,3,2,1]$。取 $N=4$ 时，下标 4 与下标 0 对 4 取余都得到 0，因此 $y_4(0)=1+1=2$。"],
   bins:["补零和延长录音的区别","采样率为 64 Hz。实测 16 点再补零到 64 点，频点间隔为 1 Hz，峰中心到最近零点仍相距 4 Hz。实测 64 点时，这个距离缩到 1 Hz，才更容易分开 8 Hz 和 10 Hz。"],
   fft:["一次蝶形算出两个频点","输入 $[1,2,0,0]$ 的偶数组为 $[1,0]$，奇数组为 $[2,0]$。各做两点 DFT 得 $E[1]=1$、$O[1]=2$。奇组乘 $W_4=-j$ 后，与偶组相加得 $X[1]=1-2j$，相减得 $X[3]=1+2j$。"],
   response:["同一个平均器对两种音的影响","试听用 220 Hz 和 825 Hz，对应 $0.2\\pi$ 和 $0.75\\pi$。一次相邻平均后，两者的振幅分别保留约 95% 和 38%。串联三级时，后者只剩 $0.3827^3\\approx5.6\\%$。"],
@@ -5387,7 +5716,7 @@ const tasks={
   iir:["双线性变换的频率压缩","当 $\\Omega T=2$，$\\omega=2\\arctan(1)=\\pi/2$。当 $\\Omega T=10$，$\\omega\\approx0.874\\pi$。模拟频率可以无限增加，数字角频率只会趋近 $\\pi$。"],
   butter:["满足 15 dB 衰减的最低阶","截止频率固定在 $0.5\\pi$。阻带从 $0.75\\pi$ 开始，算得 $N\\ge1.94$，向上取 2 阶。若阻带从 $0.6\\pi$ 就开始，过渡带缩窄，至少需要 6 阶。"],
   mapping:["带通和带阻的中心频率","两侧边界为 2 和 5 rad/s 时，中心频率为几何平均值 $\\Omega_0=\\sqrt{2\\times5}=\\sqrt{10}$ rad/s。此处归一化带通的增益为 1，带阻的增益为 0。"],
-  noise:["相邻输出为何相关","当 $a=0.5$，$y[n]$ 含有 $0.5x[n-1]$，而 $y[n-1]$ 含有 $x[n-1]$。只有这一对共享同一拍输入，故 $R_y[1]=0.5\\sigma_x^2$。"],
+  noise:["谱中余弦项给出相邻两拍的相关","当 $a=0.5$，谱中的 $\\sigma_x^2\\cos\\omega$ 拆成两个复指数，每个系数为 $0.5\\sigma_x^2$，故 $\\varphi_{yy}(\\pm1)=0.5\\sigma_x^2$。"],
   quant:["衰减停在 1/8 的原因","保留 3 位二进制小数时，相邻可表示值相差 $1/8$。将 $1/8$ 减半得到 $1/16$，恰好与 0 和 $1/8$ 等距。本例遇到等距时向远离零的方向舍入，结果又是 $1/8$。"]
 };
 
@@ -5474,7 +5803,7 @@ function pastPage(key,id,origin){
    toggle.innerHTML=(show?"收起答案":"显示答案")+icon(show?"undo":"down");
    if(!show){solution.replaceChildren();return}
    const graph=answerGraphic(p.id);
-   solution.innerHTML='<h2>解题过程</h2>'+p.steps.map((v,k)=>'<div class="solution-line"><span>'+fmt(k+1)+'</span><p>'+line(v)+'</p></div>').join('')+
+   solution.innerHTML='<h2>解题过程</h2>'+quickPast(p.id)+p.steps.map((v,k)=>'<div class="solution-line"><span>'+fmt(k+1)+'</span><p>'+line(v)+'</p></div>').join('')+
     (graph?'<div class="bankfig">'+graph+'</div>':'')+'<div class="verdict"><b>参考答案</b><p>'+line(p.a)+'</p></div><div class="filterbar"><button data-eval="retry">加入错题本</button><button data-eval="ok">我会了</button></div>';
    const buttons=solution.querySelectorAll('[data-eval]');
    const mark=()=>buttons.forEach(b=>b.setAttribute("aria-pressed",String(state.historyQ[p.id]===b.dataset.eval)));
@@ -5581,9 +5910,9 @@ function pastMistakes(){
       sel=Math.round((1+s.a)*20);span=4*s.v;
       format=i=>"a = "+num(i/20-1);
       xLabels=freqTicks.map(([f,t])=>[f/2,t]);
-      caption="输出功率谱  Sᵧ(ω)";legend="角频率  ω";
+      caption="输出功率谱  Pᵧᵧ(ω)";legend="角频率  ω";
       marks=[0,.5,1].map(x=>[x,layers[sel].y[x*samples]]);
-      note="当 a = "+num(s.a)+"，<b>Sᵧ(0) = "+num(s.v*(1+s.a)**2,4)+"，Sᵧ(π) = "+num(s.v*(1-s.a)**2,4)+"</b>。"+(s.a===0?"两端一样高，整条谱都是平的。":"功率集中在"+(s.a>0?"低频。":"高频。"));
+      note="当 a = "+num(s.a)+"，<b>Pᵧᵧ(0) = "+num(s.v*(1+s.a)**2,4)+"，Pᵧᵧ(π) = "+num(s.v*(1-s.a)**2,4)+"</b>。"+(s.a===0?"两端一样高，整条谱都是平的。":"功率集中在"+(s.a>0?"低频。":"高频。"));
     }
     return {layers,sel,marks,guides,span,level,xLabels,note,format,caption,legend};
   }
@@ -6101,7 +6430,7 @@ const spaceViews={
  zroc:["极点、收敛域与单位圆","极点附近的曲面最高。只有单位圆完整落在收敛域内，才能沿圆读出频响。","底面是 $z$ 平面，高度是 $|z/(z-a)|$。单位圆上 $z=e^{j\\omega}$。"],
  fir:["窗长与过渡带","窗长增加时，通带到阻带的过渡通常更窄。换窗也会改变阻带的起伏。","每层有 $N$ 个系数，高度为 $20\\log_{10}|H(e^{j\\omega})|$，单位是 dB。"],
  butter:["巴特沃思滤波器的阶数","截止频率固定。阻带边缘越靠近截止频率，达到同一衰减要求所需的阶数越高。","每层的阶数 $N$ 不同。在阻带边缘须满足 $|H(e^{j\\omega_s})|\\le 10^{-A_s/20}$。"],
- noise:["白噪声加上前一拍","前一拍的权重为正时，低频更强。权重为负时，高频更强。","各层的系数 $a$ 不同。谱高 $S_y(\\omega)=R_y[0]+2R_y[1]\\cos\\omega$。"]
+ noise:["白噪声加上前一拍","前一拍的权重为正时，低频更强。权重为负时，高频更强。","各层的系数 $a$ 不同。谱高 $P_{yy}(e^{j\\omega})=\\varphi_{yy}(0)+2\\varphi_{yy}(1)\\cos\\omega$。"]
 };
 const sceneLink=id=>"#lesson/"+id+"/0/3d";
 function renderSpace(g,s,cam,id){
@@ -6339,6 +6668,234 @@ function spaceCaption(id,p,plain,s){
 </script>
 <script>
 "use strict";
+const pocket = [
+  {
+    "title": "一个频率，四种写法",
+    "ref": "第 1 章 48–53 页 · 第 2 章 8–15 页 · 第 4 章 38–40 页",
+    "group": "速查 01",
+    "body": "<p class=\"cue\">先找题目给的单位。<span class=\"math\">f_s</span> 是每秒采几次，<span class=\"math\">T=1/f_s</span> 是两次采样间隔。<span class=\"math\">N</span> 是这次 DFT 的点数。从频率换到第几格，需要 <span class=\"math\">N</span>。以下先按未混叠的频率换算。</p><h2>从一个余弦看懂换算</h2><div class=\"math display\">x_c(t)=\\cos(2\\pi ft)=\\cos(\\Omega t)\\quad\\Longrightarrow\\quad x(n)=x_c(nT)=\\cos(\\underbrace{\\Omega T}_{\\omega}n)</div><div class=\"btwrap\"><table><thead><tr><th>题目怎么说</th><th>符号与单位</th><th>用哪条式子</th></tr></thead><tbody><tr><td>每秒振动几次</td><td><span class=\"math\">f</span>，Hz</td><td><span class=\"math\">f=\\Omega/(2\\pi)</span></td></tr><tr><td>每秒相位走多远</td><td><span class=\"math\">\\Omega</span>，rad/s</td><td><span class=\"math\">\\Omega=2\\pi f=\\omega f_s</span></td></tr><tr><td>每采一个点走多远</td><td><span class=\"math\">\\omega</span>，rad/样本</td><td><span class=\"math\">\\omega=\\Omega T=2\\pi f/f_s</span></td></tr><tr><td><span class=\"math\">N</span> 点 DFT 第几格</td><td><span class=\"math\">k</span>，从 0 开始</td><td><span class=\"math\">\\omega_k=2\\pi k/N</span>，<span class=\"math\">f_k=kf_s/N</span></td></tr></tbody></table></div><p>题目只写“在 <span class=\"math\">0.5\\pi</span> 处”，若上下文是数字滤波器，就读成 <span class=\"math\">\\omega=0.5\\pi</span>。每个样本走四分之一圈，对应 <span class=\"math\">f=f_s/4</span>。若写的是 <span class=\"math\">\\Omega=0.5\\pi</span> rad/s，则 <span class=\"math\">f=0.25</span> Hz。</p><h2>原题　2013–14 一·6　从第 400 格一路换回去</h2><p><span class=\"math\">f_s=10000</span> Hz，<span class=\"math\">N=1000</span>，<span class=\"math\">|f|\\ge5000</span> Hz 时实信号谱为零，<span class=\"math\">X(400)=1+j</span>。</p><div class=\"math display\">\\Delta f=\\frac{10000}{1000}=10\\ \\mathrm{Hz},\\qquad f_{400}=400\\times 10=4000\\ \\mathrm{Hz}</div><div class=\"math display\">\\omega_{400}=2\\pi\\frac{400}{1000}=0.8\\pi,\\qquad \\Omega_{400}=2\\pi\\times4000=8000\\pi\\ \\mathrm{rad/s}</div><p>实序列的负频率取共轭。<span class=\"math\">-400</span> 格绕回 <span class=\"math\">600</span> 格，故 <span class=\"math\">X(600)=1-j</span>。第 600 格也可以读成 <span class=\"math\">-4000</span> Hz。</p><p>按题设把这 1000 点视作完整有效序列，且无混叠，采样使频谱放大 <span class=\"math\">1/T</span>，反推即</p><div class=\"math display\">X_c(j\\Omega_{400})=T X(400)=10^{-4}(1+j).</div><p class=\"check\">仅截取长信号的一小段时，不能直接恢复原连续谱。双线性变换里的正切用于设计模拟原型，见第 11 页。这里的采样关系始终是 <span class=\"math\">\\omega=\\Omega T</span>。</p>"
+  },
+  {
+    "title": "四点循环卷积的速算",
+    "ref": "第 2 章 35–45 页 · 第 4 章 54–65 页",
+    "group": "速查 02",
+    "body": "<p class=\"cue\">输入的两项先相乘，下标相加决定乘积放在哪一格。四点循环卷积只有 0、1、2、3 四格。下标和到 4 就绕回 0，落在同一格的乘积全部相加。</p><h2>原题　2013–14 四　<span class=\"math\">x=(4,3,2,1)</span> 与自己做四点循环卷积</h2><p>看卷积式里的一项 <span class=\"math\">x(i)h(n-i)</span>。把第二个下标记成 <span class=\"math\">j=n-i</span>，移项就得到 <span class=\"math\">i+j=n</span>。所以，两个样本的下标相加，就是它们的乘积要放的位置。</p><p>本题 <span class=\"math\">h=x</span>。例如 <span class=\"math\">x(1)h(3)=3\\times1</span>，下标和 <span class=\"math\">1+3=4</span>。做线性卷积放第 4 格，做四点循环卷积放第 0 格。</p><figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 744 152\" role=\"img\" aria-label=\"线性卷积第 4、5、6 项分别折回第 0、1、2 格\"><text x=\"194\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">0</text><rect x=\"162\" y=\"30\" width=\"64\" height=\"35\" fill=\"#dceafa\"/><text x=\"194\" y=\"55\" font-size=\"21\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">16</text><rect x=\"162\" y=\"109\" width=\"64\" height=\"36\" fill=\"#d6eeed\"/><text x=\"194\" y=\"134\" font-size=\"21\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">26</text><text x=\"273\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">1</text><rect x=\"241\" y=\"30\" width=\"64\" height=\"35\" fill=\"#dceafa\"/><text x=\"273\" y=\"55\" font-size=\"21\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">24</text><rect x=\"241\" y=\"109\" width=\"64\" height=\"36\" fill=\"#d6eeed\"/><text x=\"273\" y=\"134\" font-size=\"21\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">28</text><text x=\"352\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">2</text><rect x=\"320\" y=\"30\" width=\"64\" height=\"35\" fill=\"#dceafa\"/><text x=\"352\" y=\"55\" font-size=\"21\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">25</text><rect x=\"320\" y=\"109\" width=\"64\" height=\"36\" fill=\"#d6eeed\"/><text x=\"352\" y=\"134\" font-size=\"21\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">26</text><text x=\"431\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">3</text><rect x=\"399\" y=\"30\" width=\"64\" height=\"35\" fill=\"#dceafa\"/><text x=\"431\" y=\"55\" font-size=\"21\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">20</text><rect x=\"399\" y=\"109\" width=\"64\" height=\"36\" fill=\"#d6eeed\"/><text x=\"431\" y=\"134\" font-size=\"21\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">20</text><text x=\"510\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">4</text><rect x=\"478\" y=\"30\" width=\"64\" height=\"35\" fill=\"#fbe6d7\"/><text x=\"510\" y=\"55\" font-size=\"21\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">10</text><line x1=\"510\" y1=\"66\" x2=\"194\" y2=\"105\" stroke=\"#b3420c\" stroke-width=\"1.7\" stroke-dasharray=\"none\"/><polyline points=\"206.00,97.00 194.00,105.00 208.00,108.00\" stroke=\"#b3420c\" fill=\"none\" stroke-width=\"2\"/><text x=\"589\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">5</text><rect x=\"557\" y=\"30\" width=\"64\" height=\"35\" fill=\"#fbe6d7\"/><text x=\"589\" y=\"55\" font-size=\"21\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">4</text><line x1=\"589\" y1=\"66\" x2=\"273\" y2=\"105\" stroke=\"#b3420c\" stroke-width=\"1.7\" stroke-dasharray=\"none\"/><polyline points=\"285.00,97.00 273.00,105.00 287.00,108.00\" stroke=\"#b3420c\" fill=\"none\" stroke-width=\"2\"/><text x=\"668\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">6</text><rect x=\"636\" y=\"30\" width=\"64\" height=\"35\" fill=\"#fbe6d7\"/><text x=\"668\" y=\"55\" font-size=\"21\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">1</text><line x1=\"668\" y1=\"66\" x2=\"352\" y2=\"105\" stroke=\"#b3420c\" stroke-width=\"1.7\" stroke-dasharray=\"none\"/><polyline points=\"364.00,97.00 352.00,105.00 366.00,108.00\" stroke=\"#b3420c\" fill=\"none\" stroke-width=\"2\"/><text x=\"17\" y=\"22\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"start\">下标 n</text><text x=\"17\" y=\"54\" font-size=\"18\" fill=\"#182c4c\" font-weight=\"700\" text-anchor=\"start\">线性卷积</text><text x=\"17\" y=\"134\" font-size=\"18\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"start\">四点循环卷积</text><text x=\"620\" y=\"131\" font-size=\"18\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">每隔 4 格相加</text></svg></figure><h2>只求一个点　找下标和</h2><p>求 <span class=\"math\">y_c(0)</span>，只收 <span class=\"math\">i+j=0</span> 或 <span class=\"math\">4</span> 的乘积。按 <span class=\"math\">i=0,1,2,3</span> 排列，<span class=\"math\">j</span> 就是 <span class=\"math\">0,3,2,1</span>。</p><div class=\"math display\">y_c(0)=4\\cdot4+3\\cdot1+2\\cdot2+1\\cdot3=26</div><h2>求整串　第二串逐行右移，每行乘第一串的对应值</h2><div class=\"btwrap\"><table><thead><tr><th>第一串的值</th><th>右移后的第二串</th><th>第 0 格</th><th>第 1 格</th><th>第 2 格</th><th>第 3 格</th></tr></thead><tbody><tr><td><span class=\"math\">x(0)=4</span></td><td><span class=\"math\">(4,3,2,1)</span></td><td>16</td><td>12</td><td>8</td><td>4</td></tr><tr><td><span class=\"math\">x(1)=3</span></td><td><span class=\"math\">(1,4,3,2)</span></td><td>3</td><td>12</td><td>9</td><td>6</td></tr><tr><td><span class=\"math\">x(2)=2</span></td><td><span class=\"math\">(2,1,4,3)</span></td><td>4</td><td>2</td><td>8</td><td>6</td></tr><tr><td><span class=\"math\">x(3)=1</span></td><td><span class=\"math\">(3,2,1,4)</span></td><td>3</td><td>2</td><td>1</td><td>4</td></tr><tr><td>逐列相加</td><td><span class=\"math\">y_c</span></td><td><strong>26</strong></td><td><strong>28</strong></td><td><strong>26</strong></td><td><strong>20</strong></td></tr></tbody></table></div><p class=\"check\">若已算出线性卷积 <span class=\"math\">(16,24,25,20,10,4,1)</span>，上表也省了。直接折回相加，得 <span class=\"math\">(16+10,24+4,25+1,20)</span>。相隔四位相加的是输出。</p>"
+  },
+  {
+    "title": "功率谱反推自相关",
+    "ref": "第 10 章 17、21–27、33–35 页 · 例 2",
+    "group": "速查 03",
+    "body": "<p class=\"cue\">知频模拟卷第七题　零均值实白噪声 <span class=\"math\">x(n)</span> 的方差为 4，<span class=\"math\">y(n)=x(n)-\\frac12 x(n-1)</span>。求输出功率谱与自相关函数。用课件的逆 DTFT 做，全程只需认出三个系数。</p><h2>01　白噪声给输入谱，差分方程给系统</h2><p>白噪声在不同时刻不相关。按课件，<span class=\"math\">m</span> 表示相隔几拍，<span class=\"math\">\\varphi_{xx}(m)=E[x(n)x(n+m)]</span>。零均值时，隔 0 拍是方差，隔其他拍为 0。</p><div class=\"math display\">\\varphi_{xx}(m)=4\\delta(m)\\quad\\Longleftrightarrow\\quad P_{xx}(e^{j\\omega})=4</div><p><span class=\"math\">x(n-1)</span> 比输入晚一拍，频域乘 <span class=\"math\">e^{-j\\omega}</span>，故 <span class=\"math\">H(e^{j\\omega})=1-\\tfrac12e^{-j\\omega}</span>。</p><h2>02　输出功率谱乘的是模平方</h2><div class=\"math display\">\\begin{aligned}P_{yy}(e^{j\\omega})&amp;=|H(e^{j\\omega})|^2P_{xx}(e^{j\\omega})\\\\&amp;=4(1-\\tfrac12e^{-j\\omega})(1-\\tfrac12e^{j\\omega})\\\\&amp;=5-2e^{-j\\omega}-2e^{j\\omega}=5-4\\cos\\omega.\\end{aligned}</div><h2>03　按第 22 页做逆 DTFT</h2><div class=\"math display\">\\varphi_{yy}(m)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}P_{yy}(e^{j\\omega})e^{j\\omega m}\\,d\\omega</div><p>把上一行的三项分别放进去。对整数 <span class=\"math\">r</span>，若 <span class=\"math\">r=0</span>，<span class=\"math\">e^{j\\omega r}</span> 恒等于 1。若 <span class=\"math\">r\\ne0</span>，它转过整圈，平均值为 0。每一项只在一个延迟处留下数值。</p><div class=\"btwrap\"><table><thead><tr><th>谱中这一项</th><th>乘 <span class=\"math\">e^{j\\omega m}</span> 后</th><th>留下的延迟</th><th>对应结果</th></tr></thead><tbody><tr><td><span class=\"math\">5</span></td><td><span class=\"math\">5e^{j\\omega m}</span></td><td><span class=\"math\">m=0</span></td><td><span class=\"math\">5\\delta(m)</span></td></tr><tr><td><span class=\"math\">-2e^{-j\\omega}</span></td><td><span class=\"math\">-2e^{j\\omega(m-1)}</span></td><td><span class=\"math\">m=1</span></td><td><span class=\"math\">-2\\delta(m-1)</span></td></tr><tr><td><span class=\"math\">-2e^{j\\omega}</span></td><td><span class=\"math\">-2e^{j\\omega(m+1)}</span></td><td><span class=\"math\">m=-1</span></td><td><span class=\"math\">-2\\delta(m+1)</span></td></tr></tbody></table></div><div class=\"math display\">\\boxed{\\varphi_{yy}(m)=5\\delta(m)-2\\delta(m-1)-2\\delta(m+1)}</div><p class=\"check\">验算　输出平均功率 <span class=\"math\">\\varphi_{yy}(0)=5</span>。而 <span class=\"math\">P_{yy}(e^{j0})=1</span> 只给零频处的谱值。余弦由一对指数得到，详细积分见第 14 页。</p>"
+  },
+  {
+    "title": "连续信号的频率与频谱",
+    "ref": "第 1 章 4–13、20–31 页",
+    "group": "频率 04",
+    "body": "<p class=\"cue\">先看自变量。<span class=\"math\">x_c(t)</span> 给出某一时刻的值，<span class=\"math\">X_c(j\\Omega)</span> 给出各角频率的复系数密度。横坐标决定是哪种频率，谱的模和相角给出它的强弱与相位。</p><h2>一个余弦为何有两个频率</h2><p>由 <span class=\"math\">e^{j\\theta}=\\cos\\theta+j\\sin\\theta</span>，两个方向相反的复指数相加，虚部抵消。</p><div class=\"math display\">A\\cos(\\Omega_0t+\\phi)=\\tfrac A2 e^{j\\phi}e^{j\\Omega_0t}+\\tfrac A2e^{-j\\phi}e^{-j\\Omega_0t}</div><p>因此实余弦在 <span class=\"math\">+\\Omega_0</span> 和 <span class=\"math\">-\\Omega_0</span> 都有分量。若是单个复指数 <span class=\"math\">e^{j\\Omega_0t}</span>，就只有 <span class=\"math\">+\\Omega_0</span> 这一根。负频率表示复平面上反向旋转。</p><h2>连续时间傅里叶变换　看整条频率轴</h2><div class=\"math display\">X_c(j\\Omega)=\\int_{-\\infty}^{\\infty}x_c(t)e^{-j\\Omega t}\\,dt,\\qquad x_c(t)=\\frac1{2\\pi}\\int_{-\\infty}^{\\infty}X_c(j\\Omega)e^{j\\Omega t}\\,d\\Omega</div><p>正变换把指定频率的旋转抵消再累加。逆变换把各频率重新合成。采用上述角频率约定，<span class=\"math\">e^{j\\Omega_0t}\\leftrightarrow2\\pi\\delta(\\Omega-\\Omega_0)</span>，所以单位余弦两根各重 <span class=\"math\">\\pi</span>。</p><h2>连续周期信号　频率只取基频的整数倍</h2><div class=\"math display\">T_0=\\frac1{f_0},\\quad\\Omega_0=\\frac{2\\pi}{T_0},\\quad x_c(t)=\\sum_{r=-\\infty}^{\\infty}c_r e^{jr\\Omega_0t},\\quad c_r=\\frac1{T_0}\\int_0^{T_0}x_c(t)e^{-jr\\Omega_0t}\\,dt</div><p><span class=\"math\">T_0</span> 是波形重复一次的时间。若 <span class=\"math\">100</span> 与 <span class=\"math\">150</span> Hz 两个余弦相加，公共基频为 <span class=\"math\">50</span> Hz，周期为 <span class=\"math\">0.02</span> s。基频处本身可以没有谱线。</p><h2>常用变换性质　把 <span class=\"math\">X_c(j\\Omega)</span> 简写为 <span class=\"math\">X_c(\\Omega)</span></h2><div class=\"btwrap\"><table><thead><tr><th>时域操作</th><th>频域结果</th><th>做题用途</th></tr></thead><tbody><tr><td><span class=\"math\">x_c(t-t_0)</span></td><td><span class=\"math\">e^{-j\\Omega t_0}X_c(\\Omega)</span></td><td>延迟只改相位</td></tr><tr><td><span class=\"math\">x_c(at),\\ a\\ne0</span></td><td><span class=\"math\">X_c(\\Omega/a)/\\lvert a\\rvert</span></td><td>时间压短，频带展宽</td></tr><tr><td><span class=\"math\">e^{j\\Omega_0t}x_c(t)</span></td><td><span class=\"math\">X_c(\\Omega-\\Omega_0)</span></td><td>整张谱右移 <span class=\"math\">\\Omega_0</span></td></tr><tr><td><span class=\"math\">x_c(t)*h_c(t)</span></td><td><span class=\"math\">X_c(\\Omega)H_c(\\Omega)</span></td><td>卷积对应乘法</td></tr></tbody></table></div><p class=\"check\">乘余弦就把谱左右各搬一次，每份乘 <span class=\"math\">1/2</span>。这来自本页第一行的两个复指数。</p>"
+  },
+  {
+    "title": "采样后，哪些频率会重合",
+    "ref": "第 1 章 36–51 页 · 第 2 章 8–15 页",
+    "group": "频率 05",
+    "body": "<p class=\"cue\">每隔 <span class=\"math\">T</span> 秒才取一个点。两种信号在相邻采样间多转了整数圈，留下的复指数样本完全相同。实余弦还分不出旋转的正反方向。</p><h2>01　把频率折回一个主值区间</h2><div class=\"math display\">e^{j(\\omega+2\\pi r)n}=e^{j\\omega n},\\qquad \\cos[(2\\pi r\\pm\\omega)n]=\\cos(\\omega n),\\quad r\\in\\mathbb Z</div><div class=\"btwrap\"><table><thead><tr><th>题型</th><th>等价条件</th><th>操作</th></tr></thead><tbody><tr><td>复指数</td><td><span class=\"math\">f&#x27;=f+r f_s</span></td><td>加减 <span class=\"math\">f_s</span>，放回 <span class=\"math\">[-f_s/2,f_s/2)</span></td></tr><tr><td>零初相余弦</td><td><span class=\"math\">f&#x27;=\\pm f+r f_s</span></td><td>折回后还可以取绝对值</td></tr><tr><td>正弦</td><td><span class=\"math\">\\sin(-\\omega n)=-\\sin(\\omega n)</span></td><td>变成正频率时保留负号</td></tr></tbody></table></div><p>取 <span class=\"math\">f_s=1000</span> Hz。<span class=\"math\">750</span> Hz 变成 <span class=\"math\">1.5\\pi</span>，减去 <span class=\"math\">2\\pi</span> 后为 <span class=\"math\">-0.5\\pi</span>。所以 <span class=\"math\">750</span> Hz 和 <span class=\"math\">250</span> Hz 的零初相余弦相同，正弦则互为相反数。</p><figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 744 160\" role=\"img\" aria-label=\"每秒采样 1000 次，250 Hz 与 750 Hz 余弦在整数采样点上完全重合\"><line x1=\"45\" y1=\"91\" x2=\"704\" y2=\"91\" stroke=\"#647899\" stroke-width=\"1.5\" stroke-dasharray=\"none\"/><polyline points=\"50.00,41.00 50.80,41.01 51.60,41.02 52.40,41.06 53.20,41.10 54.00,41.15 54.80,41.22 55.60,41.30 56.40,41.39 57.20,41.50 58.00,41.62 58.80,41.74 59.60,41.89 60.40,42.04 61.20,42.20 62.00,42.38 62.80,42.57 63.60,42.77 64.40,42.99 65.20,43.21 66.00,43.45 66.80,43.70 67.60,43.96 68.40,44.23 69.20,44.51 70.00,44.81 70.80,45.11 71.60,45.43 72.40,45.76 73.20,46.10 74.00,46.45 74.80,46.81 75.60,47.18 76.40,47.57 77.20,47.96 78.00,48.37 78.80,48.78 79.60,49.21 80.40,49.65 81.20,50.09 82.00,50.55 82.80,51.02 83.60,51.49 84.40,51.98 85.20,52.47 86.00,52.98 86.80,53.49 87.60,54.02 88.40,54.55 89.20,55.09 90.00,55.64 90.80,56.20 91.60,56.77 92.40,57.35 93.20,57.93 94.00,58.53 94.80,59.13 95.60,59.74 96.40,60.35 97.20,60.98 98.00,61.61 98.80,62.25 99.60,62.90 100.40,63.55 101.20,64.21 102.00,64.88 102.80,65.55 103.60,66.23 104.40,66.91 105.20,67.60 106.00,68.30 106.80,69.00 107.60,69.71 108.40,70.42 109.20,71.14 110.00,71.87 110.80,72.59 111.60,73.33 112.40,74.06 113.20,74.80 114.00,75.55 114.80,76.30 115.60,77.05 116.40,77.81 117.20,78.57 118.00,79.33 118.80,80.09 119.60,80.86 120.40,81.63 121.20,82.40 122.00,83.18 122.80,83.95 123.60,84.73 124.40,85.51 125.20,86.29 126.00,87.08 126.80,87.86 127.60,88.64 128.40,89.43 129.20,90.21 130.00,91.00 130.80,91.79 131.60,92.57 132.40,93.36 133.20,94.14 134.00,94.92 134.80,95.71 135.60,96.49 136.40,97.27 137.20,98.05 138.00,98.82 138.80,99.60 139.60,100.37 140.40,101.14 141.20,101.91 142.00,102.67 142.80,103.43 143.60,104.19 144.40,104.95 145.20,105.70 146.00,106.45 146.80,107.20 147.60,107.94 148.40,108.67 149.20,109.41 150.00,110.13 150.80,110.86 151.60,111.58 152.40,112.29 153.20,113.00 154.00,113.70 154.80,114.40 155.60,115.09 156.40,115.77 157.20,116.45 158.00,117.12 158.80,117.79 159.60,118.45 160.40,119.10 161.20,119.75 162.00,120.39 162.80,121.02 163.60,121.65 164.40,122.26 165.20,122.87 166.00,123.47 166.80,124.07 167.60,124.65 168.40,125.23 169.20,125.80 170.00,126.36 170.80,126.91 171.60,127.45 172.40,127.98 173.20,128.51 174.00,129.02 174.80,129.53 175.60,130.02 176.40,130.51 177.20,130.98 178.00,131.45 178.80,131.91 179.60,132.35 180.40,132.79 181.20,133.22 182.00,133.63 182.80,134.04 183.60,134.43 184.40,134.82 185.20,135.19 186.00,135.55 186.80,135.90 187.60,136.24 188.40,136.57 189.20,136.89 190.00,137.19 190.80,137.49 191.60,137.77 192.40,138.04 193.20,138.30 194.00,138.55 194.80,138.79 195.60,139.01 196.40,139.23 197.20,139.43 198.00,139.62 198.80,139.80 199.60,139.96 200.40,140.11 201.20,140.26 202.00,140.38 202.80,140.50 203.60,140.61 204.40,140.70 205.20,140.78 206.00,140.85 206.80,140.90 207.60,140.94 208.40,140.98 209.20,140.99 210.00,141.00 210.80,140.99 211.60,140.98 212.40,140.94 213.20,140.90 214.00,140.85 214.80,140.78 215.60,140.70 216.40,140.61 217.20,140.50 218.00,140.38 218.80,140.26 219.60,140.11 220.40,139.96 221.20,139.80 222.00,139.62 222.80,139.43 223.60,139.23 224.40,139.01 225.20,138.79 226.00,138.55 226.80,138.30 227.60,138.04 228.40,137.77 229.20,137.49 230.00,137.19 230.80,136.89 231.60,136.57 232.40,136.24 233.20,135.90 234.00,135.55 234.80,135.19 235.60,134.82 236.40,134.43 237.20,134.04 238.00,133.63 238.80,133.22 239.60,132.79 240.40,132.35 241.20,131.91 242.00,131.45 242.80,130.98 243.60,130.51 244.40,130.02 245.20,129.53 246.00,129.02 246.80,128.51 247.60,127.98 248.40,127.45 249.20,126.91 250.00,126.36 250.80,125.80 251.60,125.23 252.40,124.65 253.20,124.07 254.00,123.47 254.80,122.87 255.60,122.26 256.40,121.65 257.20,121.02 258.00,120.39 258.80,119.75 259.60,119.10 260.40,118.45 261.20,117.79 262.00,117.12 262.80,116.45 263.60,115.77 264.40,115.09 265.20,114.40 266.00,113.70 266.80,113.00 267.60,112.29 268.40,111.58 269.20,110.86 270.00,110.13 270.80,109.41 271.60,108.67 272.40,107.94 273.20,107.20 274.00,106.45 274.80,105.70 275.60,104.95 276.40,104.19 277.20,103.43 278.00,102.67 278.80,101.91 279.60,101.14 280.40,100.37 281.20,99.60 282.00,98.82 282.80,98.05 283.60,97.27 284.40,96.49 285.20,95.71 286.00,94.92 286.80,94.14 287.60,93.36 288.40,92.57 289.20,91.79 290.00,91.00 290.80,90.21 291.60,89.43 292.40,88.64 293.20,87.86 294.00,87.08 294.80,86.29 295.60,85.51 296.40,84.73 297.20,83.95 298.00,83.18 298.80,82.40 299.60,81.63 300.40,80.86 301.20,80.09 302.00,79.33 302.80,78.57 303.60,77.81 304.40,77.05 305.20,76.30 306.00,75.55 306.80,74.80 307.60,74.06 308.40,73.33 309.20,72.59 310.00,71.87 310.80,71.14 311.60,70.42 312.40,69.71 313.20,69.00 314.00,68.30 314.80,67.60 315.60,66.91 316.40,66.23 317.20,65.55 318.00,64.88 318.80,64.21 319.60,63.55 320.40,62.90 321.20,62.25 322.00,61.61 322.80,60.98 323.60,60.35 324.40,59.74 325.20,59.13 326.00,58.53 326.80,57.93 327.60,57.35 328.40,56.77 329.20,56.20 330.00,55.64 330.80,55.09 331.60,54.55 332.40,54.02 333.20,53.49 334.00,52.98 334.80,52.47 335.60,51.98 336.40,51.49 337.20,51.02 338.00,50.55 338.80,50.09 339.60,49.65 340.40,49.21 341.20,48.78 342.00,48.37 342.80,47.96 343.60,47.57 344.40,47.18 345.20,46.81 346.00,46.45 346.80,46.10 347.60,45.76 348.40,45.43 349.20,45.11 350.00,44.81 350.80,44.51 351.60,44.23 352.40,43.96 353.20,43.70 354.00,43.45 354.80,43.21 355.60,42.99 356.40,42.77 357.20,42.57 358.00,42.38 358.80,42.20 359.60,42.04 360.40,41.89 361.20,41.74 362.00,41.62 362.80,41.50 363.60,41.39 364.40,41.30 365.20,41.22 366.00,41.15 366.80,41.10 367.60,41.06 368.40,41.02 369.20,41.01 370.00,41.00 370.80,41.01 371.60,41.02 372.40,41.06 373.20,41.10 374.00,41.15 374.80,41.22 375.60,41.30 376.40,41.39 377.20,41.50 378.00,41.62 378.80,41.74 379.60,41.89 380.40,42.04 381.20,42.20 382.00,42.38 382.80,42.57 383.60,42.77 384.40,42.99 385.20,43.21 386.00,43.45 386.80,43.70 387.60,43.96 388.40,44.23 389.20,44.51 390.00,44.81 390.80,45.11 391.60,45.43 392.40,45.76 393.20,46.10 394.00,46.45 394.80,46.81 395.60,47.18 396.40,47.57 397.20,47.96 398.00,48.37 398.80,48.78 399.60,49.21 400.40,49.65 401.20,50.09 402.00,50.55 402.80,51.02 403.60,51.49 404.40,51.98 405.20,52.47 406.00,52.98 406.80,53.49 407.60,54.02 408.40,54.55 409.20,55.09 410.00,55.64 410.80,56.20 411.60,56.77 412.40,57.35 413.20,57.93 414.00,58.53 414.80,59.13 415.60,59.74 416.40,60.35 417.20,60.98 418.00,61.61 418.80,62.25 419.60,62.90 420.40,63.55 421.20,64.21 422.00,64.88 422.80,65.55 423.60,66.23 424.40,66.91 425.20,67.60 426.00,68.30 426.80,69.00 427.60,69.71 428.40,70.42 429.20,71.14 430.00,71.87 430.80,72.59 431.60,73.33 432.40,74.06 433.20,74.80 434.00,75.55 434.80,76.30 435.60,77.05 436.40,77.81 437.20,78.57 438.00,79.33 438.80,80.09 439.60,80.86 440.40,81.63 441.20,82.40 442.00,83.18 442.80,83.95 443.60,84.73 444.40,85.51 445.20,86.29 446.00,87.08 446.80,87.86 447.60,88.64 448.40,89.43 449.20,90.21 450.00,91.00 450.80,91.79 451.60,92.57 452.40,93.36 453.20,94.14 454.00,94.92 454.80,95.71 455.60,96.49 456.40,97.27 457.20,98.05 458.00,98.82 458.80,99.60 459.60,100.37 460.40,101.14 461.20,101.91 462.00,102.67 462.80,103.43 463.60,104.19 464.40,104.95 465.20,105.70 466.00,106.45 466.80,107.20 467.60,107.94 468.40,108.67 469.20,109.41 470.00,110.13 470.80,110.86 471.60,111.58 472.40,112.29 473.20,113.00 474.00,113.70 474.80,114.40 475.60,115.09 476.40,115.77 477.20,116.45 478.00,117.12 478.80,117.79 479.60,118.45 480.40,119.10 481.20,119.75 482.00,120.39 482.80,121.02 483.60,121.65 484.40,122.26 485.20,122.87 486.00,123.47 486.80,124.07 487.60,124.65 488.40,125.23 489.20,125.80 490.00,126.36 490.80,126.91 491.60,127.45 492.40,127.98 493.20,128.51 494.00,129.02 494.80,129.53 495.60,130.02 496.40,130.51 497.20,130.98 498.00,131.45 498.80,131.91 499.60,132.35 500.40,132.79 501.20,133.22 502.00,133.63 502.80,134.04 503.60,134.43 504.40,134.82 505.20,135.19 506.00,135.55 506.80,135.90 507.60,136.24 508.40,136.57 509.20,136.89 510.00,137.19 510.80,137.49 511.60,137.77 512.40,138.04 513.20,138.30 514.00,138.55 514.80,138.79 515.60,139.01 516.40,139.23 517.20,139.43 518.00,139.62 518.80,139.80 519.60,139.96 520.40,140.11 521.20,140.26 522.00,140.38 522.80,140.50 523.60,140.61 524.40,140.70 525.20,140.78 526.00,140.85 526.80,140.90 527.60,140.94 528.40,140.98 529.20,140.99 530.00,141.00 530.80,140.99 531.60,140.98 532.40,140.94 533.20,140.90 534.00,140.85 534.80,140.78 535.60,140.70 536.40,140.61 537.20,140.50 538.00,140.38 538.80,140.26 539.60,140.11 540.40,139.96 541.20,139.80 542.00,139.62 542.80,139.43 543.60,139.23 544.40,139.01 545.20,138.79 546.00,138.55 546.80,138.30 547.60,138.04 548.40,137.77 549.20,137.49 550.00,137.19 550.80,136.89 551.60,136.57 552.40,136.24 553.20,135.90 554.00,135.55 554.80,135.19 555.60,134.82 556.40,134.43 557.20,134.04 558.00,133.63 558.80,133.22 559.60,132.79 560.40,132.35 561.20,131.91 562.00,131.45 562.80,130.98 563.60,130.51 564.40,130.02 565.20,129.53 566.00,129.02 566.80,128.51 567.60,127.98 568.40,127.45 569.20,126.91 570.00,126.36 570.80,125.80 571.60,125.23 572.40,124.65 573.20,124.07 574.00,123.47 574.80,122.87 575.60,122.26 576.40,121.65 577.20,121.02 578.00,120.39 578.80,119.75 579.60,119.10 580.40,118.45 581.20,117.79 582.00,117.12 582.80,116.45 583.60,115.77 584.40,115.09 585.20,114.40 586.00,113.70 586.80,113.00 587.60,112.29 588.40,111.58 589.20,110.86 590.00,110.13 590.80,109.41 591.60,108.67 592.40,107.94 593.20,107.20 594.00,106.45 594.80,105.70 595.60,104.95 596.40,104.19 597.20,103.43 598.00,102.67 598.80,101.91 599.60,101.14 600.40,100.37 601.20,99.60 602.00,98.82 602.80,98.05 603.60,97.27 604.40,96.49 605.20,95.71 606.00,94.92 606.80,94.14 607.60,93.36 608.40,92.57 609.20,91.79 610.00,91.00 610.80,90.21 611.60,89.43 612.40,88.64 613.20,87.86 614.00,87.08 614.80,86.29 615.60,85.51 616.40,84.73 617.20,83.95 618.00,83.18 618.80,82.40 619.60,81.63 620.40,80.86 621.20,80.09 622.00,79.33 622.80,78.57 623.60,77.81 624.40,77.05 625.20,76.30 626.00,75.55 626.80,74.80 627.60,74.06 628.40,73.33 629.20,72.59 630.00,71.87 630.80,71.14 631.60,70.42 632.40,69.71 633.20,69.00 634.00,68.30 634.80,67.60 635.60,66.91 636.40,66.23 637.20,65.55 638.00,64.88 638.80,64.21 639.60,63.55 640.40,62.90 641.20,62.25 642.00,61.61 642.80,60.98 643.60,60.35 644.40,59.74 645.20,59.13 646.00,58.53 646.80,57.93 647.60,57.35 648.40,56.77 649.20,56.20 650.00,55.64 650.80,55.09 651.60,54.55 652.40,54.02 653.20,53.49 654.00,52.98 654.80,52.47 655.60,51.98 656.40,51.49 657.20,51.02 658.00,50.55 658.80,50.09 659.60,49.65 660.40,49.21 661.20,48.78 662.00,48.37 662.80,47.96 663.60,47.57 664.40,47.18 665.20,46.81 666.00,46.45 666.80,46.10 667.60,45.76 668.40,45.43 669.20,45.11 670.00,44.81 670.80,44.51 671.60,44.23 672.40,43.96 673.20,43.70 674.00,43.45 674.80,43.21 675.60,42.99 676.40,42.77 677.20,42.57 678.00,42.38 678.80,42.20 679.60,42.04 680.40,41.89 681.20,41.74 682.00,41.62 682.80,41.50 683.60,41.39 684.40,41.30 685.20,41.22 686.00,41.15 686.80,41.10 687.60,41.06 688.40,41.02 689.20,41.01 690.00,41.00\" stroke=\"#184cbd\" fill=\"none\" stroke-width=\"2.5\"/><polyline points=\"50.00,41.00 50.80,41.06 51.60,41.22 52.40,41.50 53.20,41.89 54.00,42.38 54.80,42.99 55.60,43.70 56.40,44.51 57.20,45.43 58.00,46.45 58.80,47.57 59.60,48.78 60.40,50.09 61.20,51.49 62.00,52.98 62.80,54.55 63.60,56.20 64.40,57.93 65.20,59.74 66.00,61.61 66.80,63.55 67.60,65.55 68.40,67.60 69.20,69.71 70.00,71.87 70.80,74.06 71.60,76.30 72.40,78.57 73.20,80.86 74.00,83.18 74.80,85.51 75.60,87.86 76.40,90.21 77.20,92.57 78.00,94.92 78.80,97.27 79.60,99.60 80.40,101.91 81.20,104.19 82.00,106.45 82.80,108.67 83.60,110.86 84.40,113.00 85.20,115.09 86.00,117.12 86.80,119.10 87.60,121.02 88.40,122.87 89.20,124.65 90.00,126.36 90.80,127.98 91.60,129.53 92.40,130.98 93.20,132.35 94.00,133.63 94.80,134.82 95.60,135.90 96.40,136.89 97.20,137.77 98.00,138.55 98.80,139.23 99.60,139.80 100.40,140.26 101.20,140.61 102.00,140.85 102.80,140.98 103.60,140.99 104.40,140.90 105.20,140.70 106.00,140.38 106.80,139.96 107.60,139.43 108.40,138.79 109.20,138.04 110.00,137.19 110.80,136.24 111.60,135.19 112.40,134.04 113.20,132.79 114.00,131.45 114.80,130.02 115.60,128.51 116.40,126.91 117.20,125.23 118.00,123.47 118.80,121.65 119.60,119.75 120.40,117.79 121.20,115.77 122.00,113.70 122.80,111.58 123.60,109.41 124.40,107.20 125.20,104.95 126.00,102.67 126.80,100.37 127.60,98.05 128.40,95.71 129.20,93.36 130.00,91.00 130.80,88.64 131.60,86.29 132.40,83.95 133.20,81.63 134.00,79.33 134.80,77.05 135.60,74.80 136.40,72.59 137.20,70.42 138.00,68.30 138.80,66.23 139.60,64.21 140.40,62.25 141.20,60.35 142.00,58.53 142.80,56.77 143.60,55.09 144.40,53.49 145.20,51.98 146.00,50.55 146.80,49.21 147.60,47.96 148.40,46.81 149.20,45.76 150.00,44.81 150.80,43.96 151.60,43.21 152.40,42.57 153.20,42.04 154.00,41.62 154.80,41.30 155.60,41.10 156.40,41.01 157.20,41.02 158.00,41.15 158.80,41.39 159.60,41.74 160.40,42.20 161.20,42.77 162.00,43.45 162.80,44.23 163.60,45.11 164.40,46.10 165.20,47.18 166.00,48.37 166.80,49.65 167.60,51.02 168.40,52.47 169.20,54.02 170.00,55.64 170.80,57.35 171.60,59.13 172.40,60.98 173.20,62.90 174.00,64.88 174.80,66.91 175.60,69.00 176.40,71.14 177.20,73.33 178.00,75.55 178.80,77.81 179.60,80.09 180.40,82.40 181.20,84.73 182.00,87.08 182.80,89.43 183.60,91.79 184.40,94.14 185.20,96.49 186.00,98.82 186.80,101.14 187.60,103.43 188.40,105.70 189.20,107.94 190.00,110.13 190.80,112.29 191.60,114.40 192.40,116.45 193.20,118.45 194.00,120.39 194.80,122.26 195.60,124.07 196.40,125.80 197.20,127.45 198.00,129.02 198.80,130.51 199.60,131.91 200.40,133.22 201.20,134.43 202.00,135.55 202.80,136.57 203.60,137.49 204.40,138.30 205.20,139.01 206.00,139.62 206.80,140.11 207.60,140.50 208.40,140.78 209.20,140.94 210.00,141.00 210.80,140.94 211.60,140.78 212.40,140.50 213.20,140.11 214.00,139.62 214.80,139.01 215.60,138.30 216.40,137.49 217.20,136.57 218.00,135.55 218.80,134.43 219.60,133.22 220.40,131.91 221.20,130.51 222.00,129.02 222.80,127.45 223.60,125.80 224.40,124.07 225.20,122.26 226.00,120.39 226.80,118.45 227.60,116.45 228.40,114.40 229.20,112.29 230.00,110.13 230.80,107.94 231.60,105.70 232.40,103.43 233.20,101.14 234.00,98.82 234.80,96.49 235.60,94.14 236.40,91.79 237.20,89.43 238.00,87.08 238.80,84.73 239.60,82.40 240.40,80.09 241.20,77.81 242.00,75.55 242.80,73.33 243.60,71.14 244.40,69.00 245.20,66.91 246.00,64.88 246.80,62.90 247.60,60.98 248.40,59.13 249.20,57.35 250.00,55.64 250.80,54.02 251.60,52.47 252.40,51.02 253.20,49.65 254.00,48.37 254.80,47.18 255.60,46.10 256.40,45.11 257.20,44.23 258.00,43.45 258.80,42.77 259.60,42.20 260.40,41.74 261.20,41.39 262.00,41.15 262.80,41.02 263.60,41.01 264.40,41.10 265.20,41.30 266.00,41.62 266.80,42.04 267.60,42.57 268.40,43.21 269.20,43.96 270.00,44.81 270.80,45.76 271.60,46.81 272.40,47.96 273.20,49.21 274.00,50.55 274.80,51.98 275.60,53.49 276.40,55.09 277.20,56.77 278.00,58.53 278.80,60.35 279.60,62.25 280.40,64.21 281.20,66.23 282.00,68.30 282.80,70.42 283.60,72.59 284.40,74.80 285.20,77.05 286.00,79.33 286.80,81.63 287.60,83.95 288.40,86.29 289.20,88.64 290.00,91.00 290.80,93.36 291.60,95.71 292.40,98.05 293.20,100.37 294.00,102.67 294.80,104.95 295.60,107.20 296.40,109.41 297.20,111.58 298.00,113.70 298.80,115.77 299.60,117.79 300.40,119.75 301.20,121.65 302.00,123.47 302.80,125.23 303.60,126.91 304.40,128.51 305.20,130.02 306.00,131.45 306.80,132.79 307.60,134.04 308.40,135.19 309.20,136.24 310.00,137.19 310.80,138.04 311.60,138.79 312.40,139.43 313.20,139.96 314.00,140.38 314.80,140.70 315.60,140.90 316.40,140.99 317.20,140.98 318.00,140.85 318.80,140.61 319.60,140.26 320.40,139.80 321.20,139.23 322.00,138.55 322.80,137.77 323.60,136.89 324.40,135.90 325.20,134.82 326.00,133.63 326.80,132.35 327.60,130.98 328.40,129.53 329.20,127.98 330.00,126.36 330.80,124.65 331.60,122.87 332.40,121.02 333.20,119.10 334.00,117.12 334.80,115.09 335.60,113.00 336.40,110.86 337.20,108.67 338.00,106.45 338.80,104.19 339.60,101.91 340.40,99.60 341.20,97.27 342.00,94.92 342.80,92.57 343.60,90.21 344.40,87.86 345.20,85.51 346.00,83.18 346.80,80.86 347.60,78.57 348.40,76.30 349.20,74.06 350.00,71.87 350.80,69.71 351.60,67.60 352.40,65.55 353.20,63.55 354.00,61.61 354.80,59.74 355.60,57.93 356.40,56.20 357.20,54.55 358.00,52.98 358.80,51.49 359.60,50.09 360.40,48.78 361.20,47.57 362.00,46.45 362.80,45.43 363.60,44.51 364.40,43.70 365.20,42.99 366.00,42.38 366.80,41.89 367.60,41.50 368.40,41.22 369.20,41.06 370.00,41.00 370.80,41.06 371.60,41.22 372.40,41.50 373.20,41.89 374.00,42.38 374.80,42.99 375.60,43.70 376.40,44.51 377.20,45.43 378.00,46.45 378.80,47.57 379.60,48.78 380.40,50.09 381.20,51.49 382.00,52.98 382.80,54.55 383.60,56.20 384.40,57.93 385.20,59.74 386.00,61.61 386.80,63.55 387.60,65.55 388.40,67.60 389.20,69.71 390.00,71.87 390.80,74.06 391.60,76.30 392.40,78.57 393.20,80.86 394.00,83.18 394.80,85.51 395.60,87.86 396.40,90.21 397.20,92.57 398.00,94.92 398.80,97.27 399.60,99.60 400.40,101.91 401.20,104.19 402.00,106.45 402.80,108.67 403.60,110.86 404.40,113.00 405.20,115.09 406.00,117.12 406.80,119.10 407.60,121.02 408.40,122.87 409.20,124.65 410.00,126.36 410.80,127.98 411.60,129.53 412.40,130.98 413.20,132.35 414.00,133.63 414.80,134.82 415.60,135.90 416.40,136.89 417.20,137.77 418.00,138.55 418.80,139.23 419.60,139.80 420.40,140.26 421.20,140.61 422.00,140.85 422.80,140.98 423.60,140.99 424.40,140.90 425.20,140.70 426.00,140.38 426.80,139.96 427.60,139.43 428.40,138.79 429.20,138.04 430.00,137.19 430.80,136.24 431.60,135.19 432.40,134.04 433.20,132.79 434.00,131.45 434.80,130.02 435.60,128.51 436.40,126.91 437.20,125.23 438.00,123.47 438.80,121.65 439.60,119.75 440.40,117.79 441.20,115.77 442.00,113.70 442.80,111.58 443.60,109.41 444.40,107.20 445.20,104.95 446.00,102.67 446.80,100.37 447.60,98.05 448.40,95.71 449.20,93.36 450.00,91.00 450.80,88.64 451.60,86.29 452.40,83.95 453.20,81.63 454.00,79.33 454.80,77.05 455.60,74.80 456.40,72.59 457.20,70.42 458.00,68.30 458.80,66.23 459.60,64.21 460.40,62.25 461.20,60.35 462.00,58.53 462.80,56.77 463.60,55.09 464.40,53.49 465.20,51.98 466.00,50.55 466.80,49.21 467.60,47.96 468.40,46.81 469.20,45.76 470.00,44.81 470.80,43.96 471.60,43.21 472.40,42.57 473.20,42.04 474.00,41.62 474.80,41.30 475.60,41.10 476.40,41.01 477.20,41.02 478.00,41.15 478.80,41.39 479.60,41.74 480.40,42.20 481.20,42.77 482.00,43.45 482.80,44.23 483.60,45.11 484.40,46.10 485.20,47.18 486.00,48.37 486.80,49.65 487.60,51.02 488.40,52.47 489.20,54.02 490.00,55.64 490.80,57.35 491.60,59.13 492.40,60.98 493.20,62.90 494.00,64.88 494.80,66.91 495.60,69.00 496.40,71.14 497.20,73.33 498.00,75.55 498.80,77.81 499.60,80.09 500.40,82.40 501.20,84.73 502.00,87.08 502.80,89.43 503.60,91.79 504.40,94.14 505.20,96.49 506.00,98.82 506.80,101.14 507.60,103.43 508.40,105.70 509.20,107.94 510.00,110.13 510.80,112.29 511.60,114.40 512.40,116.45 513.20,118.45 514.00,120.39 514.80,122.26 515.60,124.07 516.40,125.80 517.20,127.45 518.00,129.02 518.80,130.51 519.60,131.91 520.40,133.22 521.20,134.43 522.00,135.55 522.80,136.57 523.60,137.49 524.40,138.30 525.20,139.01 526.00,139.62 526.80,140.11 527.60,140.50 528.40,140.78 529.20,140.94 530.00,141.00 530.80,140.94 531.60,140.78 532.40,140.50 533.20,140.11 534.00,139.62 534.80,139.01 535.60,138.30 536.40,137.49 537.20,136.57 538.00,135.55 538.80,134.43 539.60,133.22 540.40,131.91 541.20,130.51 542.00,129.02 542.80,127.45 543.60,125.80 544.40,124.07 545.20,122.26 546.00,120.39 546.80,118.45 547.60,116.45 548.40,114.40 549.20,112.29 550.00,110.13 550.80,107.94 551.60,105.70 552.40,103.43 553.20,101.14 554.00,98.82 554.80,96.49 555.60,94.14 556.40,91.79 557.20,89.43 558.00,87.08 558.80,84.73 559.60,82.40 560.40,80.09 561.20,77.81 562.00,75.55 562.80,73.33 563.60,71.14 564.40,69.00 565.20,66.91 566.00,64.88 566.80,62.90 567.60,60.98 568.40,59.13 569.20,57.35 570.00,55.64 570.80,54.02 571.60,52.47 572.40,51.02 573.20,49.65 574.00,48.37 574.80,47.18 575.60,46.10 576.40,45.11 577.20,44.23 578.00,43.45 578.80,42.77 579.60,42.20 580.40,41.74 581.20,41.39 582.00,41.15 582.80,41.02 583.60,41.01 584.40,41.10 585.20,41.30 586.00,41.62 586.80,42.04 587.60,42.57 588.40,43.21 589.20,43.96 590.00,44.81 590.80,45.76 591.60,46.81 592.40,47.96 593.20,49.21 594.00,50.55 594.80,51.98 595.60,53.49 596.40,55.09 597.20,56.77 598.00,58.53 598.80,60.35 599.60,62.25 600.40,64.21 601.20,66.23 602.00,68.30 602.80,70.42 603.60,72.59 604.40,74.80 605.20,77.05 606.00,79.33 606.80,81.63 607.60,83.95 608.40,86.29 609.20,88.64 610.00,91.00 610.80,93.36 611.60,95.71 612.40,98.05 613.20,100.37 614.00,102.67 614.80,104.95 615.60,107.20 616.40,109.41 617.20,111.58 618.00,113.70 618.80,115.77 619.60,117.79 620.40,119.75 621.20,121.65 622.00,123.47 622.80,125.23 623.60,126.91 624.40,128.51 625.20,130.02 626.00,131.45 626.80,132.79 627.60,134.04 628.40,135.19 629.20,136.24 630.00,137.19 630.80,138.04 631.60,138.79 632.40,139.43 633.20,139.96 634.00,140.38 634.80,140.70 635.60,140.90 636.40,140.99 637.20,140.98 638.00,140.85 638.80,140.61 639.60,140.26 640.40,139.80 641.20,139.23 642.00,138.55 642.80,137.77 643.60,136.89 644.40,135.90 645.20,134.82 646.00,133.63 646.80,132.35 647.60,130.98 648.40,129.53 649.20,127.98 650.00,126.36 650.80,124.65 651.60,122.87 652.40,121.02 653.20,119.10 654.00,117.12 654.80,115.09 655.60,113.00 656.40,110.86 657.20,108.67 658.00,106.45 658.80,104.19 659.60,101.91 660.40,99.60 661.20,97.27 662.00,94.92 662.80,92.57 663.60,90.21 664.40,87.86 665.20,85.51 666.00,83.18 666.80,80.86 667.60,78.57 668.40,76.30 669.20,74.06 670.00,71.87 670.80,69.71 671.60,67.60 672.40,65.55 673.20,63.55 674.00,61.61 674.80,59.74 675.60,57.93 676.40,56.20 677.20,54.55 678.00,52.98 678.80,51.49 679.60,50.09 680.40,48.78 681.20,47.57 682.00,46.45 682.80,45.43 683.60,44.51 684.40,43.70 685.20,42.99 686.00,42.38 686.80,41.89 687.60,41.50 688.40,41.22 689.20,41.06 690.00,41.00\" stroke=\"#b3420c\" fill=\"none\" stroke-width=\"2.5\"/><line x1=\"50\" y1=\"91\" x2=\"50\" y2=\"41.0\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"50\" cy=\"41.0\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"63\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">0</text><line x1=\"130\" y1=\"91\" x2=\"130\" y2=\"91.0\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"130\" cy=\"91.0\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"143\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">1</text><line x1=\"210\" y1=\"91\" x2=\"210\" y2=\"141.0\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"210\" cy=\"141.0\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"223\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">2</text><line x1=\"290\" y1=\"91\" x2=\"290\" y2=\"91.00000000000001\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"290\" cy=\"91.00000000000001\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"303\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">3</text><line x1=\"370\" y1=\"91\" x2=\"370\" y2=\"41.0\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"370\" cy=\"41.0\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"383\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">4</text><line x1=\"450\" y1=\"91\" x2=\"450\" y2=\"90.99999999999999\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"450\" cy=\"90.99999999999999\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"463\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">5</text><line x1=\"530\" y1=\"91\" x2=\"530\" y2=\"141.0\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"530\" cy=\"141.0\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"543\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">6</text><line x1=\"610\" y1=\"91\" x2=\"610\" y2=\"91.00000000000003\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"610\" cy=\"91.00000000000003\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"623\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">7</text><line x1=\"690\" y1=\"91\" x2=\"690\" y2=\"41.0\" stroke=\"#182c4c\" stroke-width=\"1.2\" stroke-dasharray=\"3 4\"/><circle cx=\"690\" cy=\"41.0\" r=\"4.6\" fill=\"#182c4c\"/><text x=\"703\" y=\"110\" font-size=\"15\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">8</text><text x=\"36\" y=\"23\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"700\" text-anchor=\"start\">余弦波形</text><line x1=\"205\" y1=\"17\" x2=\"247\" y2=\"17\" stroke=\"#184cbd\" stroke-width=\"3\" stroke-dasharray=\"none\"/><text x=\"259\" y=\"23\" font-size=\"17\" fill=\"#184cbd\" font-weight=\"600\" text-anchor=\"start\">250 Hz</text><line x1=\"365\" y1=\"17\" x2=\"407\" y2=\"17\" stroke=\"#b3420c\" stroke-width=\"3\" stroke-dasharray=\"none\"/><text x=\"419\" y=\"23\" font-size=\"17\" fill=\"#b3420c\" font-weight=\"600\" text-anchor=\"start\">750 Hz</text><text x=\"697\" y=\"23\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"600\" text-anchor=\"end\">●  采样值 x(n)</text><text x=\"717\" y=\"98\" font-size=\"18\" fill=\"#182c4c\" font-weight=\"500\" text-anchor=\"middle\">n</text></svg></figure><h2>02　求离散周期，先把 <span class=\"math\">\\omega</span> 除以 <span class=\"math\">2\\pi</span></h2><div class=\"math display\">e^{j\\omega(n+N_0)}=e^{j\\omega n}\\quad\\Longleftrightarrow\\quad \\omega N_0=2\\pi r</div><p>若 <span class=\"math\">\\omega/(2\\pi)=p/q</span> 已约成最简分数，复指数的最小正周期就是 <span class=\"math\">q</span>。多个周期分量相加可用最小公倍数找公共周期，再查是否相消。</p><div class=\"btwrap\"><table><thead><tr><th>题干</th><th>算一行</th><th>结果</th></tr></thead><tbody><tr><td><span class=\"math\">e^{j0.5\\pi n}</span></td><td><span class=\"math\">0.5\\pi/(2\\pi)=1/4</span></td><td>周期 4</td></tr><tr><td><span class=\"math\">e^{j0.5n}</span></td><td><span class=\"math\">0.5/(2\\pi)=1/(4\\pi)</span> 为无理数</td><td>没有整数周期</td></tr></tbody></table></div><p class=\"check\">若题目写 <span class=\"math\">\\cos(\\tfrac\\pi4 nT)</span>，已经带 <span class=\"math\">T</span>，<span class=\"math\">\\pi/4</span> 是每秒的角频率。写 <span class=\"math\">\\cos(\\tfrac\\pi4 n)</span> 才是每拍走 <span class=\"math\">\\pi/4</span>。找等价模拟角频率用 <span class=\"math\">\\Omega&#x27;=\\pm\\Omega+2\\pi r f_s</span>。</p>"
+  },
+  {
+    "title": "采样、频谱复制与重建",
+    "ref": "第 1 章 36–58 页 · 第 2 章 22–28 页",
+    "group": "频率 06",
+    "body": "<p class=\"cue\">先在频率轴上标出原谱两端，再画相邻的一份。横轴若是 <span class=\"math\">\\Omega</span>，副本间隔 <span class=\"math\">\\Omega_s=2\\pi f_s</span>。横轴若是 <span class=\"math\">\\omega</span>，副本间隔固定为 <span class=\"math\">2\\pi</span>。</p><h2>01　同一批样本，两根频率轴</h2><p>取 <span class=\"math\">x(n)=x_c(nT)</span>，用单位冲激串表示采样信号 <span class=\"math\">x_s(t)=\\sum_n x(n)\\delta(t-nT)</span>。</p><div class=\"math display\">X_s(j\\Omega)=\\sum_{n=-\\infty}^{\\infty}x(n)e^{-j\\Omega nT}=\\frac1T\\sum_{r=-\\infty}^{\\infty}X_c\\!\\left(j(\\Omega-r\\Omega_s)\\right)</div><div class=\"math display\">X(e^{j\\omega})=X_s(j\\Omega)\\big|_{\\Omega=\\omega/T}=\\frac1T\\sum_{r=-\\infty}^{\\infty}X_c\\!\\left(j\\frac{\\omega-2\\pi r}{T}\\right)</div><p>画连续谱形状时，端点乘 <span class=\"math\">T</span>，高度乘 <span class=\"math\">1/T</span>，每隔 <span class=\"math\">2\\pi</span> 复制，重合处相加。例，单边三角谱 <span class=\"math\">[\\Omega_1,\\Omega_2]</span> 在 <span class=\"math\">T=\\pi/\\Omega_2</span> 时搬到 <span class=\"math\">[\\pi\\Omega_1/\\Omega_2,\\pi]</span>。</p><figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 744 159\" role=\"img\" aria-label=\"单位采样后，三份频谱间隔 2π，相邻端点为 b 和 2π−b\"><polyline points=\"47.00,104.00 130.00,35.00 213.00,104.00\" stroke=\"#08786e\" fill=\"#d7f1ee\" stroke-width=\"2.6\"/><line x1=\"130\" y1=\"35\" x2=\"130\" y2=\"108\" stroke=\"#08786e\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"130\" y=\"126\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"600\" text-anchor=\"middle\">−2π</text><polyline points=\"287.00,104.00 370.00,35.00 453.00,104.00\" stroke=\"#184cbd\" fill=\"#dde8ff\" stroke-width=\"2.6\"/><line x1=\"370\" y1=\"35\" x2=\"370\" y2=\"108\" stroke=\"#184cbd\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"370\" y=\"126\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"600\" text-anchor=\"middle\">0</text><polyline points=\"527.00,104.00 610.00,35.00 693.00,104.00\" stroke=\"#08786e\" fill=\"#d7f1ee\" stroke-width=\"2.6\"/><line x1=\"610\" y1=\"35\" x2=\"610\" y2=\"108\" stroke=\"#08786e\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/><text x=\"610\" y=\"126\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"600\" text-anchor=\"middle\">2π</text><line x1=\"20\" y1=\"104\" x2=\"718\" y2=\"104\" stroke=\"#647899\" stroke-width=\"1.5\" stroke-dasharray=\"none\"/><text x=\"727\" y=\"110\" font-size=\"18\" fill=\"#182c4c\" font-weight=\"700\" text-anchor=\"middle\">ω</text><text x=\"287\" y=\"126\" font-size=\"17\" fill=\"#b3420c\" font-weight=\"600\" text-anchor=\"middle\">−b</text><text x=\"453\" y=\"126\" font-size=\"17\" fill=\"#b3420c\" font-weight=\"600\" text-anchor=\"middle\">b</text><text x=\"527\" y=\"126\" font-size=\"17\" fill=\"#b3420c\" font-weight=\"600\" text-anchor=\"middle\">2π−b</text><text x=\"370\" y=\"21\" font-size=\"17\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">原谱缩放后</text><text x=\"130\" y=\"21\" font-size=\"17\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">左移 2π</text><text x=\"610\" y=\"21\" font-size=\"17\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">右移 2π</text><text x=\"370\" y=\"150\" font-size=\"16\" fill=\"#182c4c\" font-weight=\"600\" text-anchor=\"middle\">基带示意    b = Ωmax T</text></svg></figure><h2>02　带宽决定是否相撞</h2><p>对最高频率为 <span class=\"math\">f_{\\max}</span> 的基带信号，要让右边第一份的左端 <span class=\"math\">f_s-f_{\\max}</span> 不低于原谱右端，需 <span class=\"math\">f_s\\ge2f_{\\max}</span>，即 <span class=\"math\">T\\le\\pi/\\Omega_{\\max}</span>。边界若有谱线，取严格大于以避免退化。</p><div class=\"btwrap\"><table><thead><tr><th>名称</th><th>数值</th><th>给谁定的</th></tr></thead><tbody><tr><td>奈奎斯特采样率</td><td><span class=\"math\">2f_{\\max}</span></td><td>给信号定最低基带采样率</td></tr><tr><td>奈奎斯特频率</td><td><span class=\"math\">f_s/2</span></td><td>给采样器定主频带上界</td></tr></tbody></table></div><h2>03　理想重建只留下中间一份</h2><p>无混叠时，在 <span class=\"math\">|\\Omega|&lt;\\pi/T</span> 内取增益 <span class=\"math\">T</span> 抵消采样的 <span class=\"math\">1/T</span>，带外置零。时域等价于</p><div class=\"math display\">x_c(t)=\\sum_{n=-\\infty}^{\\infty}x(n)\\operatorname{sinc}\\!\\left(\\frac{t-nT}{T}\\right),\\qquad\\operatorname{sinc}(v)=\\frac{\\sin\\pi v}{\\pi v}.</div><p class=\"check\">双边实带通信号还要检查正负频带的副本。仅知道带宽 <span class=\"math\">B</span>，直接取 <span class=\"math\">f_s=2B</span> 不一定可行。第 16 页给出带通频段的检验例。</p>"
+  },
+  {
+    "title": "采样后再低通，周期怎样取",
+    "ref": "第 1 章 48–58 页 · 第 6 章 3–14 页",
+    "group": "应用 07",
+    "body": "<p class=\"cue\">原题　2013–14 三　原谱在 <span class=\"math\">|\\Omega|\\ge\\Omega_N</span> 为零。每隔 <span class=\"math\">T</span> 采样，经理想数字低通 <span class=\"math\">|\\omega|\\le\\omega_c</span> 后按同样的 <span class=\"math\">T</span> 理想重建。设 <span class=\"math\">0&lt;\\omega_c&lt;\\pi</span>。</p><h2>先把三个端点都换到 <span class=\"math\">\\omega</span> 轴</h2><p>原谱右端 <span class=\"math\">b=\\Omega_N T</span>，数字低通右端 <span class=\"math\">\\omega_c</span>，右侧副本左端 <span class=\"math\">2\\pi-b</span>。</p><figure><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 744 175\" role=\"img\" aria-label=\"保护整条频谱和只保护低频部分时，端点的位置不同\"><text x=\"16\" y=\"45\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"700\" text-anchor=\"start\">① 全通过</text><rect x=\"154\" y=\"23\" width=\"95\" height=\"27\" fill=\"#dae6fc\"/><rect x=\"569\" y=\"23\" width=\"95\" height=\"27\" fill=\"#f9ddcb\"/><line x1=\"154\" y1=\"50\" x2=\"688\" y2=\"50\" stroke=\"#182c4c\" stroke-width=\"1.5\" stroke-dasharray=\"none\"/><line x1=\"154\" y1=\"21\" x2=\"280\" y2=\"21\" stroke=\"#08786e\" stroke-width=\"4\" stroke-dasharray=\"none\"/><line x1=\"280\" y1=\"21\" x2=\"280\" y2=\"52\" stroke=\"#08786e\" stroke-width=\"2\" stroke-dasharray=\"none\"/><text x=\"217.0\" y=\"15\" font-size=\"15\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">通带</text><text x=\"280\" y=\"74\" font-size=\"16\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">ωc</text><text x=\"249\" y=\"74\" font-size=\"17\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">b</text><text x=\"569\" y=\"74\" font-size=\"16\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">2π−b</text><text x=\"154\" y=\"74\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">0</text><text x=\"409\" y=\"74\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">π</text><text x=\"664\" y=\"74\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">2π</text><text x=\"700\" y=\"55\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"500\" text-anchor=\"middle\">ω</text><text x=\"201.5\" y=\"43\" font-size=\"16\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">原谱</text><text x=\"616.5\" y=\"43\" font-size=\"16\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">副本</text><text x=\"16\" y=\"128\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"700\" text-anchor=\"start\">② 只留低频</text><rect x=\"154\" y=\"106\" width=\"210\" height=\"27\" fill=\"#dae6fc\"/><rect x=\"454\" y=\"106\" width=\"210\" height=\"27\" fill=\"#f9ddcb\"/><line x1=\"154\" y1=\"133\" x2=\"688\" y2=\"133\" stroke=\"#182c4c\" stroke-width=\"1.5\" stroke-dasharray=\"none\"/><line x1=\"154\" y1=\"104\" x2=\"280\" y2=\"104\" stroke=\"#08786e\" stroke-width=\"4\" stroke-dasharray=\"none\"/><line x1=\"280\" y1=\"104\" x2=\"280\" y2=\"135\" stroke=\"#08786e\" stroke-width=\"2\" stroke-dasharray=\"none\"/><text x=\"217.0\" y=\"98\" font-size=\"15\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">通带</text><text x=\"280\" y=\"157\" font-size=\"16\" fill=\"#08786e\" font-weight=\"700\" text-anchor=\"middle\">ωc</text><text x=\"364\" y=\"157\" font-size=\"17\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">b</text><text x=\"454\" y=\"157\" font-size=\"16\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">2π−b</text><text x=\"154\" y=\"157\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">0</text><text x=\"409\" y=\"157\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">π</text><text x=\"664\" y=\"157\" font-size=\"16\" fill=\"#647899\" font-weight=\"500\" text-anchor=\"middle\">2π</text><text x=\"700\" y=\"138\" font-size=\"17\" fill=\"#182c4c\" font-weight=\"500\" text-anchor=\"middle\">ω</text><text x=\"259.0\" y=\"126\" font-size=\"16\" fill=\"#184cbd\" font-weight=\"700\" text-anchor=\"middle\">原谱</text><text x=\"559.0\" y=\"126\" font-size=\"16\" fill=\"#b3420c\" font-weight=\"700\" text-anchor=\"middle\">副本</text></svg></figure><h2>①　要求 <span class=\"math\">y_c(t)=x_c(t)</span></h2><p>要让原谱全部通过，右端不能超出低通。此时 <span class=\"math\">b\\le\\omega_c&lt;\\pi</span>，副本也不会进入。</p><div class=\"math display\">\\Omega_N T\\le\\omega_c\\quad\\Longrightarrow\\quad T_{\\max}=\\frac{\\omega_c}{\\Omega_N}</div><h2>②　要求系统对原信号起低通作用</h2><p>原谱要伸到截止点，且副本不能进入保留的区间。即使通带外已经重叠，只要那里会被清零，输出的低频部分仍然正确。</p><div class=\"math display\">b\\ge\\omega_c,\\quad 2\\pi-b\\ge\\omega_c\\quad\\Longrightarrow\\quad \\frac{\\omega_c}{\\Omega_N}\\le T\\le\\frac{2\\pi-\\omega_c}{\\Omega_N}</div><p>左端取等时恰好全通过。若要求实际削去一段频带，左端取严格大于。题设原谱在边界为零，右端可相切。</p><h2>③　<span class=\"math\">f_s=20</span> kHz，等效模拟截止频率为 <span class=\"math\">3</span> kHz</h2><div class=\"math display\">\\omega_c=\\frac{2\\pi\\cdot3000}{20000}=0.3\\pi,\\quad T=\\frac1{20000}\\ \\mathrm{s}</div><p>把 <span class=\"math\">\\omega_c\\le\\Omega_N T\\le2\\pi-\\omega_c</span> 同除以 <span class=\"math\">T</span>，边界为 <span class=\"math\">6000\\pi</span> 与 <span class=\"math\">34000\\pi</span> rad/s，即 <span class=\"math\">3</span> 与 <span class=\"math\">17</span> kHz。若要求确实滤去高频且两侧都留余量，写 <span class=\"math\">6000\\pi&lt;\\Omega_N&lt;34000\\pi</span>。</p><p class=\"check\">若题目另要求采样本身全频段无混叠，再加 <span class=\"math\">\\Omega_N T\\le\\pi</span>，上限就缩到 <span class=\"math\">10</span> kHz。先分清要保护整个原谱，还是只保护通带。</p>"
+  },
+  {
+    "title": "看到冲激、指数和余弦",
+    "ref": "第 2 章 22–34 页 · 第 4 章 23、29–31 页",
+    "group": "频域 08",
+    "body": "<p class=\"cue\">DTFT 用所有整数时刻的样本，算一个可连续变化的数字频率 <span class=\"math\">\\omega</span> 上的复数值。改变 <span class=\"math\">\\omega</span> 就得到整张谱。有限个样本的 DTFT 是有限个连续函数的和。</p><div class=\"math display\">X(e^{j\\omega})=\\sum_{n=-\\infty}^{\\infty}x(n)e^{-j\\omega n},\\qquad x(n)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}X(e^{j\\omega})e^{j\\omega n}\\,d\\omega</div><h2>最常用的变换对</h2><p>以 <span class=\"math\">D(\\omega)=2\\pi\\sum_{r\\in\\mathbb Z}\\delta(\\omega-2\\pi r)</span> 代表间隔 <span class=\"math\">2\\pi</span> 的冲激串。左边 <span class=\"math\">\\delta(n)</span> 是离散单位样本，右边 <span class=\"math\">\\delta(\\omega)</span> 是连续频率上的冲激。</p><div class=\"btwrap\"><table><thead><tr><th>时域 <span class=\"math\">x(n)</span></th><th>频域 <span class=\"math\">X(e^{j\\omega})</span></th></tr></thead><tbody><tr><td><span class=\"math\">\\delta(n)</span> 与 <span class=\"math\">\\delta(n-m)</span></td><td>依次为 <span class=\"math\">1</span> 与 <span class=\"math\">e^{-j\\omega m}</span></td></tr><tr><td><span class=\"math\">a^n u(n)</span>，<span class=\"math\">\\lvert a\\rvert&lt;1</span></td><td><span class=\"math\">1/(1-ae^{-j\\omega})</span></td></tr><tr><td><span class=\"math\">R_L(n)</span>，第 0 到 <span class=\"math\">L-1</span> 点为 1</td><td><span class=\"math\">\\dfrac{1-e^{-jL\\omega}}{1-e^{-j\\omega}}</span>，<span class=\"math\">\\omega=0</span> 取 <span class=\"math\">L</span></td></tr><tr><td><span class=\"math\">e^{j\\omega_0 n}</span>，所有整数 <span class=\"math\">n</span></td><td><span class=\"math\">D(\\omega-\\omega_0)</span></td></tr><tr><td><span class=\"math\">\\cos(\\omega_0 n)</span></td><td><span class=\"math\">\\tfrac12[D(\\omega-\\omega_0)+D(\\omega+\\omega_0)]</span></td></tr><tr><td><span class=\"math\">\\sin(\\omega_0 n)</span></td><td><span class=\"math\">\\tfrac1{2j}[D(\\omega-\\omega_0)-D(\\omega+\\omega_0)]</span></td></tr></tbody></table></div><h2>原题　2013–14 一·2（1）　<span class=\"math\">x(n)=e^{j0.5n}</span></h2><p>题中 <span class=\"math\">0.5</span> 后面没有 <span class=\"math\">\\pi</span>。因 <span class=\"math\">n</span> 从负无穷到正无穷，按广义 DTFT 写谱线。</p><div class=\"math display\">X(e^{j\\omega})=2\\pi\\sum_{r=-\\infty}^{\\infty}\\delta(\\omega-0.5-2\\pi r)</div><p>检验一下，在 <span class=\"math\">[-\\pi,\\pi)</span> 只剩 <span class=\"math\">\\omega=0.5</span> 处一根。逆变换给 <span class=\"math\">(2\\pi)^{-1}\\cdot2\\pi e^{j0.5n}=e^{j0.5n}</span>，这就解释了谱线前的 <span class=\"math\">2\\pi</span>。</p><h2>若只取前 <span class=\"math\">L</span> 点</h2><p>此时是有限等比和。把矩形窗那一行中的 <span class=\"math\">\\omega</span> 换成 <span class=\"math\">\\omega-\\omega_0</span>，得</p><div class=\"math display\">X(e^{j\\omega})=\\sum_{n=0}^{L-1}e^{-j(\\omega-\\omega_0)n}=\\frac{1-e^{-jL(\\omega-\\omega_0)}}{1-e^{-j(\\omega-\\omega_0)}}.</div><p class=\"check\">看到“无限长”与“只取 <span class=\"math\">L</span> 点”要分开做。前者是冲激谱，后者是连续谱，中心 <span class=\"math\">\\omega=\\omega_0</span> 处取 <span class=\"math\">L</span>。</p>"
+  },
+  {
+    "title": "从整条频谱到第 $k$ 格",
+    "ref": "第 3 章 4–22 页 · 第 4 章 38–56、81–98 页",
+    "group": "频域 09",
+    "body": "<p class=\"cue\">先写 <span class=\"math\">X(z)=\\sum_n x(n)z^{-n}</span>。收敛域包含单位圆时，沿 <span class=\"math\">z=e^{j\\omega}</span> 取值得 DTFT。对从 0 开始、长度不超过 <span class=\"math\">N</span> 的序列，在圆上等距取 <span class=\"math\">N</span> 点就得到 DFT。</p><div class=\"math display\">W_N=e^{-j2\\pi/N},\\qquad X(k)=\\sum_{n=0}^{N-1}x(n)W_N^{kn}=X(e^{j\\omega})\\big|_{\\omega=2\\pi k/N}</div><div class=\"math display\">x(n)=\\frac1N\\sum_{k=0}^{N-1}X(k)W_N^{-kn},\\qquad 0\\le n&lt;N</div><h2>三个可以口算的位置</h2><div class=\"btwrap\"><table><thead><tr><th>目标</th><th>找到哪个 <span class=\"math\">\\omega</span></th><th>直接怎么算</th></tr></thead><tbody><tr><td><span class=\"math\">X(0)</span></td><td><span class=\"math\">X(e^{j0})</span></td><td><span class=\"math\">\\sum_n x(n)</span>，全加</td></tr><tr><td><span class=\"math\">X(N/2)</span>，<span class=\"math\">N</span> 为偶数</td><td><span class=\"math\">X(e^{j\\pi})</span></td><td><span class=\"math\">\\sum_n (-1)^nx(n)</span>，偶位减奇位</td></tr><tr><td><span class=\"math\">X(N-k)</span>，<span class=\"math\">x</span> 为实序列</td><td><span class=\"math\">-\\omega_k</span> 等价于 <span class=\"math\">2\\pi-\\omega_k</span></td><td><span class=\"math\">X^*(k)</span>，虚部反号，下标模 <span class=\"math\">N</span></td></tr></tbody></table></div><p>若 <span class=\"math\">x=(0,-1,2,0,-2,1)</span>，<span class=\"math\">N=6</span>，全加为 0，偶位和与奇位和也都为 0。因此 <span class=\"math\">X(0)=0</span>，<span class=\"math\">X(3)=0</span>。这两处恰好也是 DTFT 的 <span class=\"math\">0,\\pi</span> 两个频率。</p><h2>出现模平方积分，用帕塞瓦尔等式</h2><div class=\"math display\">\\sum_n|x(n)|^2=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}|X(e^{j\\omega})|^2\\,d\\omega=\\frac1N\\sum_{k=0}^{N-1}|X(k)|^2</div><p>上例时域平方和 <span class=\"math\">1+4+4+1=10</span>，故积分为 <span class=\"math\">20\\pi</span>，六点 DFT 模平方和为 <span class=\"math\">60</span>。</p><h2>频率分辨力与补零</h2><div class=\"btwrap\"><table><thead><tr><th>符号</th><th>公式</th><th>决定什么</th></tr></thead><tbody><tr><td>真实数据长度 <span class=\"math\">L</span></td><td>观测时长 <span class=\"math\">L/f_s</span></td><td>矩形窗常用分辨尺度 <span class=\"math\">f_s/L</span></td></tr><tr><td>DFT 点数 <span class=\"math\">N</span></td><td>频点间距 <span class=\"math\">f_s/N</span></td><td>补零让取样更密，不能缩窄原窗主瓣</td></tr></tbody></table></div><p>实正弦的频率若不在格点上，有限窗会让能量分布在多个格点。做 FFT 仍在算 DFT，只是计算更快。若原序列长于 <span class=\"math\">N</span>，对整条 DTFT 等距取样再逆变换会发生时域折叠。</p><p class=\"check\">本页 <span class=\"math\">X(0)</span> 指 DFT 第 0 格。若题目在谈 <span class=\"math\">Z</span> 变换，<span class=\"math\">X(z)</span> 代 <span class=\"math\">z=0</span> 是另一回事。用 <span class=\"math\">X(e^{j0})</span> 表示 DTFT 的零频，最不易混。</p>"
+  },
+  {
+    "title": "系统如何改变一个频率",
+    "ref": "第 2 章 35–61 页 · 第 3 章 60–65 页",
+    "group": "系统 10",
+    "body": "<p class=\"cue\">输入 <span class=\"math\">x(n)</span> 经过系统，输出 <span class=\"math\">y(n)</span>。给它一个单位样本 <span class=\"math\">\\delta(n)</span> 得到的输出叫 <span class=\"math\">h(n)</span>。线性时不变系统能把任意输入拆成移位的单位样本，再叠加每个响应。</p><div class=\"math display\">y(n)=\\sum_k x(k)h(n-k)=\\sum_k h(k)x(n-k),\\qquad Y(e^{j\\omega})=H(e^{j\\omega})X(e^{j\\omega})</div><p>若 <span class=\"math\">x(n)=e^{j\\omega_0 n}</span>，则 <span class=\"math\">x(n-k)=e^{j\\omega_0n}e^{-j\\omega_0 k}</span>。把共同因子提出去，余下的正是系统在这个频率处的响应。</p><div class=\"math display\">y(n)=e^{j\\omega_0 n}\\underbrace{\\sum_k h(k)e^{-j\\omega_0 k}}_{H(e^{j\\omega_0})}</div><p>对实系数系统的稳态余弦，输出振幅乘 <span class=\"math\">|H(e^{j\\omega_0})|</span>，初相加 <span class=\"math\">\\arg H(e^{j\\omega_0})</span>，频率保持不变。例，<span class=\"math\">h=(1/2,1/2)</span> 对直流增益 1，对 <span class=\"math\">\\omega=\\pi</span> 增益 0。</p><h2>从差分方程直接得到 <span class=\"math\">H(z)</span></h2><div class=\"math display\">\\sum_{i=0}^{M}a_i y(n-i)=\\sum_{r=0}^{L}b_r x(n-r)\\quad\\Longrightarrow\\quad H(z)=\\frac{\\sum_{r=0}^{L} b_r z^{-r}}{\\sum_{i=0}^{M} a_i z^{-i}}</div><p>用零初始状态。右边输入系数放分子，左边输出系数放分母。<span class=\"math\">y(n)=x(n)+ay(n-1)</span> 要先把反馈项移到左边，得到 <span class=\"math\">H(z)=1/(1-az^{-1})</span>。</p><h2>原题　2013–14 一·10、11　两个判断都错</h2><p><strong>① 只凭线性常系数差分方程，初始状态任意也能保证 LTI。</strong> 令 <span class=\"math\">y(n)=0.5y(n-1)+x(n)</span>、<span class=\"math\">y(-1)=1</span>。零输入时 <span class=\"math\">y(0)=0.5</span>，违反线性系统的零输入零输出要求。</p><p><strong>② 存在系统函数就一定存在连续频响。</strong> 令 <span class=\"math\">h(n)=2^nu(n)</span>，<span class=\"math\">H(z)=1/(1-2z^{-1})</span> 的 ROC 为 <span class=\"math\">|z|&gt;2</span>，不含单位圆。直接代入 <span class=\"math\">z=e^{j\\omega}</span> 缺少收敛依据。</p><div class=\"btwrap\"><table><thead><tr><th>判定</th><th>能直接写在卷面上的条件</th></tr></thead><tbody><tr><td>因果</td><td>对所有 <span class=\"math\">n&lt;0</span> 都有 <span class=\"math\">h(n)=0</span></td></tr><tr><td>稳定</td><td><span class=\"math\">\\sum_n\\lvert h(n)\\rvert&lt;\\infty</span>，此时单位圆在 ROC 内，频响连续</td></tr></tbody></table></div><p class=\"check\"><span class=\"math\">\\ h(n)=u(n-n_0)</span> 在整数 <span class=\"math\">n_0\\ge0</span> 时因果，<span class=\"math\">n_0&lt;0</span> 时非因果。两种情况下都不绝对可和。参数没给就分类。</p>"
+  },
+  {
+    "title": "采样换算和双线性变换",
+    "ref": "第 6 章 3–14 页 · 第 8 章 42–44、57–60 页",
+    "group": "设计 11",
+    "body": "<p class=\"cue\">题中 <span class=\"math\">f_s=1/T</span> 表示采样频率。滤波器的 <span class=\"math\">\\omega_p,\\omega_s</span> 分别是数字通带边缘、阻带边缘，后一个下标 <span class=\"math\">s</span> 取自 stopband。先把两条边缘都认清。</p><div class=\"btwrap\"><table><thead><tr><th>题目当前操作</th><th>公式</th><th>得到的量</th></tr></thead><tbody><tr><td>对实际信号采样</td><td><span class=\"math\">\\omega=2\\pi f/f_s=\\Omega T</span></td><td>样本每拍的相位增量</td></tr><tr><td>为双线性法设计模拟原型</td><td><span class=\"math\">\\Omega_a=\\dfrac2T\\tan\\dfrac{\\omega}{2}</span></td><td>预畸变后的模拟设计频率</td></tr><tr><td>模拟系统变成数字系统</td><td><span class=\"math\">s=\\dfrac2T\\dfrac{1-z^{-1}}{1+z^{-1}}</span></td><td>代回传递函数的变量</td></tr></tbody></table></div><h2>以老师样卷第五题为例</h2><p>通带、阻带单调无起伏，取巴特沃思低通。<span class=\"math\">\\omega_p=0.5\\pi</span> 处约 <span class=\"math\">3.01</span> dB，按半功率点处理。<span class=\"math\">\\omega_s=0.75\\pi</span> 处至少衰减 <span class=\"math\">15</span> dB。题目只给数字指标，可统一取 <span class=\"math\">T=1</span>。</p><div class=\"math display\">\\Omega_p=2\\tan(\\pi/4)=2,\\qquad \\Omega_s=2\\tan(3\\pi/8)=2(1+\\sqrt2)</div><p>第八章用正的衰减量 <span class=\"math\">\\delta_1,\\delta_2</span>，单位 dB。半功率点 <span class=\"math\">|H|=1/\\sqrt2</span>，故 <span class=\"math\">10^{0.1\\delta_1}-1\\simeq1</span>。</p><div class=\"math display\">\\lambda_{sp}=\\frac{\\Omega_s}{\\Omega_p},\\quad k_{sp}=\\sqrt{\\frac{10^{0.1\\delta_1}-1}{10^{0.1\\delta_2}-1}},\\quad N=\\left\\lceil\\frac{-\\lg k_{sp}}{\\lg\\lambda_{sp}}\\right\\rceil=\\lceil1.94\\ldots\\rceil=2</div><h2>为什么两个 2 约掉</h2><p>按通带定截止 <span class=\"math\">\\Omega_c=\\Omega_p/(10^{0.1\\delta_1}-1)^{1/(2N)}\\simeq2</span>。归一化原型 <span class=\"math\">H_0(p)=1/(p^2+\\sqrt2p+1)</span> 中的 <span class=\"math\">p</span> 是模拟变量 <span class=\"math\">s</span> 除以截止频率。</p><div class=\"math display\">p=\\frac{s}{\\Omega_c}=\\frac{1}{2}\\left(2\\frac{1-z^{-1}}{1+z^{-1}}\\right)=\\frac{1-z^{-1}}{1+z^{-1}}</div><p>代回原型，分子分母同乘 <span class=\"math\">(1+z^{-1})^2</span> 即得</p><div class=\"math display\">H(z)=\\frac{1+2z^{-1}+z^{-2}}{(2+\\sqrt2)+(2-\\sqrt2)z^{-2}}.</div><p class=\"check\">同一个 <span class=\"math\">\\omega=\\pi/2</span>，实际信号的模拟角频率是 <span class=\"math\">\\pi/(2T)</span>，双线性法的设计频率是 <span class=\"math\">2/T</span>。先看题目正在做哪一步。</p>"
+  },
+  {
+    "title": "卷积先找能省掉的乘法",
+    "ref": "第 2 章 35–45 页 · 第 4 章 54–65 页 · 第 5 章 63 页",
+    "group": "速算 12",
+    "body": "<p class=\"cue\">线性卷积的一对下标必须加到 <span class=\"math\">n</span>，循环卷积的一对下标只要除以 <span class=\"math\">N</span> 的余数等于 <span class=\"math\">n</span>。想不出怎么翻转时，就用这个条件找搭档。</p><div class=\"math display\">y_l(n)=\\sum_m x(m)h(n-m),\\qquad y_c(n)=\\sum_{m=0}^{N-1}x(m)h\\big((n-m)\\bmod N\\big)</div><p>线性卷积超出已知序列时补 0。循环卷积超出时绕回来。例如 <span class=\"math\">n=1,m=3</span>，需要 <span class=\"math\">h(-2)</span>，在四点循环卷积中取 <span class=\"math\">h(2)</span>。下面把循环卷积写作 <span class=\"math\">\\circledast_N</span>。</p><h2>遇到这些形状，直接移位相加</h2><div class=\"btwrap\"><table><thead><tr><th>一串的形状</th><th>结果或操作</th></tr></thead><tbody><tr><td><span class=\"math\">h(n)=\\delta(n-d)</span></td><td><span class=\"math\">y(n)=x(n-d)</span>，整串右移 <span class=\"math\">d</span> 位</td></tr><tr><td><span class=\"math\">h(n)=\\delta(n)+a\\delta(n-d)</span></td><td><span class=\"math\">y(n)=x(n)+ax(n-d)</span>，原串加一份移位的</td></tr><tr><td><span class=\"math\">h=(1,1,\\ldots,1)</span> 共 <span class=\"math\">N</span> 点</td><td><span class=\"math\">N</span> 点循环时每一格都是 <span class=\"math\">\\sum_{m=0}^{N-1}x(m)</span></td></tr><tr><td>两串相同</td><td><span class=\"math\">x(i)x(j)</span> 与 <span class=\"math\">x(j)x(i)</span> 合并成两倍，<span class=\"math\">i=j</span> 只算一次</td></tr><tr><td>有很多 0</td><td>只让两边的非零项配对，结果填到 <span class=\"math\">i+j</span> 对应的格</td></tr></tbody></table></div><p>例，<span class=\"math\">x=(4,3,2,1)</span>，<span class=\"math\">h=(1,0,2,0)</span>。<span class=\"math\">h</span> 只有两项非零，于是</p><div class=\"math display\">x\\circledast_4 h=(4,3,2,1)+2(2,1,4,3)=(8,5,10,7).</div><h2>已知线性结果　直接折回</h2><p>若长度为 <span class=\"math\">L,M</span>，线性卷积共 <span class=\"math\">L+M-1</span> 项。取 <span class=\"math\">N\\ge L+M-1</span> 并补零，用 FFT 计算 <span class=\"math\">\\mathrm{IDFT}_N[X(k)H(k)]</span> 就得到线性结果。若 <span class=\"math\">N</span> 偏小，就把同余项相加。</p><div class=\"math display\">y_c(n)=\\sum_{r\\in\\mathbb Z}y_l(n+rN),\\qquad 0\\le n&lt;N</div><p>2012–13 五·4，<span class=\"math\">x=(1,3,2,1)</span>、<span class=\"math\">h=(1,2,1,2)</span>。线性结果 <span class=\"math\">(1,5,9,10,10,5,2)</span>，六点循环只把最后的 2 加到第一项，得 <span class=\"math\">(3,5,9,10,10,5)</span>。</p><p class=\"check\">验算　全部输出之和等于两串输入之和相乘。第 2 页 <span class=\"math\">26+28+26+20=100=(4+3+2+1)^2</span>。这个检查能发现漏项，不能发现放错格。</p>"
+  },
+  {
+    "title": "重叠相加和重叠保留",
+    "ref": "第 4 章 71–80 页 · 第 5 章 63 页",
+    "group": "分段 13",
+    "body": "<p class=\"cue\">长输入分块做短 FFT。设冲激响应 <span class=\"math\">h</span> 长 <span class=\"math\">M</span>，每次做 <span class=\"math\">N</span> 点循环卷积。最多新读 <span class=\"math\">N_1=N-M+1</span> 点。两种方法算出的最终线性卷积相同。</p><h2>配套练习　同一组数据，两种分块</h2><p><span class=\"math\">x=(1,2,3,4)</span>，<span class=\"math\">h=(1,2,1)</span>，<span class=\"math\">N=4</span>。每次新读 <span class=\"math\">4-3+1=2</span> 点。<span class=\"math\">h</span> 补成 <span class=\"math\">(1,2,1,0)</span>，每一块都用 <span class=\"math\">v(n)=u(n)+2u(n-1)+u(n-2)</span>，下标按 4 绕回。</p><h2>重叠相加法　输入分开，输出错开两格再加</h2><p>每块取两个新点，末尾补两个零，<span class=\"math\">2+3-1=4</span> 正好放下线性卷积。第一块的第一项 <span class=\"math\">1+2\\cdot0+0=1</span>，第二项 <span class=\"math\">2+2\\cdot1+0=4</span>。</p><div class=\"btwrap\"><table><thead><tr><th>每块的输入</th><th><span class=\"math\">n=0</span></th><th><span class=\"math\">1</span></th><th><span class=\"math\">2</span></th><th><span class=\"math\">3</span></th><th><span class=\"math\">4</span></th><th><span class=\"math\">5</span></th></tr></thead><tbody><tr><td><span class=\"math\">(1,2,0,0)</span></td><td>1</td><td>4</td><td>5</td><td>2</td><td>—</td><td>—</td></tr><tr><td><span class=\"math\">(3,4,0,0)</span></td><td>—</td><td>—</td><td>3</td><td>10</td><td>11</td><td>4</td></tr><tr><td>对齐相加</td><td>1</td><td>4</td><td><strong>8</strong></td><td><strong>12</strong></td><td>11</td><td>4</td></tr></tbody></table></div><p>第二块从原输入第 2 点开始，所以从第 2 格写。重叠处得到 <span class=\"math\">5+3=8</span> 和 <span class=\"math\">2+10=12</span>。</p><h2>重叠保留法　输入带上前两点，输出丢掉前两点</h2><p>每块读入 <span class=\"math\">M-1=2</span> 个旧点和两个新点。刚开始的旧点补零，结束后再送零冲出尾部。每块前两项会绕到本块末尾取数，后两项才有完整的过去样本。</p><div class=\"btwrap\"><table><thead><tr><th>旧点 <span class=\"math\">\\mid</span> 新点</th><th>四点循环卷积</th><th>丢掉的两项</th><th>接到输出</th></tr></thead><tbody><tr><td><span class=\"math\">0,0\\mid1,2</span></td><td><span class=\"math\">(5,2,1,4)</span></td><td><span class=\"math\">5,2</span></td><td><span class=\"math\">1,4</span></td></tr><tr><td><span class=\"math\">1,2\\mid3,4</span></td><td><span class=\"math\">(12,8,8,12)</span></td><td><span class=\"math\">12,8</span></td><td><span class=\"math\">8,12</span></td></tr><tr><td><span class=\"math\">3,4\\mid0,0</span></td><td><span class=\"math\">(3,10,11,4)</span></td><td><span class=\"math\">3,10</span></td><td><span class=\"math\">11,4</span></td></tr></tbody></table></div><p>以中间块为例，保留的第一项 <span class=\"math\">3+2\\cdot2+1=8</span>。三次接起来得到 <span class=\"math\">(1,4,8,12,11,4)</span>，长度恰好是 <span class=\"math\">4+3-1=6</span>。</p><p class=\"check\">再试一次　<span class=\"math\">N=16,M=5</span>。相加法每块最多取 12 个新点，末尾补 4 个零。保留法带 4 个旧点，每块丢前 4 项，留 12 项。最后截到完整的线性卷积长度。</p>"
+  },
+  {
+    "title": "单个冲激和一对冲激",
+    "ref": "第 2 章 22–34 页 · 第 10 章 21–22、33–35 页",
+    "group": "推导 14",
+    "body": "<p class=\"cue\">先看求和号下面的字母。<span class=\"math\">n</span> 在求和时会跑遍所有整数，<span class=\"math\">m</span> 是固定的位移。只有 <span class=\"math\">n=m</span> 时，<span class=\"math\">\\delta(n-m)</span> 才等于 1。</p><h2>正变换　先得到指数，再把正负位移配对</h2><div class=\"math display\">\\sum_{n=-\\infty}^{\\infty}\\delta(n-m)e^{-j\\omega n}=e^{-j\\omega m},\\qquad \\sum_{n=-\\infty}^{\\infty}\\delta(n+m)e^{-j\\omega n}=e^{j\\omega m}</div><div class=\"math display\">e^{-j\\omega m}+e^{j\\omega m}=(\\cos\\omega m-j\\sin\\omega m)+(\\cos\\omega m+j\\sin\\omega m)=2\\cos(\\omega m)</div><p>所以单个冲激只给一个指数。两边相距原点同样远、权值相同，才合成余弦。若反过来拆，<span class=\"math\">\\cos(2\\omega)</span> 对应 <span class=\"math\">\\tfrac12\\delta(m-2)+\\tfrac12\\delta(m+2)</span>。</p><h2>逆变换　自相关用 <span class=\"math\">m</span> 作变量，把固定延迟改名叫 <span class=\"math\">\\ell</span></h2><p>把谱里的 <span class=\"math\">e^{-j\\omega\\ell}</span> 放进逆 DTFT。令整数 <span class=\"math\">r=m-\\ell</span>，积分就变成</p><div class=\"math display\">I(r)=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}e^{j\\omega r}\\,d\\omega.</div><p>当 <span class=\"math\">r=0</span> 时，被积函数恒为 1，区间长 <span class=\"math\">2\\pi</span>，所以 <span class=\"math\">I(0)=1</span>。当 <span class=\"math\">r\\ne0</span> 时，</p><div class=\"math display\">I(r)=\\frac{1}{2\\pi}\\left[\\frac{e^{j\\omega r}}{jr}\\right]_{-\\pi}^{\\pi}=\\frac{e^{j\\pi r}-e^{-j\\pi r}}{2\\pi jr}=\\frac{\\sin(\\pi r)}{\\pi r}=0.</div><p>合起来 <span class=\"math\">I(m-\\ell)=\\delta(m-\\ell)</span>。这就是第 3 页把谱中每一项直接换成冲激的依据。</p><h2>不积分也能照着写</h2><div class=\"math display\">P_{yy}(e^{j\\omega})=A_0+\\sum_{\\ell=1}^{q}A_\\ell\\cos(\\ell\\omega)</div><div class=\"math display\">\\Longrightarrow\\quad\\varphi_{yy}(m)=A_0\\delta(m)+\\sum_{\\ell=1}^{q}\\frac{A_\\ell}{2}\\big[\\delta(m-\\ell)+\\delta(m+\\ell)\\big].</div><p>例，<span class=\"math\">6+4\\cos\\omega-2\\cos2\\omega</span>，则 <span class=\"math\">\\varphi_{yy}(0)=6</span>，<span class=\"math\">\\varphi_{yy}(\\pm1)=2</span>，<span class=\"math\">\\varphi_{yy}(\\pm2)=-1</span>，其余为 0。</p><p class=\"check\">实平稳序列的自相关为偶函数。给连续的 <span class=\"math\">P_{yy}(e^{j\\omega})</span> 用逆 DTFT。只给 <span class=\"math\">N</span> 个均匀谱样本时，IDFT 得到的是按 <span class=\"math\">N</span> 周期折叠后的相关值。</p>"
+  },
+  {
+    "title": "白噪声题，先看延时项的字母",
+    "ref": "第 10 章 12–27、28–39 页 · 例 2 和例 3",
+    "group": "对照 15",
+    "body": "<p class=\"cue\">对实宽平稳序列，<span class=\"math\">\\varphi_{xx}(m)=E[x(n)x(n+m)]</span>，零延迟是均方值 <span class=\"math\">\\sigma_x^2+m_x^2</span>。以下均设输入为零均值白噪声，因此 <span class=\"math\">\\varphi_{xx}(m)=\\sigma_x^2\\delta(m)</span>。</p><h2>例 2 的两项情形　<span class=\"math\">y(n)=x(n)+ax(n-1)</span></h2><p>旧输入只参与当前和下一拍。对实数 <span class=\"math\">a</span>，先按第 27 页写输出功率谱，再按第 22 页反变换。</p><div class=\"math display\">H(z)=1+az^{-1},\\qquad P_{yy}(e^{j\\omega})=\\sigma_x^2(1+a^2+2a\\cos\\omega)</div><div class=\"math display\">\\varphi_{yy}(m)=\\sigma_x^2\\big[(1+a^2)\\delta(m)+a\\delta(m-1)+a\\delta(m+1)\\big]</div><p>若给了更多抽头，<span class=\"math\">H(z)=\\sum_{i=0}^q b_i z^{-i}</span>，展开模平方后，延迟相同的项合并。<span class=\"math\">\\lvert m\\rvert\\le q</span> 时有</p><div class=\"math display\">\\varphi_{yy}(m)=\\sigma_x^2\\sum_{i=0}^{q-|m|} b_i b_{i+|m|},\\qquad |m|&gt;q\\ \\Longrightarrow\\ \\varphi_{yy}(m)=0.</div><p>这里才用到相隔 <span class=\"math\">|m|</span> 的系数相乘再加。比如 <span class=\"math\">b=(1,2,3)</span>，<span class=\"math\">\\sigma_x^2=1</span>，延迟为 1 时得 <span class=\"math\">1\\cdot2+2\\cdot3=8</span>。这叫自相关，计算依据是下标差。</p><h2>例 3　<span class=\"math\">y(n)=x(n)+ay(n-1)</span>，<span class=\"math\">|a|&lt;1</span></h2><p>旧输出会一直反馈，<span class=\"math\">H(z)=1/(1-az^{-1})</span>。在单位圆上求模平方得到</p><div class=\"math display\">P_{yy}(e^{j\\omega})=\\frac{\\sigma_x^2}{1+a^2-2a\\cos\\omega}.</div><p>将 <span class=\"math\">(1-ae^{-j\\omega})^{-1}</span> 和 <span class=\"math\">(1-ae^{j\\omega})^{-1}</span> 分别展开成等比级数。取出 <span class=\"math\">e^{-j\\omega m}</span> 的系数，若 <span class=\"math\">m\\ge0</span>，指数下标之差要等于 <span class=\"math\">m</span>，得到</p><div class=\"math display\">\\varphi_{yy}(m)=\\sigma_x^2\\sum_{i=0}^{\\infty}a^{i+m}a^i=\\frac{\\sigma_x^2a^m}{1-a^2}\\quad\\Longrightarrow\\quad\\varphi_{yy}(m)=\\frac{\\sigma_x^2a^{|m|}}{1-a^2}.</div><p class=\"check\">若问互相关，按课件 <span class=\"math\">\\varphi_{xy}(m)=E[x(n)y(n+m)]</span>，有 <span class=\"math\">P_{xy}=H P_{xx}</span>。零均值白噪声下 <span class=\"math\">\\varphi_{xy}(m)=\\sigma_x^2 h(m)</span>。输出自相关才用 <span class=\"math\">|H|^2P_{xx}</span>。</p>"
+  },
+  {
+    "title": "六道小题查漏",
+    "ref": "第 1、2、4、5、10 章 · 配套自测",
+    "group": "练习 16",
+    "body": "<p class=\"cue\">先遮住下半页。每道只写第一行式子，再算数。若第一行就卡住，回看题号后的页码。以下为新编练习。</p><h2>题目</h2><p><strong>1　频率换算 · 第 1、5 页</strong>　<span class=\"math\">f_s=8000</span> Hz，<span class=\"math\">N=16</span>。将 <span class=\"math\">x_c(t)=\\cos(2\\pi\\cdot6500t)</span> 采样。写出主值区间内等效的正频率、数字频率和两个 DFT 谱峰下标。</p><p><strong>2　实带通采样 · 第 6 页</strong>　正频带为 <span class=\"math\">[7,9]</span> kHz，负频带对称。用 <span class=\"math\">4</span> kHz 采样能否避免频带内部重叠？再试 <span class=\"math\">6.5</span> kHz。</p><p><strong>3　循环卷积 · 第 2、12 页</strong>　<span class=\"math\">x=(2,1,-1,3)</span>，<span class=\"math\">h=(1,0,0,2)</span>。只求 <span class=\"math\">y_c(0)</span>，再求四点循环卷积全串。</p><p><strong>4　重叠保留 · 第 13 页</strong>　输入长 30，滤波器长 5，FFT 长 16。每块取几个新点？若要完整卷积，需要几块、最后总共保留几个点？</p><p><strong>5　白噪声 · 第 3、14 页</strong>　<span class=\"math\">\\sigma_x^2=2</span>，<span class=\"math\">m_x=0</span>，<span class=\"math\">y(n)=x(n)+0.5x(n-2)</span>。求 <span class=\"math\">P_{yy}</span> 和所有非零的 <span class=\"math\">\\varphi_{yy}(m)</span>。</p><p><strong>6　判断 · 第 9、10 页</strong>　把 100 个矩形窗样本补零到 1000 点，能把实际分辨相近频率的能力提高十倍吗？因果系统一定稳定吗？</p><h2>答案与第一步</h2><p><strong>1</strong>　<span class=\"math\">6500-8000=-1500</span> Hz，余弦取正得 <span class=\"math\">1500</span> Hz，对应 <span class=\"math\">\\omega=0.375\\pi</span>。每格 <span class=\"math\">8000/16=500</span> Hz，故 <span class=\"math\">k=3,13</span>。</p><p><strong>2</strong>　<span class=\"math\">4</span> kHz 时正频带减 <span class=\"math\">8</span>，负频带加 <span class=\"math\">8</span>，都落在 <span class=\"math\">[-1,1]</span> kHz，有混叠。<span class=\"math\">6.5</span> kHz 时正频带减 <span class=\"math\">6.5</span> 得 <span class=\"math\">[0.5,2.5]</span>，负频带加 <span class=\"math\">6.5</span> 得 <span class=\"math\">[-2.5,-0.5]</span>，均在 <span class=\"math\">\\pm3.25</span> kHz 内且分离，可以。</p><p><strong>3</strong>　<span class=\"math\">y_c(0)=2\\cdot1+1\\cdot2=4</span>。右移 3 格等于左移 1 格，故 <span class=\"math\">y_c=x+2(1,-1,3,2)=(4,-1,5,7)</span>。总和 <span class=\"math\">15=5\\times3</span>。</p><p><strong>4</strong>　每块新进 <span class=\"math\">16-5+1=12</span> 点。完整长度 <span class=\"math\">30+5-1=34</span>，用 <span class=\"math\">\\lceil34/12\\rceil=3</span> 块，末尾补零。取 <span class=\"math\">12+12+10=34</span> 点。</p><p><strong>5</strong>　<span class=\"math\">2|1+0.5e^{-j2\\omega}|^2=2.5+2\\cos2\\omega</span>。所以 <span class=\"math\">\\varphi_{yy}(0)=2.5</span>，<span class=\"math\">\\varphi_{yy}(\\pm2)=1</span>。</p><p><strong>6</strong>　都不能保证。补零使格距缩至十分之一，观测时间没变。<span class=\"math\">h(n)=2^nu(n)</span> 因果却不稳定。</p>"
+  },
+  {
+    "title": "容易忘的频域性质",
+    "ref": "第 2 章 16–34 页 · 第 4 章 23、45–56 页",
+    "group": "附查 17",
+    "body": "<p class=\"cue\">约定 <span class=\"math\">x(n)\\leftrightarrow X(e^{j\\omega})</span>，以下用 <span class=\"math\">X_\\omega</span> 简写 <span class=\"math\">X(e^{j\\omega})</span>。位移量 <span class=\"math\">d</span> 为整数，频移量 <span class=\"math\">\\omega_0</span> 可以是任意实数。先看哪一个变量在变。</p><h2>DTFT 常用性质</h2><div class=\"btwrap\"><table><thead><tr><th>样本怎么变</th><th>频谱怎么变</th><th>做题时注意</th></tr></thead><tbody><tr><td><span class=\"math\">a x(n)+b h(n)</span></td><td><span class=\"math\">aX_\\omega+bH_\\omega</span></td><td>逐项变换</td></tr><tr><td><span class=\"math\">x(n-d)</span></td><td><span class=\"math\">e^{-j\\omega d}X_\\omega</span></td><td>延迟只改相位</td></tr><tr><td><span class=\"math\">e^{j\\omega_0n}x(n)</span></td><td><span class=\"math\">X_{\\omega-\\omega_0}</span></td><td>谱向右移 <span class=\"math\">\\omega_0</span></td></tr><tr><td><span class=\"math\">x(-n)</span></td><td><span class=\"math\">X_{-\\omega}</span></td><td>频率反向</td></tr><tr><td><span class=\"math\">x^*(n)</span></td><td><span class=\"math\">X_{-\\omega}^*</span></td><td>反向再取共轭</td></tr><tr><td><span class=\"math\">nx(n)</span></td><td><span class=\"math\">j\\,dX_\\omega/d\\omega</span></td><td>可逐项求导时使用</td></tr><tr><td><span class=\"math\">x(n)*h(n)</span></td><td><span class=\"math\">X_\\omega H_\\omega</span></td><td>线性卷积变乘法</td></tr><tr><td><span class=\"math\">x(n)h(n)</span></td><td><span class=\"math\">\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}X_\\theta H_{\\omega-\\theta}\\,d\\theta</span></td><td>一个周期内卷积</td></tr></tbody></table></div><h2>DFT 的下标要按 <span class=\"math\">N</span> 绕回</h2><p>记 <span class=\"math\">\\langle r\\rangle_N</span> 为 <span class=\"math\">r</span> 除以 <span class=\"math\">N</span> 后落在 <span class=\"math\">0</span> 到 <span class=\"math\">N-1</span> 的余数。<span class=\"math\">W_N=e^{-j2\\pi/N}</span>。</p><div class=\"btwrap\"><table><thead><tr><th>时域</th><th><span class=\"math\">N</span> 点 DFT</th></tr></thead><tbody><tr><td><span class=\"math\">x(\\langle n-d\\rangle_N)</span></td><td><span class=\"math\">W_N^{kd}X(k)</span></td></tr><tr><td><span class=\"math\">x(n)W_N^{-rn}</span></td><td><span class=\"math\">X(\\langle k-r\\rangle_N)</span></td></tr><tr><td><span class=\"math\">x^*(n)</span></td><td><span class=\"math\">X^*(\\langle-k\\rangle_N)</span></td></tr><tr><td><span class=\"math\">x(n)\\circledast_N h(n)</span></td><td><span class=\"math\">X(k)H(k)</span></td></tr><tr><td><span class=\"math\">x(n)h(n)</span></td><td><span class=\"math\">\\dfrac1N(X\\circledast_N H)(k)</span></td></tr></tbody></table></div><p>例，实序列 <span class=\"math\">x^*(n)=x(n)</span>，就得到 <span class=\"math\">X(k)=X^*(\\langle-k\\rangle_N)</span>。若还满足循环偶对称，<span class=\"math\">X(k)=X(\\langle-k\\rangle_N)</span>，于是每一格都是实数。</p><p class=\"check\">时域延迟 <span class=\"math\">d</span> 产生随 <span class=\"math\">k</span> 变化的相位。2013–14 四里 <span class=\"math\">Y(k)=W_6^{4k}X(k)</span>，把 <span class=\"math\">(4,3,2,1,0,0)</span> 循环右移 4 位，读出 <span class=\"math\">(2,1,0,0,4,3)</span>。</p>"
+  }
+];
+
+</script>
+<script>
+"use strict";
+
+function boostView(i){
+ if(!Number.isInteger(i)||i<1||i>pocket.length)i=1;
+ const pg=pocket[i-1], num=n=>String(n).padStart(2,'0');
+ const links=[['#past/y2013/4-01','原题 4-01'],['#past/y2013/4-12','原题 4-12'],['#exam/6','模拟卷第七题'],['#lesson/wave','合成实验'],['#lesson/alias','采样实验'],['#lesson/samples','采样课'],['#past/y2013/1-02','原题 1-02'],['#past/y2013/2-05','原题 2-05'],['#lesson/dft','DFT 课'],['#lesson/lti','系统课'],['#exam/4','模拟卷第五题'],['#lesson/circular','卷积实验'],['#lesson/circular/3','分段卷积自测'],['#lesson/noise/1','白噪声课'],['#lesson/noise/2','课堂例题'],['#exam','整卷练习'],['#lesson/symmetry','对称性']];
+ const nav=(n,label)=>'<a href="#boost/'+n+'" '+(i===n?'aria-current="page"':'')+'>'+label+'</a>';
+ const index=pocket.map((o,n)=>nav(n+1,'<small>'+num(n+1)+'</small>'+o.title.replace('$k$','k'))).join('');
+ const quick=[[1,'频率换算'],[2,'四点卷积'],[3,'白噪声'],[13,'分段卷积'],[16,'自测']].map(a=>nav(...a)).join('');
+ const jump='<a class="boosttarget" href="'+links[i-1][0]+'">'+links[i-1][1]+' ↗</a>';
+ main.innerHTML='<div class="boostshell"><div class="boostbar"><div>'+quick+'</div><details><summary>全部目录</summary><div class="boostindex">'+index+'</div></details></div>'+
+ '<section class="boostpage"><div class="boostsource"><span>课件　'+esc(pg.ref)+'</span>'+jump+'</div><article class="dspnote"><div class="wavehead"><h1>'+rich(pg.title)+'</h1><em>'+pg.group+'</em></div>'+pg.body+'</article>'+
+ '<div class="boostpager">'+nav(i>1?i-1:pocket.length,'← 上一页')+'<span>'+num(i)+' / '+pocket.length+'</span>'+nav(i<pocket.length?i+1:1,i<pocket.length?'下一页 →':'回到第一页 →')+'</div></section></div>';
+ const a=main.querySelector('.dspnote'), d=main.querySelector('.boostbar details');
+ d.ontoggle=()=>{if(d.open)d.querySelector('[aria-current]')?.scrollIntoView({block:"nearest"})};
+ a.querySelectorAll('.math').forEach(node=>node.innerHTML=math(node.textContent,node.classList.contains('display')));
+ if(i===16){
+   const h=a.querySelectorAll('h2')[1],key=document.createElement("details");
+   key.className="boostanswers";key.innerHTML='<summary>显示答案与第一步</summary>';key.ontoggle=()=>{key.querySelector('summary').textContent=key.open?'收起答案':'显示答案与第一步'};
+   while(h.nextSibling)key.append(h.nextSibling);
+   h.replaceWith(key)
+ }
+ const stage=document.createElement('div');stage.className='booststage';
+ if(i===1){
+  a.querySelector('.btwrap').after(stage);
+  stage.innerHTML='<div class="btitle"><b>采样率 10 000 Hz　·　1000 点 DFT</b><output id="wavk"></output></div>'+
+   '<input id="bink" aria-label="频点下标 k" type="range" min="0" max="999" value="400"><div class="bpills">'+[0,250,400,500,600].map(k=>'<button data-f="'+k+'">'+k+'</button>').join('')+'</div><div id="wavevalues"></div>';
+  let u=stage.querySelector('input');
+  function update(){
+   const v=+u.value,b=v>500?v-1000:v;
+   $('#wavk').textContent='k = '+v;
+   $('#wavevalues').innerHTML=eq('f_k='+b+'\\times 10='+b*10+'\\ \\mathrm{Hz},\\quad \\omega_k='+(b/500)+'\\pi,\\quad \\Omega_k='+b*20+'\\pi\\ \\mathrm{rad/s}')+
+      '<p>'+ (v>500?'在有符号频率轴上，第 '+v+' 格也就是第 '+b+' 格。'+rich('数字频率从 $'+v/500+'\\pi$ 减去 $2\\pi$，得到 $'+b/500+'\\pi$。'):
+      v===500?'奈奎斯特频率。正负半个采样率在这一个格上重合。':'每格 10 Hz。对应的负频率下标按 1000 取余，落在第 '+(1000-v)%1000+' 格。')+'</p>';
+   stage.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.f===v))
+  }
+  u.oninput=update;stage.querySelectorAll('button').forEach(b=>b.onclick=()=>{u.value=b.dataset.f;update()});update()
+ }else if(i===2){
+   a.querySelector('figure').before(stage);
+   let vals=[4,3,2,1],other=vals,chosen=0;
+   stage.innerHTML='<div class="btitle"><b>下标和除以 4，余数决定落点</b><select id="choosepair" aria-label="切换卷积练习"><option value="0">原题　两串相同</option><option value="1">变式　只有两项非零</option></select></div><div id="sequences"></div><div class="bpills">'+vals.map((v,n)=>'<button data-r="'+n+'">'+math('y_c('+n+')')+'</button>').join('')+'</div><div id="bprod"></div>';
+   function activate(t){
+    chosen=t;$('#sequences').innerHTML=math('x=('+vals.join(',')+'),\\quad h=('+other.join(',')+')');let pairs=[],all=[],q='<table class="bprodtable"><thead><tr><th>i ＼ j</th>'+vals.map((_,j)=>'<th>j = '+j+'</th>').join('')+'</tr></thead><tbody>';
+    vals.forEach((x,i)=>{
+      q+='<tr><th>i = '+i+'</th>';
+      other.forEach((y,j)=>{
+        let match=(i+j)%4===t;
+        if(match){all.push(x*y);pairs.push(i+' + '+j+' = '+(i+j))}
+        q+='<td class="'+(match?'joined':'')+'">'+x+' × '+y+(match?'<small>'+i+' + '+j+' = '+(i+j)+'</small>':'<small>　</small>')+'</td>'
+      });q+='</tr>';
+    });q+='</tbody></table>';
+    const folded=other===vals?[16,24,25,20,10,4,1]:[4,3,10,7,4,2,0],total=all.reduce((s,w)=>s+w,0);
+    $('#bprod').innerHTML=q+'<div class="bsum">'+math('y_c('+t+')='+all.join('+')+'='+total)+'</div><p>在线性卷积里，'+(t===3?'只有第 3 格会落到这里。':('第 '+t+' 格和第 '+(t+4)+' 格合并，得到 '+folded[t]+' + '+folded[t+4]+' = '+total+'。'))+'</p>'+(other===vals?'':'<p>这个变式可以直接口算。h 的非零项在 0 和 2，所以把 x 右移两格，乘 2，再加回原串。得到 (8, 5, 10, 7)。</p>');
+    stage.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===t))
+   }
+   $('#choosepair').onchange=e=>{other=+e.target.value===0?vals:[1,0,2,0];activate(chosen)};
+   stage.querySelectorAll('button').forEach(b=>b.onclick=()=>activate(+b.dataset.r));activate(0)
+ }else if(i===3){
+   a.querySelector('.check').before(stage);
+   stage.innerHTML='<div class="btitle"><b>把旧输入的系数换成 a</b><span>方差固定为 4</span></div><div class="bpills">'+[-1,-.5,0,.5,1].map(v=>'<button data-co="'+v+'">'+v+'</button>').join('')+'</div><div id="bnoise"></div>';
+   function output(v){
+    let c=4*(1+v*v),p=4*v;
+    $('#bnoise').innerHTML=eq('P_{yy}(e^{j\\omega})='+c+(p===0?'':((p>0?'+':'')+2*p+'\\cos\\omega')))+'<table><thead><tr><th>时延 m</th>'+[-2,-1,0,1,2].map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody><tr><th>'+math('\\varphi_{yy}(m)')+'</th>'+[0,p,c,p,0].map(k=>'<td>'+k+'</td>').join('')+'</tr></tbody></table><p>零延迟取常数项 '+c+'，正负一拍各取余弦系数的一半，即 '+p+'。</p>';
+    stage.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.co===v))
+   }
+   stage.querySelectorAll('button').forEach(b=>b.onclick=()=>output(+b.dataset.co));output(-.5)
+ }
+}
+
+const quickPages={
+ home:[[1,"频率换算"],[2,"四点卷积"],[3,"白噪声"],[13,"分段卷积"],[16,"六题自测"]],
+ wave:[[4,"傅里叶变换"],[5,"采样混叠"]],
+ samples:[[1,"频率换算"],[5,"离散周期"],[6,"采样与重建"]],
+ alias:[[5,"等效频率"],[6,"奈奎斯特与重建"],[7,"采样后再低通"]],
+ lti:[[12,"卷积速算"],[10,"因果与稳定"],[2,"四点卷积"]],
+ dtft:[[8,"变换对"],[9,"DTFT 与 DFT"],[14,"冲激与余弦"],[17,"频域性质"]],
+ zroc:[[10,"收敛域与频响"],[9,"单位圆上的取值"]],
+ inverse:[[10,"差分方程与系统函数"]],
+ dft:[[1,"频率换算"],[9,"DFT 特殊频点"],[17,"频域性质"]],
+ symmetry:[[17,"共轭与循环对称"],[9,"频点配对"]],
+ circular:[[2,"四点卷积互动"],[12,"卷积速算"],[13,"重叠相加与重叠保留"]],
+ bins:[[1,"频率换算"],[9,"补零与分辨力"]],
+ fft:[[13,"分段卷积"],[12,"快速卷积与补零"]],
+ response:[[10,"系统频率响应"],[7,"采样与低通"]],
+ linear:[[10,"幅度与相位"]],
+ fir:[[12,"稀疏抽头的卷积"]],
+ iir:[[11,"双线性变换"],[1,"频率换算"]],
+ butter:[[11,"预畸变与定阶"],[1,"频率换算"]],
+ mapping:[[11,"采样与设计频率"],[7,"频带边缘"]],
+ noise:[[3,"功率谱求自相关"],[14,"冲激与余弦"],[15,"输入延迟与输出反馈"]]
+};
+function quickLink([n,name]){
+ return '<a href="#boost/'+n+'">'+esc(name)+icon('diag')+'</a>';
+}
+function quickBar(id){
+ const links=quickPages[id];
+ if(!links||id!=='home'&&links.length<2)return '';
+ return '<div class="rapidbar '+(id==='home'?'homebonus':'')+'"><b>'+(id==='home'?'快速补弱':'相关例题')+'</b><div>'+links.slice(id==='home'?0:1).map(quickLink).join('')+'</div></div>';
+}
+function quickCrumb(id){
+ const links=quickPages[id];
+ return !links?'':'<div class="rapidcrumb">'+quickLink(links[0])+'</div>';
+}
+function quickPast(id){
+ const n=({'1-02':7,'1-19':10,'2-01':9,'2-05':8,'2-07':10,'4-01':1,'4-12':2,'4-13':12,'5-08':13,'T1-1':10,'T1-2':9,'T3-1':17,'T5-1':11,'T7-1':15})[id];
+ return n?'<div class="rapidpast">'+quickLink([n,pocket[n-1].title.replaceAll('$','')])+'</div>':'';
+}
+function quickSolution(id,index){
+ const links=quickPages[id];
+ return links?'<span class="quickinexam">'+quickLink(index===4?[11,'定阶和去归一化']:links[0])+'</span>':'';
+}
+function quickSearch(q){
+ if(!q)return '';
+ const alias=['f ω Ω 采样率 频点 赫兹 rad fs 奈奎斯特 单位 换算','循环卷积 下标 折叠 四点 相加','功率谱 逆dtft idtft 自相关 白噪声 模拟卷','傅里叶变换 ctft 谐波','周期 余弦 折叠 混叠','奈奎斯特 采样定理 频谱复制','采样 低通 周期 截止','dtft 指数 冲激 频谱','dft 补零 分辨率 帕塞瓦尔 parseval 特殊频点','因果 稳定 lti roc 差分方程','巴特沃思 预畸变 双线性 归一化 阶数','线性卷积 循环卷积 快速卷积','重叠相加 重叠保留 分块 ola ols fft 快速卷积','冲激函数 delta 余弦 cos idtft 逆dtft','随机信号 白噪声 反馈 iir fir 自相关 互相关','自测 练习','频移 时移 对称 共轭 dft dtft 变换性质'];
+ const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+ return pocket.map((o,i)=>[i+1,o.title.replaceAll('$',''),norm(o.title+' '+alias[i])]).filter(o=>o[2].includes(norm(q))).slice(0,4).map(([n,title])=>'<a class="hit" href="#boost/'+n+'"><b>'+esc(title)+'</b><small>快速补弱　·　'+esc(pocket[n-1].ref)+'</small></a>').join('');
+}
+
+</script>
+<script>
+"use strict";
 function guide(section,filter){
   const tabs=["考点分布","变换对照","公式与术语"];
   main.innerHTML='<div class="frame page"><h1>考点速查</h1><div class="subnav">'+tabs.map((t,i)=>'<button data-guide="'+i+'" aria-pressed="'+(i===section)+'">'+t+'</button>').join("")+'</div><div id="guideContent"></div></div>';
@@ -6383,7 +6940,8 @@ function route(){
   document.querySelectorAll("dialog[open]").forEach(d=>d.close());
   const [kind,id,n,orig]=location.hash.slice(1).split("/");
   header(kind);window.scrollTo(0,0);
-  if(kind==="lesson"&&orderIds.includes(id))lesson(id,[0,1,2,3].includes(+n)?+n:0);
+  if(kind==="boost")boostView(+id||1);
+  else if(kind==="lesson"&&orderIds.includes(id))lesson(id,[0,1,2,3].includes(+n)?+n:0);
   else if(kind==="space")spatialPage();
   else if(kind==="guide")guide([0,1,2].includes(+id)?+id:0,n);
   else if(kind==="past")pastPage(id,n,orig);
